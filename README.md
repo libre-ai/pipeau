@@ -1,14 +1,14 @@
-# Claim Assurance · Libre AI
+# Claim Assurance · Le test anti-bullshit IA de Libre AI
 
-**Quelle preuve vous autorise à reprendre cette affirmation ?** Donnez une offre, un README ou un benchmark à votre agent. Il en extrait les phrases décisives, retrouve les pièces disponibles et propose quoi conserver, reformuler ou demander.
+**« Notre agent traite les remboursements de bout en bout. » Qui clique sur « Envoyer » ?**
 
-> « Notre détecteur trouve 99 % des événements. » Avant de signer, je voudrais savoir combien de ses alertes mon équipe devra traiter pour rien.
+Dans notre [démo fictive](examples/agent-autonome.md), l’agent retrouve la commande et rédige la réponse. Une conseillère valide le remboursement et envoie le message. Cette différence change la décision d’achat : il faut toujours quelqu’un pour traiter le dossier.
 
-[Essayer avec ce dossier fictif](examples/detection.md) · [Parcourir les 90 affirmations](docs/collection.md) · [Utiliser le profil Libre AI](skills/ai-claim-auditor/references/libre-ai.md)
+Donnez la plaquette et le compte rendu à votre agent habituel. Claim Assurance l’aide à isoler la promesse, à retrouver le passage qui la confirme ou la contredit, puis à formuler la question à poser au fournisseur.
 
-![Illustration fictive. La promesse « 99 % » se déplie en observations dont il reste à préciser le périmètre.](docs/visuels/claim-assurance.png)
+![Une plaquette annonce un agent autonome. Une main humaine appuie sur Envoyer. Qui clique ?](docs/visuels/claim-assurance.png)
 
-[Voir la présentation illustrée en trois pages (PDF)](docs/visuels/presentation-claim-assurance.pdf)
+[Essayer sur le cas du remboursement](examples/agent-autonome.md) · [Parcourir les promesses à auditer](docs/collection.md) · [Présenter le projet en trois pages](docs/visuels/presentation-claim-assurance.pdf)
 
 ## Installer dans votre harnais
 
@@ -35,11 +35,15 @@ claude plugin install claim-assurance@libre-ai-claim-assurance --scope local
 
 ## Essayer sur un premier dossier
 
-1. Ouvrez le [dossier du détecteur](examples/detection.md) avec votre agent.
-2. Demandez **« Vérifie les deux phrases à partir du relevé A1. Montre les dénominateurs et dis-moi quelle pièce demander avant de signer. »**
-3. Comparez au [corrigé](examples/detection-resultat.md). Sur cet échantillon, 99 événements sur 100 sont détectés et 99 des 1 098 alertes sont justifiées, soit 9,02 %. Un flux représentatif du client permettrait d’estimer la charge réelle de revue. [Exemple de sortie JSON](examples/detection.audit.json)
+Ouvrez le [dossier du remboursement](examples/agent-autonome.md) avec votre agent et demandez :
 
-![Sur 100 événements, 99 sont détectés. Sur 1 098 alertes, seules 99 sont justifiées.](docs/visuels/deux-denominateurs.svg)
+> Je dois décider si je peux déléguer ce traitement. Cite le geste qui exige encore un humain et la pièce qui le montre. Propose une phrase pour ma note d’achat et un test pour la prochaine démo.
+
+Une note d’achat fidèle à la démo dirait : **« L’agent prépare la réponse. La conseillère vérifie le montant, autorise le remboursement et envoie le message. »** Si le fournisseur propose aussi un mode autonome, demandez-lui de rejouer un dossier de votre choix dans cette configuration et de montrer qui autorise et déclenche chaque action.
+
+![Du ticket à l’envoi, la trace de démonstration distingue les gestes de l’agent et ceux de la conseillère.](docs/visuels/qui-clique.svg)
+
+Pour un exemple de restitution machine, le [rapport JSON du détecteur](examples/detection.audit.json) accompagne son [dossier de mesure](examples/detection.md).
 
 ## Première collection · Anti-bullshit IA
 
@@ -64,7 +68,7 @@ Dans le harnais de votre choix, ouvrez le dépôt qui porte la documentation et 
 
 Le profil intégré utilise le même auditeur. Avec `pi-evidence`, vous pouvez rattacher le rapport au dossier d’exécution de la version examinée. L’équipe éditoriale conserve la décision de publication. [Utiliser le profil et rattacher un rapport](skills/ai-claim-auditor/references/libre-ai.md)
 
-![L’agent extrait la phrase et sa version, le contrôle établit la portée de la preuve, puis l’équipe décide du texte à publier.](docs/visuels/revue-libre-ai.svg)
+![La note d’achat décrit ce que l’agent prépare, ce que valide la conseillère et le test à demander.](docs/visuels/revue-libre-ai.svg)
 
 Le cas « Chaque action d’agent est autorisée, vérifiée et tracée » illustre les trois pièces à rechercher et le rôle de la personne qui décide du texte. [Cas Libre AI et trajectoire vers un moteur puis un protocole ouvert](docs/positionnement.md)
 

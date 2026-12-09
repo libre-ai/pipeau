@@ -2,24 +2,27 @@
 
 ## Texte à copier
 
-Un détecteur repère 99 % des événements recherchés. Sur 1 098 alertes à traiter, combien sont justifiées ?
+« Notre agent traite les remboursements de bout en bout. »
 
-Dans notre exemple fictif, la réponse est 99. Le détecteur a retrouvé 99 événements sur 100, et déclenché 999 fausses alertes. Le chiffre de 99 % est exact. Pour l’équipe qui doit examiner les alertes, le chiffre utile est aussi 9,02 %.
+Qui clique sur « Envoyer » ?
 
-C’est le point de départ de Claim Assurance, le projet de Libre AI pour auditer les affirmations d’une offre, d’un benchmark ou d’une fiche produit. On part de la phrase exacte, on retrouve la pièce et on précise ce qu’elle permet de conclure.
+Dans notre démo fictive, l’agent retrouve la commande et rédige la réponse. Une conseillère vérifie le montant, valide le remboursement et envoie le message. Si vous dirigez le support, il faut toujours prévoir quelqu’un à ce poste.
 
-Vous pouvez essayer le dossier avec votre agent habituel. Le dépôt fournit la méthode, un corrigé et un rapport JSON. Dans un projet Libre AI, ce rapport peut aussi être rattaché au dossier du contrôle exécuté pour documenter la décision de publication.
+C’est pour ce moment-là que Libre AI construit Claim Assurance, un outil anti-bullshit pour les offres IA. Donnez la slide et le compte rendu à votre agent habituel. Demandez-lui quelle phrase vous pouvez reprendre dans une note d’achat, et quelle preuve réclamer avant de signer.
 
-Quelle affirmation aimeriez-vous vérifier avant votre prochain achat ou votre prochaine mise en production ?
+Le même réflexe vaut pour « vos données restent en France » (où sont les sauvegardes ?) ou « déploiement en un clic » (qui a préparé l’environnement de la démo ?).
 
+Le cas du remboursement tient sur une page, prêt à essayer dans le dépôt.
 https://github.com/libre-ai/claim-assurance
 
-#IntelligenceArtificielle #OpenSource #QualitéLogicielle
+Quelle question posez-vous pour faire sortir une démo de son scénario ?
+
+#IntelligenceArtificielle #OpenSource #Achats
 
 ## Supports
 
-Joindre la [présentation de trois pages](visuels/presentation-claim-assurance.pdf) comme document, avec le titre « Claim Assurance · Quelle preuve soutient cette affirmation ? ». Pour une publication à image unique, joindre la [couverture](visuels/claim-assurance.png).
+Joindre la [présentation](visuels/presentation-claim-assurance.pdf) sous le titre « Le test anti-bullshit IA · Qui clique sur Envoyer ? », ou publier la [couverture](visuels/claim-assurance.png) seule.
 
-Texte alternatif de la couverture : « Une feuille bleu nuit portant la mention 99 % se déplie en un relevé d’observations. Une annotation souligne que le périmètre reste à préciser. Illustration fictive de Libre AI. »
+Texte alternatif : « Une plaquette bleu nuit annonce un agent autonome. Sous le papier, une main humaine appuie sur Envoyer. Une annotation demande “Qui clique ?”. »
 
-Avant diffusion, ouvrir le lien GitHub dans une session anonyme pour vérifier que les lecteurs peuvent accéder au cas.
+Vérifier l’accès public au dépôt avant diffusion.

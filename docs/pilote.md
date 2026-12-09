@@ -32,7 +32,7 @@ Essai local avec pi-evidence à la révision `26dc08b`. Dans un dépôt Git temp
 
 ## Recueil des premières lectures
 
-Pour mesurer le démarrage sans dévoiler l’arithmétique, remettre le lien direct vers le dossier A1 et la méthode. Le parcours commenté du README contient le résultat. Comptabiliser séparément les lecteurs qui l’ont déjà vu. Consigner le temps jusqu’à l’explication des deux dénominateurs, l’aide reçue et les abandons.
+Pour mesurer le démarrage sans dévoiler l’arithmétique, remettre le lien direct vers le dossier A1 et la méthode. Remettre le corrigé du détecteur après la première lecture. Comptabiliser séparément les lecteurs qui l’ont déjà vu. Consigner le temps jusqu’à l’explication des deux dénominateurs, l’aide reçue et les abandons.
 
 Le [lot A à annoter](../examples/pilote-24.md) fournit 24 affirmations sur huit pièces fictives. Chaque relecteur renseigne séparément « ID, qualification, justification, passage ou calcul, réserve ». Avant tout essai de modèle, rapprocher les deux feuilles, consigner les divergences et figer la référence arbitrée avec la version du lot. Vérifier la répartition prévue de huit cas par classe avant de lancer la mesure. Transmettre uniquement le dossier et la méthode au harnais évalué.
 
