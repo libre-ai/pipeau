@@ -1,6 +1,18 @@
 {
-  "name": "claim-assurance",
-  "description": "AI Bullshit Decoder de Libre IA. Décoder une promesse en distinguant ce qui est dit, ce que les pièces établissent et la question à poser. Exemples IA, méthode transférable à d’autres métiers.",
-  "version": "0.3.0",
-  "author": { "name": "Libre AI contributors" }
+  "name": "pipeau",
+  "version": "0.4.0",
+  "description": "Pipeau : passer au crible les promesses d'une présentation, d'une page, d'un document ou d'une vidéo (transcript). Extrait les affirmations, vérifie mécaniquement chaque citation et rend ce qui est dit, ce qui est établi et la question qui tranche.",
+  "author": {
+    "name": "Libre AI contributors"
+  },
+  "homepage": "https://github.com/libre-ai/claim-assurance",
+  "repository": "https://github.com/libre-ai/claim-assurance",
+  "license": "Apache-2.0",
+  "keywords": [
+    "fact-check",
+    "claims",
+    "audit",
+    "ai",
+    "evidence"
+  ]
 }

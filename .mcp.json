@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pipeau": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/pipeau",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}
