@@ -1,6 +1,6 @@
 {
   "name": "claim-assurance",
-  "description": "Auditer les affirmations d’une offre, d’un benchmark ou d’une fiche produit avec leurs preuves et leurs limites.",
+  "description": "Anti-bullshit marketing IA de Libre AI. Analyser une promesse fournisseur, retrouver la preuve et préparer la question à poser en démo.",
   "version": "0.1.0",
   "author": { "name": "Libre AI contributors" }
 }

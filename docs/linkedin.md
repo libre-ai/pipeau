@@ -1,28 +1,28 @@
-# Présenter Claim Assurance sur LinkedIn
+# Anti-bullshit marketing IA · Publication LinkedIn
 
 ## Texte à copier
 
-« Notre agent traite les remboursements de bout en bout. »
+« Sans intervention humaine. »
 
-Qui clique sur « Envoyer » ?
+C’est écrit sur la plaquette. Dans la démo, une conseillère vérifie le montant du remboursement, le valide et clique sur « Envoyer ». Alors, qu’achète le service client ? Un outil qui prépare la réponse. Pour déléguer aussi le remboursement, il reste une démo à demander.
 
-Dans notre démo fictive, l’agent retrouve la commande et rédige la réponse. Une conseillère vérifie le montant, valide le remboursement et envoie le message. Si vous dirigez le support, il faut toujours prévoir quelqu’un à ce poste.
+Ce cas fictif ouvre Anti-bullshit marketing IA, le kit de Libre AI pour celles et ceux qui doivent acheter, comparer ou défendre une offre IA en comité.
 
-C’est pour ce moment-là que Libre AI construit Claim Assurance, un outil anti-bullshit pour les offres IA. Donnez la slide et le compte rendu à votre agent habituel. Demandez-lui quelle phrase vous pouvez reprendre dans une note d’achat, et quelle preuve réclamer avant de signer.
+Prenez une phrase de votre prochaine proposition commerciale. Donnez-la à votre agent avec les pièces du fournisseur. Demandez-lui quelle ligne écrire dans la note d’achat et quel test faire rejouer devant vous.
 
-Le même réflexe vaut pour « vos données restent en France » (où sont les sauvegardes ?) ou « déploiement en un clic » (qui a préparé l’environnement de la démo ?).
+Ma question préférée pour « déploiement en un clic » : peut-on commencer avec un compte vierge ?
 
-Le cas du remboursement tient sur une page, prêt à essayer dans le dépôt.
+Le cas à essayer et le plugin sont dans le dépôt :
 https://github.com/libre-ai/claim-assurance
 
-Quelle question posez-vous pour faire sortir une démo de son scénario ?
+Et vous, quelle promesse faites-vous systématiquement rejouer en démo ?
 
-#IntelligenceArtificielle #OpenSource #Achats
+#MarketingIA #Achats #OpenSource
 
 ## Supports
 
-Joindre la [présentation](visuels/presentation-claim-assurance.pdf) sous le titre « Le test anti-bullshit IA · Qui clique sur Envoyer ? », ou publier la [couverture](visuels/claim-assurance.png) seule.
+Joindre le [carrousel](visuels/presentation-claim-assurance.pdf) sous le titre « Anti-bullshit marketing IA · Qui clique sur Envoyer ? », ou utiliser la [couverture](visuels/claim-assurance.png) seule.
 
-Texte alternatif : « Une plaquette bleu nuit annonce un agent autonome. Sous le papier, une main humaine appuie sur Envoyer. Une annotation demande “Qui clique ?”. »
+Texte alternatif : « Anti-bullshit marketing IA, par Libre AI. Une plaquette annonce un agent autonome. Le mot autonome est entouré au crayon rouge. Une note demande qui clique sur Envoyer. »
 
 Vérifier l’accès public au dépôt avant diffusion.

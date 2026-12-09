@@ -1,12 +1,14 @@
 ---
 name: ai-claim-auditor
-description: Qualifier les affirmations d’une offre IA, d’un benchmark, d’un document ou d’une réponse générée. Retrouver les preuves, examiner les réserves et proposer une décision révisable.
+description: Anti-bullshit marketing IA de Libre AI. Analyser une promesse fournisseur, retrouver la preuve et préparer la question à poser en démo. Sert aussi à relire une fiche produit avant publication.
 ---
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# AI Claim Auditor
+# Anti-bullshit marketing IA
 
 Pars de la décision du lecteur. Un acheteur cherche une pièce avant de signer, un développeur compare deux mesures, une rédactrice cherche le texte qu’elle peut publier. Si l’entrée est longue, commence par les affirmations dont dépend cette décision. Indique la couverture de ta lecture.
+
+Pour une démo ou une offre commerciale, restitue d’abord la citation de la plaquette, le geste ou l’engagement effectivement documenté et la question à poser au prochain rendez-vous. Si l’essai confirme la promesse, dis sur quel cas l’acheteur peut s’y fier. Si la pièce manque, nomme celle qui permettrait de trancher.
 
 1. Cite la phrase et son emplacement. Sépare les propriétés, en conservant les mots de portée, la date, la version, les exceptions et le comparateur. Distingue parole de l’auteur, inférence de l’auditeur et hypothèse à tester.
 2. Choisis les questions pertinentes dans le [référentiel](references/claims.json). Les signaux B01 à B30 déclenchent une question. Une note générée par IA qui cite une étude se vérifie en ouvrant l’étude et en retrouvant le passage qui justifie la phrase.

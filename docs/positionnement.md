@@ -1,6 +1,6 @@
-# Claim Assurance dans la fabrique Libre AI
+# Anti-bullshit marketing IA dans la fabrique Libre AI
 
-Une personne qui relit une fiche produit doit pouvoir répondre à cette question avant publication : « Quelle pièce m’autorise à écrire cette phrase, pour quelle version et avec quelles réserves ? » Claim Assurance donne à cette personne, ou à l’agent qui l’assiste, une méthode pour retrouver la pièce, en discuter la portée et réviser la phrase. Un acheteur peut appliquer la même méthode à l’offre d’un fournisseur. La marque du projet et celle du fournisseur ne changent rien à la preuve demandée.
+Une équipe achats apporte la slide du fournisseur et le compte rendu de démo. Elle repart avec la promesse exacte, le passage qui en précise la portée et le test à demander avant de signer. Libre AI applique la même méthode à ses propres fiches produit avant publication. Le dépôt et ses interfaces techniques portent le nom `claim-assurance`.
 
 ## Une première enquête sur Libre AI
 
@@ -18,7 +18,7 @@ La révision examinée du site est `760817eb9d55e5200a90900fc1e0cfbb8a2d8f74`. A
 
 | Ambition | Usage dans Libre AI | Ce qui justifie la suite |
 | --- | --- | --- |
-| Collection Anti-bullshit IA | Un acheteur ou une équipe produit ouvre une enquête dans son environnement habituel. La skill, le catalogue, le cas fictif et le rapport JSON local constituent le premier livrable. | Mesurer sur le pilote si des utilisateurs retrouvent la preuve, évitent une accusation injustifiée et documentent une décision. |
+| Anti-bullshit marketing IA | Un acheteur ou une équipe produit ouvre une enquête dans son environnement habituel. La skill, le catalogue, le cas fictif et le rapport JSON local constituent le premier livrable. | Mesurer sur le pilote si des utilisateurs retrouvent la preuve, évitent une accusation injustifiée et documentent une décision. |
 | Claim Assurance Engine | Un mainteneur pourrait relire un changement de documentation en CI. Un acheteur pourrait réutiliser la même évaluation dans une qualification fournisseur. Une CLI servirait le premier usage et un outil MCP ou une API le second, selon les besoins observés. | Identifier deux consommateurs, leur faire échanger une fiche sur une révision précise, puis vérifier que chacun en conserve les réserves et la condition de réexamen. |
 | Open Claim Protocol | Des opérateurs indépendants pourraient publier, contester et réviser des évaluations d’une même phrase tout en choisissant leur politique de confiance. | Faire circuler une évaluation, une objection et une révision entre deux implémentations indépendantes. Les contrats éprouvés deviennent candidats à la standardisation. |
 

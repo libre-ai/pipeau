@@ -1,18 +1,34 @@
-# Claim Assurance · Le test anti-bullshit IA de Libre AI
+# Anti-bullshit marketing IA
 
-**« Notre agent traite les remboursements de bout en bout. » Qui clique sur « Envoyer » ?**
+**Le kit de Libre AI pour préparer votre prochaine démo fournisseur.** Donnez la slide à votre agent. Il relève les mots qui engagent le vendeur, les confronte à la démo ou au contrat, puis vous aide à rédiger la question à poser avant de signer.
 
-Dans notre [démo fictive](examples/agent-autonome.md), l’agent retrouve la commande et rédige la réponse. Une conseillère valide le remboursement et envoie le message. Cette différence change la décision d’achat : il faut toujours quelqu’un pour traiter le dossier.
+![Anti-bullshit marketing IA. Sur la plaquette « Agent autonome », le mot autonome est entouré. Une note demande qui clique sur Envoyer.](docs/visuels/claim-assurance.png)
 
-Donnez la plaquette et le compte rendu à votre agent habituel. Claim Assurance l’aide à isoler la promesse, à retrouver le passage qui la confirme ou la contredit, puis à formuler la question à poser au fournisseur.
+## Le mot de trop dans la plaquette
 
-![Une plaquette annonce un agent autonome. Une main humaine appuie sur Envoyer. Qui clique ?](docs/visuels/claim-assurance.png)
+> « Notre agent traite les demandes de remboursement de bout en bout, sans intervention humaine. »
 
-[Essayer sur le cas du remboursement](examples/agent-autonome.md) · [Parcourir les promesses à auditer](docs/collection.md) · [Présenter le projet en trois pages](docs/visuels/presentation-claim-assurance.pdf)
+Dans notre exemple fictif, l’agent retrouve la commande et rédige la réponse. **La conseillère vérifie le montant, valide le remboursement et clique sur « Envoyer ».** Si vous achetez un outil pour rédiger les réponses, la démo montre cette capacité. Si vous comptez déléguer tout le remboursement, demandez à voir qui autorise et déclenche le paiement sur un dossier de votre choix.
+
+**À essayer dans votre agent** — joignez le [dossier du remboursement](examples/agent-autonome.md) et la [méthode](skills/ai-claim-auditor/SKILL.md), puis copiez cette demande :
+
+> Je prépare le deuxième rendez-vous avec ce fournisseur. Cite la promesse, montre-moi où un humain reprend la main, puis rédige la ligne de ma note d’achat et le test à demander en démo.
+
+![Qui fait vraiment le travail dans la démonstration de remboursement ?](docs/visuels/qui-clique.svg)
+
+## Trois autres phrases à sortir de la slide
+
+| La promesse | La question à poser en rendez-vous | La pièce à obtenir |
+| --- | --- | --- |
+| « Vos données restent en France. » | Où vont les sauvegardes et les journaux quand le support intervient ? | La carte des flux, avec le lieu de stockage de chaque copie et les accès du support. |
+| « Le déploiement se fait en un clic. » | Pouvez-vous repartir d’un compte vierge et nous montrer ce qu’il faut configurer avant ce clic ? | Le relevé de l’installation, y compris les étapes manuelles. |
+| « Notre IA réduit vos coûts. » | Sur un dossier accepté, combien coûtent la génération, les reprises et la validation humaine ? | Un comparatif sur la même tâche, au même niveau de qualité. |
+
+[Parcourir les 90 promesses du catalogue](docs/collection.md) · [Voir la fiche illustrée pour un rendez-vous](docs/visuels/revue-libre-ai.svg) · [Télécharger le carrousel de présentation](docs/visuels/presentation-claim-assurance.pdf)
 
 ## Installer dans votre harnais
 
-Les commandes ci-dessous utilisent une **copie locale de ce dépôt**. Exécutez cette ligne à sa racine, puis placez-vous dans le projet à auditer dans le même terminal.
+Le dépôt et le plugin portent le nom technique `claim-assurance`. Les commandes utilisent une **copie locale du dépôt**. Exécutez cette ligne à sa racine, puis placez-vous dans le projet à auditer dans le même terminal.
 
 ```sh
 CLAIM_ASSURANCE_DIR="$(pwd -P)"
@@ -33,46 +49,11 @@ claude plugin marketplace add "$CLAIM_ASSURANCE_DIR" --scope local
 claude plugin install claim-assurance@libre-ai-claim-assurance --scope local
 ```
 
-## Essayer sur un premier dossier
+## Libre AI passe aussi ses propres promesses au crible
 
-Ouvrez le [dossier du remboursement](examples/agent-autonome.md) avec votre agent et demandez :
+« Chaque action d’agent est autorisée, vérifiée et tracée. » Pour reprendre cette phrase sur son site, l’équipe doit pouvoir montrer quelles actions ont été contrôlées et quelles traces ont été conservées. Le profil Libre AI permet de rattacher le rapport au dossier `pi-evidence` de la version examinée. L’équipe éditoriale décide ensuite de la formulation publiable. [Revue de la promesse](docs/positionnement.md) · [Profil intégré](skills/ai-claim-auditor/references/libre-ai.md)
 
-> Je dois décider si je peux déléguer ce traitement. Cite le geste qui exige encore un humain et la pièce qui le montre. Propose une phrase pour ma note d’achat et un test pour la prochaine démo.
-
-Une note d’achat fidèle à la démo dirait : **« L’agent prépare la réponse. La conseillère vérifie le montant, autorise le remboursement et envoie le message. »** Si le fournisseur propose aussi un mode autonome, demandez-lui de rejouer un dossier de votre choix dans cette configuration et de montrer qui autorise et déclenche chaque action.
-
-![Du ticket à l’envoi, la trace de démonstration distingue les gestes de l’agent et ceux de la conseillère.](docs/visuels/qui-clique.svg)
-
-Pour un exemple de restitution machine, le [rapport JSON du détecteur](examples/detection.audit.json) accompagne son [dossier de mesure](examples/detection.md).
-
-## Première collection · Anti-bullshit IA
-
-La collection couvre 90 affirmations dans huit domaines. Chacune comporte une question d’enquête et une preuve attendue. Les 30 signaux argumentatifs orientent la recherche. Le verdict porte sur une phrase, avec sa source et ses limites.
-
-### Choisir une enquête
-
-| Si vous lisez… | Commencez par… |
-| --- | --- |
-| « Notre agent est autonome » | Lister les tâches exécutées, celles que l’humain reprend et les conditions du test. |
-| « Vos données restent en Europe » | Suivre les données, sauvegardes et journaux jusque chez les sous-traitants concernés. |
-| « Notre modèle réduit le coût de 80 % » | Refaire le calcul par tâche réussie, à qualité comparable, avec les échecs et le coût de revue. |
-| Un rapport généré qui cite une étude | Ouvrir la source primaire et vérifier le passage, la population et la date avant de reprendre la conclusion. |
-
-[Parcourir les huit familles et les signaux](docs/collection.md) · [Consommer le référentiel JSON](skills/ai-claim-auditor/references/claims.json)
-
-## Édition intégrée à Libre AI
-
-Dans le harnais de votre choix, ouvrez le dépôt qui porte la documentation et essayez cette demande.
-
-> Applique le profil Libre AI à cette fiche produit. Pour chaque promesse, retrouve la révision et le contrôle qui la justifient. Donne-moi le texte publiable, la réserve et le rapport JSON.
-
-Le profil intégré utilise le même auditeur. Avec `pi-evidence`, vous pouvez rattacher le rapport au dossier d’exécution de la version examinée. L’équipe éditoriale conserve la décision de publication. [Utiliser le profil et rattacher un rapport](skills/ai-claim-auditor/references/libre-ai.md)
-
-![La note d’achat décrit ce que l’agent prépare, ce que valide la conseillère et le test à demander.](docs/visuels/revue-libre-ai.svg)
-
-Le cas « Chaque action d’agent est autorisée, vérifiée et tracée » illustre les trois pièces à rechercher et le rôle de la personne qui décide du texte. [Cas Libre AI et trajectoire vers un moteur puis un protocole ouvert](docs/positionnement.md)
-
-Les preuves d’exécution peuvent venir de pi-evidence et les preuves d’intégrité d’artifact-verification. La fiche précise alors ce que la pièce démontre pour l’affirmation. La gouvernance commune et les futurs contrats interprojets ont leurs propres dépôts. Le format fourni ici est celui de la collection. [Gouvernance](https://github.com/libre-ai/project-governance) · [Contrats partagés](https://github.com/libre-ai/schemas-and-contracts) · [Preuves d’exécution](https://github.com/libre-ai/pi-evidence) · [Vérification d’intégrité](https://github.com/libre-ai/artifact-verification)
+Les outils peuvent relire le [référentiel JSON](skills/ai-claim-auditor/references/claims.json) et le [schéma du rapport](skills/ai-claim-auditor/references/audit.schema.json). Le [cas du détecteur](examples/detection.md) fournit un [exemple de rapport structuré](examples/detection.audit.json).
 
 ### Mesurer l’utilité et contribuer
 

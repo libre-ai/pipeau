@@ -1,4 +1,4 @@
-# Catalogue de la collection Anti-bullshit IA
+# Anti-bullshit marketing IA · Les promesses à passer au crible
 
 Choisissez la famille de l’affirmation, posez la question indiquée et cherchez la pièce attendue sur la version examinée. Les identifiants permettent de retrouver les entrées dans le [référentiel JSON](../skills/ai-claim-auditor/references/claims.json).
 
