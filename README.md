@@ -22,6 +22,8 @@ Vous gérez un support e-commerce. Le suivi des colis est réglé. Ce qui coince
 
 [Essayer les trois sollicitations fictives](examples/trois-sollicitations.md) · [Lire le tri commenté](examples/tri-commente.md) · [Télécharger le carrousel](docs/visuels/presentation-claim-assurance.pdf)
 
+![Le seul lien du pitch mène à un agenda. Avant de réserver, demander un avant/après sur un litige, relecture humaine comprise.](docs/visuels/le-lien-du-pitch.svg)
+
 ## Et si le fournisseur décroche le rendez-vous ?
 
 Choisissez le travail que vous voulez le voir faire. Pour un « agent autonome », apportez un dossier où un humain doit autoriser le remboursement. Pour une offre « souveraine », faites situer les sauvegardes et les accès du support. Le catalogue associe à chaque promesse une question et une pièce à demander. [Catalogue](docs/collection.md) · [Exercice de démo](examples/agent-autonome.md)
