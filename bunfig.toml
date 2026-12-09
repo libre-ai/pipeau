@@ -1,0 +1,9 @@
+[install]
+exact = true
+minimumReleaseAge = 259200
+
+[test]
+coverage = true
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["src/mcp/**", "bin/**", "extensions/**", "scripts/**"]
+coverageThreshold = { line = 0.85, function = 0.75 }

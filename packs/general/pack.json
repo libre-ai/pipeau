@@ -1,0 +1,8 @@
+{
+  "schema": "pipeau.pack.v1",
+  "id": "general",
+  "version": "1.0.0",
+  "titre": "Promesses générales",
+  "langues": ["fr", "en"],
+  "fichiers": { "lexique": "lexique.json" }
+}

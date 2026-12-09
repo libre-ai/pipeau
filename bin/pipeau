@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Libre AI contributors
+# SPDX-License-Identifier: Apache-2.0
+# Launcher: Bun on the sources when available, else Node on the bundle.
+here="$(cd "$(dirname "$0")/.." && pwd)"
+if command -v bun >/dev/null 2>&1; then
+  exec bun "$here/bin/pipeau.ts" "$@"
+fi
+if [ -f "$here/dist/pipeau.mjs" ] && command -v node >/dev/null 2>&1; then
+  exec node "$here/dist/pipeau.mjs" "$@"
+fi
+echo "pipeau : Bun (ou Node avec dist/pipeau.mjs) est requis." >&2
+exit 2

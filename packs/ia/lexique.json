@@ -1,0 +1,172 @@
+{
+  "schema": "pipeau.lexicon.v1",
+  "signaux": [
+    {
+      "id": "ia-autonome",
+      "catalogue": "capacites-01",
+      "libelle": "Agent autonome",
+      "question": "Quelles actions réalise-t-il sans intervention humaine, avec quels droits, et qui autorise l'action finale ?",
+      "poids": "fort",
+      "langue": "*",
+      "motifs": [
+        "\\bagents?\\s+(?:ia\\s+)?autonomes?\\b",
+        "\\b(?:enti[èe]rement|totalement|compl[èe]tement)\\s+autonomes?\\b",
+        "\\bsans\\s+intervention\\s+humaine\\b",
+        "\\b(?:autonomous\\s+agents?|fully\\s+autonomous|zero[- ]touch|hands[- ]free)\\b"
+      ]
+    },
+    {
+      "id": "ia-multi-agent",
+      "catalogue": "capacites-02",
+      "libelle": "Multi-agent",
+      "question": "Plusieurs agents indépendants ou plusieurs appels au même modèle ?",
+      "poids": "moyen",
+      "langue": "*",
+      "motifs": ["\\bmulti[- ]agents?\\b", "\\b(?:swarm|agentic)\\b", "\\bessaim\\s+d['’]agents\\b"]
+    },
+    {
+      "id": "ia-hallucination",
+      "catalogue": "capacites-11",
+      "libelle": "Absence d'hallucination",
+      "question": "Comment les erreurs factuelles sont-elles définies et mesurées ? Quel taux sur quel jeu ?",
+      "poids": "fort",
+      "langue": "*",
+      "motifs": [
+        "\\b(?:sans|z[ée]ro|aucune|élimine\\w*)\\s+hallucinations?\\b",
+        "\\b(?:no|zero|eliminates?|without)\\s+hallucinations?\\b",
+        "\\bhallucination[- ]free\\b",
+        "\\bnever\\s+hallucinates?\\b"
+      ]
+    },
+    {
+      "id": "ia-powered",
+      "catalogue": "capacites-13",
+      "libelle": "« Propulsé par l'IA »",
+      "question": "Quelle opération change si le modèle est désactivé ?",
+      "poids": "moyen",
+      "langue": "*",
+      "motifs": [
+        "\\b(?:ai|ia)[- ](?:powered|native|driven|first|enabled)\\b",
+        "\\bpowered\\s+by\\s+(?:ai|gpt|llms?)\\b",
+        "\\b(?:propuls[ée]e?|aliment[ée]e?|boost[ée]e?)\\s+par\\s+l['’]?(?:ia|intelligence\\s+artificielle)\\b"
+      ]
+    },
+    {
+      "id": "ia-entraine",
+      "libelle": "« Entraîné sur vos données »",
+      "question": "Les poids ont-ils changé, ou des passages sont-ils retrouvés au moment de la requête ? Les deux ?",
+      "poids": "fort",
+      "langue": "*",
+      "motifs": [
+        "\\bentra[iî]n[ée]e?s?\\s+sur\\s+(?:vos|nos|les)\\s+(?:propres\\s+)?(?:donn[ée]es|documents)\\b",
+        "\\btrained\\s+on\\s+your\\s+(?:own\\s+)?(?:data|documents)\\b",
+        "\\bfine[- ]tuned\\s+on\\s+your\\b"
+      ]
+    },
+    {
+      "id": "ia-apprentissage",
+      "catalogue": "capacites-06",
+      "libelle": "Apprentissage continu ou auto-amélioration",
+      "question": "Qu'est-ce qui est modifié (poids, mémoire, documents), évalué et déployé, avec quel retour arrière ?",
+      "poids": "moyen",
+      "langue": "*",
+      "motifs": [
+        "\\bapprend\\s+(?:en\\s+continu|de\\s+vos|de\\s+chaque)\\b",
+        "\\bauto[- ]am[ée]lior\\w+\\b",
+        "\\b(?:learns?\\s+(?:continuously|from\\s+(?:your|every))|self[- ](?:improv\\w+|learning)|continuous\\s+learning)\\b",
+        "\\bm[ée]moire\\s+persistante\\b",
+        "\\bpersistent\\s+memory\\b"
+      ]
+    },
+    {
+      "id": "ia-souverainete",
+      "libelle": "Souveraineté ou localisation",
+      "question": "Qui accède aux journaux, aux sauvegardes et au support distant ? Qui détient les clés ?",
+      "poids": "fort",
+      "langue": "*",
+      "motifs": [
+        "\\bsouverain\\w*\\b",
+        "\\bsovereign\\w*\\b",
+        "\\b100\\s?%\\s+(?:local|europ[ée]en|fran[çc]ais|on[- ]prem\\w*)\\b",
+        "\\bon[- ]prem(?:ise|ises)?\\b",
+        "\\bh[ée]berg[ée]e?\\s+(?:en\\s+(?:france|europe)|sur\\s+site)\\b"
+      ]
+    },
+    {
+      "id": "ia-benchmark",
+      "signal": "B02",
+      "libelle": "Résultat de benchmark",
+      "question": "Quelle version du modèle, quels cas exclus, quel protocole, mesuré par qui ?",
+      "poids": "fort",
+      "langue": "*",
+      "motifs": [
+        "\\b(?:benchmarks?|leaderboard|MMLU|HumanEval|SWE[- ]bench|GPQA|ARC[- ]AGI|LMArena)\\b",
+        "\\b(?:surpasse|dépasse|bat|outperforms?|beats?|surpasses)\\s+(?:gpt|claude|gemini|llama|mistral|deepseek)\\w*\\b"
+      ]
+    },
+    {
+      "id": "ia-garde-fous",
+      "libelle": "Garde-fous ou sécurité par conception",
+      "question": "Quelles actions passent obligatoirement par ce contrôle, et que montrent les résultats de validation sur cette version ?",
+      "poids": "fort",
+      "langue": "*",
+      "motifs": [
+        "\\b(?:garde[- ]?fous?|guardrails?|inviolable|unhackable)\\b",
+        "\\b(?:s[ée]curis[ée]e?\\s+par\\s+conception|secure[- ]by[- ]design|prompt[- ]injection[- ]proof)\\b"
+      ]
+    },
+    {
+      "id": "ia-explicable",
+      "catalogue": "capacites-08",
+      "libelle": "IA explicable",
+      "question": "Explication plausible ou causalité démontrée ? Quels tests de fidélité ?",
+      "poids": "moyen",
+      "langue": "*",
+      "motifs": ["\\b(?:ia|intelligence\\s+artificielle)\\s+explicable\\b", "\\b(?:explainable|interpretable)\\s+(?:ai|models?)\\b", "\\bxai\\b"]
+    },
+    {
+      "id": "ia-conformite",
+      "libelle": "Conformité ou certification",
+      "question": "Quelle entité, quel périmètre, et quelle propriété le certificat établit-il ?",
+      "poids": "fort",
+      "langue": "*",
+      "motifs": [
+        "\\bconforme\\s+(?:au\\s+|à\\s+l['’])?(?:rgpd|gdpr|ai\\s+act)\\b",
+        "\\b(?:gdpr|ai\\s+act)[- ](?:compliant|ready)\\b",
+        "\\bcompliant\\s+with\\s+(?:the\\s+)?(?:gdpr|eu\\s+ai\\s+act)\\b",
+        "\\b(?:iso\\s?\\/?\\s?(?:iec\\s?)?(?:42001|27001)|soc\\s?2|hds|secnumcloud)\\b"
+      ]
+    },
+    {
+      "id": "ia-ouverture",
+      "libelle": "Ouverture (open source, poids ouverts)",
+      "question": "Quels composants, quelles licences, quels poids et quelles données sont réellement ouverts ?",
+      "poids": "moyen",
+      "langue": "*",
+      "motifs": ["\\bopen[- ]?source\\b", "\\bopen[- ]?weights?\\b", "\\bpoids\\s+ouverts\\b"]
+    },
+    {
+      "id": "ia-frugal",
+      "libelle": "IA verte, frugale ou responsable",
+      "question": "Quelle énergie par tâche réussie, avec quel périmètre et quelle référence ? Parle-t-on de conformité, d'équité ou d'énergie ?",
+      "poids": "moyen",
+      "langue": "*",
+      "motifs": [
+        "\\b(?:ia\\s+(?:verte|frugale|responsable|[ée]thique)|green\\s+ai|responsible\\s+ai|ethical\\s+ai)\\b",
+        "\\b(?:neutre\\s+en\\s+carbone|carbon[- ]neutral|100\\s?%\\s+renouvelable)\\b"
+      ]
+    },
+    {
+      "id": "ia-donnees",
+      "libelle": "Confidentialité des données",
+      "question": "Les données servent-elles à entraîner un modèle ? Où sont-elles stockées, combien de temps, et qui y accède ?",
+      "poids": "fort",
+      "langue": "*",
+      "motifs": [
+        "\\bvos\\s+donn[ée]es\\s+(?:restent|ne\\s+quittent|ne\\s+sont\\s+jamais|sont\\s+prot[ée]g[ée]es)\\b",
+        "\\byour\\s+data\\s+(?:stays?|never\\s+leaves?|is\\s+never|is\\s+(?:safe|secure|protected))\\b",
+        "\\b(?:never|jamais)\\s+(?:used\\s+(?:for|to)\\s+train|utilis[ée]e?s?\\s+pour\\s+entra[iî]ner)\\b"
+      ]
+    }
+  ]
+}

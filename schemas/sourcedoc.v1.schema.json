@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/libre-ai/pipeau/schemas/sourcedoc.v1.schema.json",
+  "title": "Pipeau · SourceDoc v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "kind", "origin", "captured_at", "sha256", "segments", "avertissements"],
+  "properties": {
+    "schema": { "const": "pipeau.sourcedoc.v1" },
+    "id": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["url", "pdf", "pptx", "docx", "transcript", "markdown", "text"] },
+    "origin": { "type": "string", "minLength": 1 },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "language": { "type": "string" },
+    "title": { "type": "string" },
+    "avertissements": { "type": "array", "items": { "type": "string" } },
+    "images_non_lues": { "type": "integer", "minimum": 0 },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text", "locator", "role", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^s[0-9]{4,}$" },
+          "text": { "type": "string" },
+          "locator": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "page": { "type": "integer", "minimum": 1 },
+              "slide": { "type": "integer", "minimum": 1 },
+              "t_start": { "type": "number", "minimum": 0 },
+              "t_end": { "type": "number", "minimum": 0 },
+              "char_start": { "type": "integer", "minimum": 0 },
+              "char_end": { "type": "integer", "minimum": 0 },
+              "chart_id": { "type": "string" },
+              "heading": { "type": "string" }
+            }
+          },
+          "role": {
+            "enum": ["corps", "titre", "note", "alt", "legende", "donnee_graphique", "commentaire", "reference", "metadonnee"]
+          },
+          "provenance": { "enum": ["extrait", "lu_par_modele"] },
+          "masque": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

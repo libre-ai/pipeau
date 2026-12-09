@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/libre-ai/pipeau/schemas/report.v2.schema.json",
+  "title": "Pipeau · Rapport v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "date", "objet", "decision", "langue", "source", "pack", "couverture", "affirmations"],
+  "properties": {
+    "schema": { "const": "pipeau.report.v2" },
+    "date": { "type": "string", "format": "date" },
+    "objet": { "type": "string", "minLength": 1 },
+    "decision": { "type": "string", "minLength": 1 },
+    "langue": { "type": "string", "minLength": 2 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "origine", "kind"],
+      "properties": {
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "origine": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["url", "pdf", "pptx", "docx", "transcript", "markdown", "text"] }
+      }
+    },
+    "harnais": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nom"],
+      "properties": {
+        "nom": { "type": "string", "minLength": 1 },
+        "version": { "type": "string" },
+        "modele": { "type": "string" }
+      }
+    },
+    "pack": { "type": "string", "minLength": 1 },
+    "profil": { "type": "string" },
+    "couverture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lu", "non_lu", "images_non_lues", "mode"],
+      "properties": {
+        "lu": { "type": "string", "minLength": 1 },
+        "non_lu": { "type": "array", "items": { "type": "string" } },
+        "images_non_lues": { "type": "integer", "minimum": 0 },
+        "mode": { "enum": ["complet", "questions_seules"] }
+      }
+    },
+    "affirmations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id", "citation", "segment_id", "type", "decision_en_jeu", "soutien", "drapeaux",
+          "motif", "preuves", "alternative", "prochaine_action", "reexaminer_si"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "citation": { "type": "string", "minLength": 1 },
+          "segment_id": { "type": "string", "pattern": "^s[0-9]{4,}$" },
+          "type": { "enum": ["capacite", "architecture", "engagement", "hypothese", "marketing", "chiffre"] },
+          "decision_en_jeu": { "type": "string", "minLength": 1 },
+          "soutien": { "enum": ["SUPPORTED", "PARTIAL", "UNSUPPORTED", "CONTRADICTED", "UNCHECKABLE"] },
+          "drapeaux": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "WRONG_DENOMINATOR", "NO_BASELINE", "DEMO_AS_PRODUCTION", "SCOPE_WIDENED",
+                "SOURCE_DOES_NOT_SAY_THIS", "COMPONENT_TO_SYSTEM", "STALE_VERSION", "SELF_REPORTED_ONLY"
+              ]
+            }
+          },
+          "motif": { "type": "string", "minLength": 1 },
+          "preuves": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source", "passage", "nature", "origine", "limite"],
+              "properties": {
+                "source": { "type": "string", "minLength": 1 },
+                "source_id": { "type": "string", "minLength": 1 },
+                "passage": { "type": "string", "minLength": 1 },
+                "nature": { "enum": ["empirique", "documentaire", "architecturale", "formelle", "juridique"] },
+                "origine": { "type": "string", "minLength": 1 },
+                "limite": { "type": "string", "minLength": 1 },
+                "niveau": { "enum": ["E0", "E1", "E2", "E3", "E4", "E5", "E6"] }
+              }
+            }
+          },
+          "alternative": { "type": "string", "minLength": 1 },
+          "prochaine_action": { "type": "string", "minLength": 1 },
+          "reexaminer_si": { "type": "string", "minLength": 1 },
+          "question": { "type": "string", "minLength": 1 }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "soutien": { "enum": ["SUPPORTED", "PARTIAL", "CONTRADICTED"] } } },
+            "then": { "properties": { "preuves": { "minItems": 1 } } }
+          },
+          {
+            "if": { "properties": { "soutien": { "enum": ["UNSUPPORTED", "UNCHECKABLE"] } } },
+            "then": { "required": ["question"] }
+          }
+        ]
+      }
+    }
+  }
+}

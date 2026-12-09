@@ -1,0 +1,28 @@
+{
+  "schema": "pipeau.profile.v1",
+  "id": "libre-ia",
+  "version": "1.0.0",
+  "titre": "Libre IA : relire une promesse avant publication",
+  "pack": "ia",
+  "regles_publication": [
+    "Partir du dépôt qui possède le texte public : relever le chemin, la révision Git, la citation exacte et la décision éditoriale. Signaler les changements locaux si la phrase ou sa preuve diffère de la version enregistrée.",
+    "Pour chaque propriété d'une phrase (autorisée, vérifiée, tracée…), distinguer le mécanisme prévu par une décision d'architecture, le comportement observé sur la version testée et la garantie que le lecteur pourrait en déduire.",
+    "Toute qualification publique est adjacente à son mécanisme, sa source, sa date de vérification et sa limite (invariant I-29 de project-governance).",
+    "La formulation publiable est une proposition : la publication relève de l'équipe propriétaire du texte.",
+    "Un verdict de conformité de pi-evidence ne tranche que les critères déclarés ; pour un rapport d'audit attaché, report_verdict UNKNOWN est attendu et les qualifications se lisent dans le rapport."
+  ],
+  "rattachements": [
+    {
+      "id": "pi-evidence-attach",
+      "titre": "Rattacher le rapport JSON à un dossier pi-evidence existant",
+      "commande": ["evidence", "attach", "{dossier}", "--kind", "report", "--file", "{rapport}", "--json"],
+      "approbation": "explicite"
+    },
+    {
+      "id": "pi-evidence-show",
+      "titre": "Relire le dossier après le rattachement",
+      "commande": ["evidence", "show", "{dossier}"],
+      "approbation": "explicite"
+    }
+  ]
+}
