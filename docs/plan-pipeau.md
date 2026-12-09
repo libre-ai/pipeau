@@ -12,9 +12,9 @@ Statut au 2026-12-09 : les phases 0 à 3 sont **implémentées localement** sur 
 | Noyau (schémas, normalisation, vérification, rendu, migration 1.x) | fait, testé |
 | Ingestion texte, HTML/URL, PDF, PPTX, DOCX, transcripts, YouTube (yt-dlp, exécuteur injectable) | fait, testé ; YouTube sans réseau (exécuteur simulé) |
 | Scans (lexique, nombres, graphiques, citations, injection) | fait, testé |
-| CLI, serveur MCP | CLI testée ; MCP **non testé de bout en bout** |
+| CLI, serveur MCP | testés ; MCP vérifié par un client stdio et par Claude Code |
 | Packs `general`, `ia`, profil `libre-ia` | fait, testé |
-| Skill `audit`, agents `extractor` et `verifier`, commande `/audit` | écrits, conformes à la barre locale ; **jamais joués par un agent réel** |
+| Skill `audit`, agents `extractor` et `verifier`, commande `/audit` | conformes à la barre locale ; **joués une fois sur Claude Code** (lot A : 8 rapports acceptés sur 8) ; `claude plugin validate` réussi |
 | Adaptateurs Claude Code, Codex, OpenCode, Pi (générés) | générés et synchronisés ; **non installés sur chaque harnais** (Pi et OpenCode absents de la machine, Codex et Claude Code non exercés) |
 | Évaluation (lots A, B, C, `eval run | prepare | score`) | déterministe fait ; **étiquettes provisoires posées par un agent**, aucune double annotation humaine, aucune mesure avec modèle |
 | Qualité (`bun run check`) | vert localement ; `reuse lint` et le pin Bun de la CI **non vérifiables localement** |

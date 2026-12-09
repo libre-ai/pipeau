@@ -3,13 +3,14 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { normalizeText } from "../core/normalize.ts";
 import type { Report } from "../core/types.ts";
 import { verifyReport } from "../core/verify.ts";
 import { type LotA, loadLot, pieceMarkdown, sourceMarkdown } from "./lots.ts";
 import { docsOf } from "./run.ts";
 
 const PROMPT = (id: string, dir: string): string =>
-  `Utilise le skill audit. Source à examiner : ${dir}/${id}/source.md (les affirmations d'un fournisseur). Pièce du dossier : ${dir}/${id}/piece.md (seule pièce disponible ; ingère-la aussi pour la citer avec source_id). Décision du lecteur : décider ce que la pièce permet d'écrire. Écris le rapport contrôlé dans ${dir}/${id}.report.json (schéma pipeau.report.v2, source.sha256 de source.md) et n'écris rien d'autre.`;
+  `Utilise le skill audit. Source à examiner : ${dir}/${id}/source.md (les affirmations d'un fournisseur). Pièce du dossier : ${dir}/${id}/piece.md (seule pièce disponible ; ingère-la aussi, cite-la avec son source_id et passe-la à verify avec --evidence). Décision du lecteur : décider ce que la pièce permet d'écrire. Écris le rapport contrôlé dans ${dir}/${id}.report.json (schéma pipeau.report.v2, source.sha256 de source.md) et n'écris rien d'autre.`;
 
 /** Writes the inputs of lot A for a harness run, one folder per piece. */
 export function prepareLotA(
@@ -79,7 +80,15 @@ export function scoreLotA(dir: string, lot: LotA = loadLot<LotA>("a")): Score {
     for (const g of piece.affirmations) {
       s.affirmations += 1;
       if (g.soutien === "CONTRADICTED") s.contradictions_attendues += 1;
-      const got = report?.affirmations.find((a) => a.id === g.id);
+      // The auditor numbers its own claims: match on the quoted sentence first.
+      const wanted = normalizeText(g.texte);
+      const got =
+        report?.affirmations.find(
+          (a) => normalizeText(a.citation) === wanted,
+        ) ??
+        report?.affirmations.find(
+          (a) => a.id === g.id || normalizeText(a.citation).includes(wanted),
+        );
       s.details.push({
         id: g.id,
         gold: g.soutien,

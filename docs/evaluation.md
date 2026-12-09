@@ -30,3 +30,21 @@ Les étiquettes de `evals/lot-*/cases.json` sont **provisoires, posées par un a
 4. on ajoute un lot de promesses réelles, rendues publiques avec accord, annoté de la même façon.
 
 Critère d'utilité à trente jours (inchangé) : trois équipes indépendantes documentent chacune une décision réelle changée ou confirmée par une preuve retrouvée, sur au moins deux domaines. [Pilote historique](pilote.md).
+
+## Première mesure avec un modèle (2026-12-09)
+
+Claude Code 2.1.337, modèle `claude-sonnet-5-5`, plugin chargé depuis ce dépôt, une session par pièce du lot A ([script](../evals/run-harness.sh), [résultat](../evals/results/2026-12-09-claude-code-lot-a.json)).
+
+| Indicateur | Valeur |
+| --- | --- |
+| Rapports acceptés par `pipeau verify` | 8 sur 8 |
+| Citations introuvables | 0 |
+| Accord sur le soutien avec les étiquettes | 19 sur 24 (79 %) |
+| Contradictions : précision, rappel | 7 sur 7, 7 sur 7 |
+| Coût | environ 0,55 USD pour l'essai retenu |
+
+Les cinq écarts sont des nuances entre « rien ne soutient » (UNSUPPORTED) et « hors de nos moyens de trancher » (UNCHECKABLE) pour quatre d'entre eux, et entre SUPPORTED et PARTIAL pour D3 (vrai en valeur absolue, trompeur parce que le volume a baissé). Ce sont des cas où l'étiquette elle-même se discute : c'est exactement ce qu'une double annotation humaine doit trancher.
+
+**À ne pas sur-interpréter.** Étiquettes posées par un agent de la même famille que le modèle évalué, un seul essai par pièce, pièces fictives courtes, un seul harnais. Ce résultat montre que la chaîne fonctionne de bout en bout (le plugin se charge, le skill se déroule, le contrôle accepte), pas que la qualité est établie. Il a aussi révélé deux défauts corrigés : le serveur MCP se fermait aussitôt, et le skill ne disait pas de passer les pièces à `verify --evidence`.
+
+Pas encore mesuré : Codex, OpenCode, Pi (non installés ici), plusieurs essais par pièce (variance), pièces réelles, PDF et PPTX réels.

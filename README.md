@@ -57,7 +57,7 @@ Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 si
 
 ## Évaluer
 
-`pipeau eval run` exécute des contrôles déterministes (étiquettes lisibles, rapports corrompus refusés, faux positifs, attaques). Les étiquettes actuelles sont **provisoires, posées par un agent** : aucune mesure d'accord humain n'est encore publiée. [Protocole d'évaluation](docs/evaluation.md)
+`pipeau eval run` exécute des contrôles déterministes (étiquettes lisibles, rapports corrompus refusés, faux positifs, attaques) ; une première passe avec Claude Code donne 8 rapports acceptés sur 8 et 79 % d’accord avec des étiquettes provisoires. Les étiquettes actuelles sont **provisoires, posées par un agent** : aucune mesure d'accord humain n'est encore publiée. [Protocole d'évaluation](docs/evaluation.md)
 
 ## Documentation
 
