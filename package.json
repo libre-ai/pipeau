@@ -1,8 +1,8 @@
 {
   "name": "@libre-ai/claim-assurance",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Anti-bullshit marketing IA de Libre AI. Analyser une promesse fournisseur, retrouver la preuve et préparer la question à poser en démo.",
+  "description": "Anti-bullshit marketing IA de Libre AI. Trier les sollicitations de fournisseurs IA selon votre besoin et les pièces reçues. Choisir qui rencontrer, quelle preuve demander par mail et quelle offre décliner.",
   "keywords": ["pi-package"],
   "pi": { "skills": ["./skills/ai-claim-auditor"] }
 }

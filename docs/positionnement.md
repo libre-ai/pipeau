@@ -1,6 +1,6 @@
 # Anti-bullshit marketing IA dans la fabrique Libre AI
 
-Une équipe achats apporte la slide du fournisseur et le compte rendu de démo. Elle repart avec la promesse exacte, le passage qui en précise la portée et le test à demander avant de signer. Libre AI applique la même méthode à ses propres fiches produit avant publication. Le dépôt et ses interfaces techniques portent le nom `claim-assurance`.
+Le premier arbitrage arrive dans la boîte mail. L’équipe achats a un besoin, plusieurs sollicitations et un agenda limité. Elle peut réserver une démo sur un dossier précis, demander la pièce qui manque par retour de mail ou décliner une offre hors sujet. Une fois le rendez-vous pris, la même méthode sert à vérifier les promesses en démo. Libre AI l’applique aussi à ses propres fiches avant publication. Le dépôt et ses interfaces techniques portent le nom `claim-assurance`.
 
 ## Une première enquête sur Libre AI
 

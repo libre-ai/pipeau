@@ -1,30 +1,30 @@
 # Anti-bullshit marketing IA
 
-**Le kit de Libre AI pour préparer votre prochaine démo fournisseur.** Donnez la slide à votre agent. Il relève les mots qui engagent le vendeur, les confronte à la démo ou au contrat, puis vous aide à rédiger la question à poser avant de signer.
+**Votre agenda n’est pas une décharge à pitchs IA.** Trois fournisseurs « révolutionnent » votre métier avant même le premier café. Vous avez un créneau jeudi. À qui le donner ?
 
-![Anti-bullshit marketing IA. Sur la plaquette « Agent autonome », le mot autonome est entouré. Une note demande qui clique sur Envoyer.](docs/visuels/claim-assurance.png)
+Collez les sollicitations dans votre agent, avec deux lignes sur votre besoin. Le kit de Libre AI vous aide à choisir **qui rencontrer, à qui demander une preuve par mail et quelle offre décliner**. Pour chaque décision, vous récupérez le passage qui la justifie et une réponse prête à relire.
 
-## Le mot de trop dans la plaquette
+![Anti-bullshit marketing IA, par Libre AI. Une enveloppe bleu nuit propose trente minutes. Sur un agenda en papier ivoire, une note demande « Pour me montrer quoi ? ».](docs/visuels/claim-assurance.png)
 
-> « Notre agent traite les demandes de remboursement de bout en bout, sans intervention humaine. »
+## Jeudi, qui prend le créneau ?
 
-Dans notre exemple fictif, l’agent retrouve la commande et rédige la réponse. **La conseillère vérifie le montant, valide le remboursement et clique sur « Envoyer ».** Si vous achetez un outil pour rédiger les réponses, la démo montre cette capacité. Si vous comptez déléguer tout le remboursement, demandez à voir qui autorise et déclenche le paiement sur un dossier de votre choix.
+Vous gérez un support e-commerce. Le suivi des colis est réglé. Ce qui coince, ce sont les remboursements où le montant réclamé dépasse la facture. Voici ce qui arrive dans votre boîte mail.
 
-**À essayer dans votre agent** — joignez le [dossier du remboursement](examples/agent-autonome.md) et la [méthode](skills/ai-claim-auditor/SKILL.md), puis copiez cette demande :
+| Ce qu’on vous vend | Ce que vous répondez |
+| --- | --- |
+| « Notre IA divise par deux le temps de traitement des tickets. » Le seul lien mène à un agenda. | **Une preuve par mail.** « Sur quels litiges, temps de relecture compris ? Envoyez-moi un avant/après. » |
+| Un fournisseur joint une fiche qui signale l’écart de montant et réserve la validation au conseiller. Il propose de rejouer votre cas. | **Rendez-vous jeudi.** « Nous apportons notre dossier. Montrez-nous comment vous passez de la facture à cette fiche. » |
+| Un spécialiste du suivi de colis précise que les litiges sortent de son périmètre. | **On décline.** « Merci, ce besoin est déjà couvert chez nous. » |
 
-> Je prépare le deuxième rendez-vous avec ce fournisseur. Cite la promesse, montre-moi où un humain reprend la main, puis rédige la ligne de ma note d’achat et le test à demander en démo.
+**Essayez avec votre propre boîte mail.** Donnez à votre agent les messages, les pièces que vous pouvez partager et la [méthode de tri](skills/ai-claim-auditor/SKILL.md). Copiez cette demande :
 
-![Qui fait vraiment le travail dans la démonstration de remboursement ?](docs/visuels/qui-clique.svg)
+> Voilà les pitchs reçus et le problème que mon équipe veut résoudre. À qui donner mon prochain créneau ? Pour chaque offre, cite le passage qui fait la différence. Rédige ma réponse. Si une preuve par mail suffit, demande-la.
 
-## Trois autres phrases à sortir de la slide
+[Essayer les trois sollicitations fictives](examples/trois-sollicitations.md) · [Lire le tri commenté](examples/tri-commente.md) · [Télécharger le carrousel](docs/visuels/presentation-claim-assurance.pdf)
 
-| La promesse | La question à poser en rendez-vous | La pièce à obtenir |
-| --- | --- | --- |
-| « Vos données restent en France. » | Où vont les sauvegardes et les journaux quand le support intervient ? | La carte des flux, avec le lieu de stockage de chaque copie et les accès du support. |
-| « Le déploiement se fait en un clic. » | Pouvez-vous repartir d’un compte vierge et nous montrer ce qu’il faut configurer avant ce clic ? | Le relevé de l’installation, y compris les étapes manuelles. |
-| « Notre IA réduit vos coûts. » | Sur un dossier accepté, combien coûtent la génération, les reprises et la validation humaine ? | Un comparatif sur la même tâche, au même niveau de qualité. |
+## Et si le fournisseur décroche le rendez-vous ?
 
-[Parcourir les 90 promesses du catalogue](docs/collection.md) · [Voir la fiche illustrée pour un rendez-vous](docs/visuels/revue-libre-ai.svg) · [Télécharger le carrousel de présentation](docs/visuels/presentation-claim-assurance.pdf)
+Choisissez le travail que vous voulez le voir faire. Pour un « agent autonome », apportez un dossier où un humain doit autoriser le remboursement. Pour une offre « souveraine », faites situer les sauvegardes et les accès du support. Le catalogue associe à chaque promesse une question et une pièce à demander. [Catalogue](docs/collection.md) · [Exercice de démo](examples/agent-autonome.md)
 
 ## Installer dans votre harnais
 

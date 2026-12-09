@@ -2,27 +2,32 @@
 
 ## Texte à copier
 
-« Sans intervention humaine. »
+« On se cale 30 minutes ? »
 
-C’est écrit sur la plaquette. Dans la démo, une conseillère vérifie le montant du remboursement, le valide et clique sur « Envoyer ». Alors, qu’achète le service client ? Un outil qui prépare la réponse. Pour déléguer aussi le remboursement, il reste une démo à demander.
+Pour me montrer quoi ?
 
-Ce cas fictif ouvre Anti-bullshit marketing IA, le kit de Libre AI pour celles et ceux qui doivent acheter, comparer ou défendre une offre IA en comité.
+Prenez ce cas fictif. Lundi matin, trois vendeurs veulent vous parler d’IA pour le support. Votre équipe, elle, a un problème précis : un client réclame 109 €, la facture indique 89 €, et quelqu’un doit comprendre l’écart.
 
-Prenez une phrase de votre prochaine proposition commerciale. Donnez-la à votre agent avec les pièces du fournisseur. Demandez-lui quelle ligne écrire dans la note d’achat et quel test faire rejouer devant vous.
+Qui mérite le créneau de jeudi ?
 
-Ma question préférée pour « déploiement en un clic » : peut-on commencer avec un compte vierge ?
+Le premier vendeur promet de diviser par deux le temps de traitement. Son seul lien mène à son agenda. Je lui demande un avant/après sur un vrai litige, relecture humaine comprise.
 
-Le cas à essayer et le plugin sont dans le dépôt :
-https://github.com/libre-ai/claim-assurance
+Le deuxième m’envoie une fiche où l’écart est signalé, le remboursement en attente et la décision laissée au conseiller. Il propose de refaire l’exercice sur mon dossier. Lui, je lui garde jeudi.
 
-Et vous, quelle promesse faites-vous systématiquement rejouer en démo ?
+Le troisième explique franchement qu’il traite le suivi de colis. C’est déjà réglé chez nous. On s’épargne une visio.
+
+Voilà à quoi sert Anti-bullshit marketing IA, par Libre AI. Collez le pitch et votre besoin dans votre agent. Vous repartez avec une décision, sa raison et un mail de réponse. Le rendez-vous commence quand on sait ce qu’on veut y vérifier.
+
+Le cas à essayer : https://github.com/libre-ai/claim-assurance
+
+Quelle réponse d’un fournisseur vous fait vraiment ouvrir votre agenda ?
 
 #MarketingIA #Achats #OpenSource
 
 ## Supports
 
-Joindre le [carrousel](visuels/presentation-claim-assurance.pdf) sous le titre « Anti-bullshit marketing IA · Qui clique sur Envoyer ? », ou utiliser la [couverture](visuels/claim-assurance.png) seule.
+Joindre le [carrousel](visuels/presentation-claim-assurance.pdf) sous le titre « Trois pitchs IA. Un créneau jeudi. », ou utiliser la [couverture](visuels/claim-assurance.png) seule.
 
-Texte alternatif : « Anti-bullshit marketing IA, par Libre AI. Une plaquette annonce un agent autonome. Le mot autonome est entouré au crayon rouge. Une note demande qui clique sur Envoyer. »
+Texte alternatif : « Anti-bullshit marketing IA, par Libre AI. Trois enveloppes bleu nuit sur un agenda en papier ivoire. L’une propose trente minutes. Une annotation ambre demande “Pour me montrer quoi ?”. »
 
 Vérifier l’accès public au dépôt avant diffusion.

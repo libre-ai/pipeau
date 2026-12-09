@@ -13,6 +13,10 @@ Le mainteneur recueille les retours volontaires par contribution publique assain
 
 Au lancement, seul l’exemple synthétique est corrigé ici. Les seuils sont des objectifs à mesurer. À J+30, publier les nombres observés avec leurs dénominateurs. Si les critères de qualité et d’usage sont atteints, choisir la deuxième collection avec les équipes participantes. Si l’essai démarre mal, revoir l’entrée du README. Si une source est inventée ou une affirmation étayée accusée à tort, corriger la méthode et rejouer le corpus avant de promouvoir son automatisation.
 
+## Essayer le tri avant rendez-vous
+
+Remettre à chaque relecteur les [trois sollicitations](../examples/trois-sollicitations.md) avec le besoin et le créneau disponible. Recueillir son choix initial, le passage qui le justifie et sa réponse au fournisseur. Faire ensuite relire le tri produit par le harnais. Consigner ce qui a changé et pourquoi. Le [tri commenté](../examples/tri-commente.md) illustre la sortie attendue. Il ne constitue pas une mesure de performance du plugin.
+
 ## Essai local du 9 décembre 2026
 
 Le parcours du README conduit au dossier, à la méthode, au catalogue et au corrigé. À partir du tableau A1, on retrouve 99 événements détectés sur 100 et 99 vraies alertes sur 1 098 alertes, soit 9,02 %. Les deux citations du rapport figurent dans le dossier. Le rapport passe la validation JSON Schema 2020-12 avec Ajv et sa date a été contrôlée séparément. Cette vérification porte sur les fichiers locaux. L’accès anonyme à GitHub reste à confirmer pour dater J0. [Dossier A1](../examples/detection.md) · [Rapport vérifié](../examples/detection.audit.json)
