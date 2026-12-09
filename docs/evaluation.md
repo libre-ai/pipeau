@@ -47,4 +47,6 @@ Les cinq écarts sont des nuances entre « rien ne soutient » (UNSUPPORTED) et 
 
 **À ne pas sur-interpréter.** Étiquettes posées par un agent de la même famille que le modèle évalué, un seul essai par pièce, pièces fictives courtes, un seul harnais. Ce résultat montre que la chaîne fonctionne de bout en bout (le plugin se charge, le skill se déroule, le contrôle accepte), pas que la qualité est établie. Il a aussi révélé deux défauts corrigés : le serveur MCP se fermait aussitôt, et le skill ne disait pas de passer les pièces à `verify --evidence`.
 
-Pas encore mesuré : Codex, OpenCode, Pi (non installés ici), plusieurs essais par pièce (variance), pièces réelles, PDF et PPTX réels.
+Codex 0.175.0 : le skill copié sous `.agents/skills/audit` a été trouvé et lu, mais `codex exec` non interactif a bloqué l'exécution des commandes (demande d'approbation sans client) ; aucune mesure, et le contournement du bac à sable n'a pas été utilisé.
+
+Pas encore mesuré : OpenCode et Pi (non installés ici), Codex de bout en bout, plusieurs essais par pièce (variance), pièces réelles, PDF et PPTX réels.
