@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Libre AI contributors
+# SPDX-License-Identifier: Apache-2.0
+name: licensing
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  licensing:
+    uses: libre-ai/project-governance/.github/workflows/reusable-licensing.yml@fb4a20fa7b0cd0eef76b59c55e22d6e73817bcd7
+    with:
+      tooling_ref: fb4a20fa7b0cd0eef76b59c55e22d6e73817bcd7
