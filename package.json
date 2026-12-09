@@ -2,7 +2,7 @@
   "name": "pipeau",
   "version": "0.5.0",
   "description": "Pipeau, le détecteur de pipeau IA : passe au crible les promesses d’une présentation, d’une page, d’un document ou d’une vidéo (transcript) et vérifie mécaniquement chaque citation.",
-  "license": "Apache-2.0",
+  "license": "SEE LICENSE IN LICENSING.md",
   "homepage": "https://github.com/libre-ai/pipeau#readme",
   "repository": {
     "type": "git",
@@ -48,6 +48,7 @@
     ".claude-plugin",
     ".mcp.json",
     "README.md",
+    "LICENSING.md",
     "LICENSES",
     "REUSE.toml"
   ],
