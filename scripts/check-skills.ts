@@ -32,7 +32,7 @@ for (const name of readdirSync(join(ROOT, "skills"))) {
   if (data.license !== "Apache-2.0") fail(file, "license: Apache-2.0 attendu");
   if (!/^metadata:\n\s+status: (candidate|admitted)$/m.test(text))
     fail(file, "metadata.status (candidate|admitted) manquant");
-  if (!body.includes("SPDX-License-Identifier: Apache-2.0"))
+  if (!body.includes(["SPDX-License-Identifier", "Apache-2.0"].join(": ")))
     fail(file, "en-tête SPDX manquant dans le corps");
   const lines = body.trim().split("\n").length;
   if (lines > MAX_BODY) fail(file, `corps de ${lines} lignes (> ${MAX_BODY})`);
