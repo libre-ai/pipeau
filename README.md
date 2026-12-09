@@ -4,7 +4,9 @@
 
 Collez les sollicitations dans votre agent, avec deux lignes sur votre besoin. Le kit de Libre AI vous aide à choisir **qui rencontrer, à qui demander une preuve par mail et quelle offre décliner**. Pour chaque décision, vous récupérez le passage qui la justifie et une réponse prête à relire.
 
-![Anti-bullshit marketing IA, par Libre AI. Une enveloppe bleu nuit propose trente minutes. Sur un agenda en papier ivoire, une note demande « Pour me montrer quoi ? ».](docs/visuels/claim-assurance.png)
+![Illustration animée. Trois sollicitations se déplient. A demande une mesure, B mérite le créneau de jeudi et C est hors besoin.](docs/visuels/tri-en-mouvement.svg)
+
+[Voir la version fixe](docs/visuels/tri-avant-rendez-vous.png) · [Lire la vidéo de 15 secondes](docs/visuels/tri-avant-rendez-vous.mp4)
 
 ## Jeudi, qui prend le créneau ?
 
@@ -20,9 +22,7 @@ Vous gérez un support e-commerce. Le suivi des colis est réglé. Ce qui coince
 
 > Voilà les pitchs reçus et le problème que mon équipe veut résoudre. À qui donner mon prochain créneau ? Pour chaque offre, cite le passage qui fait la différence. Rédige ma réponse. Si une preuve par mail suffit, demande-la.
 
-[Essayer les trois sollicitations fictives](examples/trois-sollicitations.md) · [Lire le tri commenté](examples/tri-commente.md) · [Télécharger le carrousel](docs/visuels/presentation-claim-assurance.pdf)
-
-![Le seul lien du pitch mène à un agenda. Avant de réserver, demander un avant/après sur un litige, relecture humaine comprise.](docs/visuels/le-lien-du-pitch.svg)
+[Essayer les trois sollicitations fictives](examples/trois-sollicitations.md) · [Lire le tri commenté](examples/tri-commente.md) · [Télécharger le carrousel](docs/visuels/trois-sollicitations.pdf)
 
 ## Et si le fournisseur décroche le rendez-vous ?
 

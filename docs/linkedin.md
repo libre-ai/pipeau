@@ -26,8 +26,12 @@ Quelle réponse d’un fournisseur vous fait vraiment ouvrir votre agenda ?
 
 ## Supports
 
-Joindre le [carrousel](visuels/presentation-claim-assurance.pdf) sous le titre « Trois pitchs IA. Un créneau jeudi. », ou utiliser la [couverture](visuels/claim-assurance.png) seule.
+**Vidéo pour le fil LinkedIn.** Joindre le [MP4 carré, 15 secondes](visuels/tri-avant-rendez-vous.mp4) avec le titre « Qui prend le créneau ? ». Chaque mail s’ouvre sur la pièce fournie, puis le talon se déplie et se détache avec la réponse proposée. La séquence se lit sans le son.
 
-Texte alternatif : « Anti-bullshit marketing IA, par Libre AI. Trois enveloppes bleu nuit sur un agenda en papier ivoire. L’une propose trente minutes. Une annotation ambre demande “Pour me montrer quoi ?”. »
+**Document à feuilleter.** Joindre le [PDF de trois pages](visuels/trois-sollicitations.pdf) pour laisser le lecteur examiner chaque cas à son rythme. Pour un post illustré, utiliser la [synthèse carrée en PNG](visuels/tri-avant-rendez-vous.png).
+
+Texte alternatif : « Trois mails, un créneau jeudi. L’équipe demande une mesure au fournisseur A, accepte la démo du fournisseur B sur un litige de son choix et décline l’offre de suivi colis de C. »
+
+La direction artistique reprend l’ouverture bleu nuit, la découpe du papier, les facettes, le pli pointillé et le talon de décision du site Libre IA. Les titres sont composés en Literata, les textes en Atkinson Hyperlegible Next et les annotations en Caveat. [Direction artistique du site, ADR 0010](https://github.com/libre-ai/project-website/blob/760817eb9d55e5200a90900fc1e0cfbb8a2d8f74/docs/adr/0010-refonte-papier-plie-etat-reel.md)
 
 Vérifier l’accès public au dépôt avant diffusion.
