@@ -26,7 +26,7 @@ Statut au 2026-12-09 : les phases 0 à 3 sont **implémentées localement** sur 
 
 | Sujet | Décision |
 | --- | --- |
-| Nom | **Pipeau**. Le dépôt `claim-assurance` serait renommé (action à ordonner explicitement, GitHub redirige l'ancien nom). |
+| Nom | **Pipeau**. Le dépôt `claim-assurance` a été renommé `pipeau` le 2026-12-09 sur ordre explicite (GitHub redirige l’ancien nom). |
 | Stack | **TypeScript** sur **Bun**, comme `pi-evidence`. Binaire unique par `bun build --compile`. |
 | Langue | **Français d'abord**. Identifiants stables, libellés dans `locales/fr`, anglais en phase 4. |
 | Cibles | Claude Code, Codex, OpenCode, Pi. Aucune clé d'API : le LLM est l'agent hôte. |

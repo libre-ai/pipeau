@@ -1,5 +1,7 @@
 # Pipeau
 
+> **Détecteur de pipeau IA.** On ne cherche pas *qui* a écrit : on cherche *ce qui est affirmé* et *ce qui l’étaye*. [La vision](docs/vision.md)
+
 **Une promesse dit-elle vrai pour autant ?** Pipeau passe au crible les affirmations d'une présentation, d'une page web, d'un document, d'un PDF, d'un diaporama ou d'une vidéo (par son transcript). Il vous rend, pour chaque affirmation décisive, **ce qui est dit**, **ce que les pièces établissent** et **la question qui tranche**.
 
 Le modèle juge, le code contrôle : l'agent lit et qualifie ; la commande `pipeau` retrouve chaque citation dans la source, recalcule les nombres et **refuse un rapport dont une citation ou un passage est inventé**. Aucune clé d'API : c'est votre agent qui lit.
@@ -16,15 +18,16 @@ Plus d'exemples : [le cas du détecteur](examples/detection.md), [les trois soll
 
 ## Installer
 
-Pipeau tourne sur [Bun](https://bun.sh). Il s'utilise comme plugin de quatre harnais, ou seul en ligne de commande.
+Pipeau s'utilise comme plugin de quatre harnais, ou seul en ligne de commande (Node 20 ou plus avec le paquet npm, Bun depuis les sources).
 
 | Harnais | Installation | Usage |
 | --- | --- | --- |
-| **Claude Code** | `claude plugin marketplace add libre-ai/claim-assurance` puis `claude plugin install pipeau@libre-ai-pipeau` | `/pipeau:audit <chemin\|url>` |
+| **Claude Code** | `claude plugin marketplace add libre-ai/pipeau` puis `claude plugin install pipeau@libre-ai` | `/pipeau:audit <chemin\|url>` |
 | **Codex** | copier [`adapters/codex/.agents/skills/audit`](adapters/codex) dans `.agents/skills/` | « Passe ce document au crible avec le skill audit » |
 | **OpenCode** | copier [`adapters/opencode/.opencode`](adapters/opencode) à la racine du projet | `/audit <chemin\|url>` |
-| **Pi** | `pi install git:github.com/libre-ai/claim-assurance` | `/audit <chemin\|url>` |
-| **Seul** | `bun install` puis `bin/pipeau --help` | voir ci-dessous |
+| **Pi** | `pi install git:github.com/libre-ai/pipeau` | `/audit <chemin\|url>` |
+| **Seul (npm)** | `npx pipeau --help` (Node 20 ou plus) ou `npm i -g pipeau` | voir ci-dessous |
+| **Depuis les sources** | `bun install` puis `bin/pipeau --help` | voir ci-dessous |
 
 Les adaptateurs sont générés (`bun run build:adapters`) depuis une source unique : le skill [`audit`](skills/audit/SKILL.md), deux sous-agents en lecture seule et une commande.
 

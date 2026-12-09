@@ -1,6 +1,6 @@
 schema_version: libre-ai.project.v1
-project: claim-assurance
-repository: libre-ai/claim-assurance
+project: pipeau
+repository: libre-ai/pipeau
 kind: tool
 layer: transverse
 statement:
@@ -14,7 +14,7 @@ statement:
   - an API key or a hosted model
   - one agent harness (Claude Code, Codex, OpenCode and Pi are supported)
 summary: Standalone plugin and CLI (Pipeau) that audits claims in presentations, pages, documents and video transcripts.
-current_situation: Version 0.4.0 under development on a feature branch. The deterministic core, CLI, skill and adapters exist; evaluation lots are seeded with agent-annotated labels that still need human review.
+current_situation: Version 0.5.0, published as the npm package pipeau and the Claude Code plugin pipeau@libre-ai. The deterministic core, CLI, skill and adapters exist; evaluation lots are seeded with agent-annotated labels that still need human review.
 scope:
 - Ingestion of text, HTML, URL, PDF, PPTX, DOCX, transcripts and YouTube captions
 - Deterministic scans, claim and report verification, rendering

@@ -1,17 +1,40 @@
 {
-  "name": "@libre-ai/pipeau",
-  "version": "0.4.0",
-  "private": true,
-  "description": "Pipeau : passer au crible les promesses d'une présentation, d'une page, d'un document ou d'une vidéo (transcript). Extrait les affirmations, vérifie mécaniquement chaque citation et rend ce qui est dit, ce qui est établi et la question qui tranche.",
+  "name": "pipeau",
+  "version": "0.5.0",
+  "description": "Pipeau, le détecteur de pipeau IA : passe au crible les promesses d’une présentation, d’une page, d’un document ou d’une vidéo (transcript) et vérifie mécaniquement chaque citation.",
   "license": "Apache-2.0",
+  "homepage": "https://github.com/libre-ai/pipeau#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/libre-ai/pipeau.git"
+  },
+  "bugs": {
+    "url": "https://github.com/libre-ai/pipeau/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
-  "keywords": ["pi-package", "claude-code-plugin", "agent-skill"],
+  "keywords": [
+    "pipeau",
+    "fact-check",
+    "claims",
+    "audit",
+    "ai",
+    "evidence",
+    "pi-package",
+    "claude-code-plugin",
+    "agent-skill"
+  ],
   "bin": {
-    "pipeau": "./bin/pipeau.ts"
+    "pipeau": "./dist/pipeau.mjs"
   },
   "files": [
     "bin",
-    "dist",
+    "dist/pipeau.mjs",
     "src",
     "skills",
     "agents",
@@ -23,13 +46,18 @@
     "extensions",
     "adapters",
     ".claude-plugin",
+    ".mcp.json",
     "README.md",
     "LICENSES",
     "REUSE.toml"
   ],
   "pi": {
-    "extensions": ["./extensions/pi/pipeau.ts"],
-    "skills": ["./skills"],
+    "extensions": [
+      "./extensions/pi/pipeau.ts"
+    ],
+    "skills": [
+      "./skills"
+    ],
     "prompts": []
   },
   "scripts": {
@@ -45,7 +73,9 @@
     "check:markers": "bun scripts/check-markers.ts",
     "eval": "bun bin/pipeau.ts eval run",
     "pack": "bun pm pack --destination dist-pack",
-    "check": "bun run lint && bun run typecheck && bun test && bun run check:skills && bun run check:adapters && bun run check:bundle && bun run check:licenses && bun run check:markers"
+    "check": "bun run lint && bun run typecheck && bun test && bun run check:skills && bun run check:adapters && bun run check:bundle && bun run check:licenses && bun run check:markers && bun run check:brand",
+    "prepack": "bun scripts/bundle.ts",
+    "check:brand": "bun scripts/check-brand.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

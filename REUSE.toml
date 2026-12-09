@@ -13,3 +13,11 @@ path = ["docs/**", "examples/**", "README.md"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Libre AI contributors"
 SPDX-License-Identifier = "CC-BY-4.0"
+
+# Candidate mascot: all rights reserved, unpublished until the two controls of
+# TRADEMARKS.md (project-governance) are complete. Never listed in package.json "files".
+[[annotations]]
+path = ["brand/**", "scripts/build-brand.ts"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Libre AI contributors"
+SPDX-License-Identifier = "LicenseRef-Libre-AI-Brand-1.0"

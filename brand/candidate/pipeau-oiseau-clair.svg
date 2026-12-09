@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-labelledby="t">
+  <title id="t">Pipeau, un oiseau origami qui ne vient pas à l'appeau</title>
+  <polygon points="122,66 150,52 146,108" fill="#b6f2f1" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="150,52 178,72 146,108" fill="#5edada" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="178,72 181,96 146,108" fill="#00bfc0" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="178,72 206,86 181,96" fill="#eeb154" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="122,66 98,80 112,114" fill="#5edada" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="122,66 112,114 146,108" fill="#00bfc0" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="146,108 112,114 170,134" fill="#b6f2f1" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="170,134 112,114 128,152" fill="#5edada" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="112,114 92,142 128,152" fill="#009798" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="98,80 60,112 112,114" fill="#15213b" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="60,112 92,142 112,114" fill="#006b6c" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="60,112 12,152 72,152" fill="#009798" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="12,152 28,170 72,152" fill="#006b6c" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="60,112 72,152 92,142" fill="#00bfc0" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="150,52 140,34 128,40" fill="#00bfc0" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="128,40 122,66 150,52" fill="#5edada" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="98,80 60,96 60,112" fill="#009798" stroke="#15213b" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="153" cy="74" r="4.5" fill="#ffffff" stroke="#15213b" stroke-width="1.5"/>
+  <circle cx="154.2" cy="74" r="1.8" fill="#15213b"/>
+  <g stroke="#15213b" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M118 152 L116 186"/><path d="M134 150 L136 186"/>
+    <path d="M84 186 L172 186"/>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 {
-  "name": "libre-ai-pipeau",
+  "name": "libre-ai",
   "owner": {
     "name": "Libre AI contributors"
   },
@@ -8,7 +8,7 @@
       "name": "pipeau",
       "source": "./",
       "description": "Passer au crible les promesses d'une présentation, d'une page, d'un document ou d'une vidéo (transcript).",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "productivity"
     }
   ]

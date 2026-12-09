@@ -11,7 +11,7 @@ import { frontmatter, packageJson, ROOT, read, walk } from "./lib.ts";
 const pkg = packageJson();
 const SKILL = "audit";
 const AGENTS = ["extractor", "verifier"] as const;
-const REPO = "libre-ai/claim-assurance";
+const REPO = "libre-ai/pipeau";
 
 type Files = Map<string, string>;
 
@@ -36,7 +36,7 @@ function claude(files: Files): void {
   files.set(
     ".claude-plugin/marketplace.json",
     json({
-      name: "libre-ai-pipeau",
+      name: "libre-ai",
       owner: { name: "Libre AI contributors" },
       plugins: [
         {

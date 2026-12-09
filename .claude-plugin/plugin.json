@@ -1,12 +1,12 @@
 {
   "name": "pipeau",
-  "version": "0.4.0",
-  "description": "Pipeau : passer au crible les promesses d'une présentation, d'une page, d'un document ou d'une vidéo (transcript). Extrait les affirmations, vérifie mécaniquement chaque citation et rend ce qui est dit, ce qui est établi et la question qui tranche.",
+  "version": "0.5.0",
+  "description": "Pipeau, le détecteur de pipeau IA : passe au crible les promesses d’une présentation, d’une page, d’un document ou d’une vidéo (transcript) et vérifie mécaniquement chaque citation.",
   "author": {
     "name": "Libre AI contributors"
   },
-  "homepage": "https://github.com/libre-ai/claim-assurance",
-  "repository": "https://github.com/libre-ai/claim-assurance",
+  "homepage": "https://github.com/libre-ai/pipeau",
+  "repository": "https://github.com/libre-ai/pipeau",
   "license": "Apache-2.0",
   "keywords": [
     "fact-check",
