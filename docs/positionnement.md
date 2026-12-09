@@ -1,8 +1,8 @@
-# Anti-bullshit marketing IA dans la fabrique Libre AI
+# AI Bullshit Decoder dans la fabrique Libre IA
 
-Le premier arbitrage arrive dans la boîte mail. L’équipe achats a un besoin, plusieurs sollicitations et un agenda limité. Elle peut réserver une démo sur un dossier précis, demander la pièce qui manque par retour de mail ou décliner une offre hors sujet. Une fois le rendez-vous pris, la même méthode sert à vérifier les promesses en démo. Libre AI l’applique aussi à ses propres fiches avant publication. Le dépôt et ses interfaces techniques portent le nom `claim-assurance`.
+Le service rendu est de qualifier une affirmation pour que quelqu’un puisse la reprendre, la contester ou demander ce qui manque. Le premier domaine est l’IA, où un même mot peut désigner une fonctionnalité en démonstration, une architecture prévue ou un engagement signé. Le classement des sollicitations fournisseurs est une application en aval, au même titre que la relecture documentaire. Le dépôt et ses commandes conservent le nom technique `claim-assurance`.
 
-## Une première enquête sur Libre AI
+## Une première enquête sur Libre IA
 
 Le 9 décembre 2026, une revue documentaire de l’accueil a examiné la phrase « Chaque action d'agent est autorisée, vérifiée et tracée. » Une personne qui envisage de déléguer une mission RH pourrait y lire trois garanties en exploitation. Chaque verbe demande une pièce différente.
 
@@ -16,9 +16,9 @@ La révision examinée du site est `760817eb9d55e5200a90900fc1e0cfbb8a2d8f74`. A
 
 ## Trois ambitions, trois conditions de passage
 
-| Ambition | Usage dans Libre AI | Ce qui justifie la suite |
+| Ambition | Usage dans Libre IA | Ce qui justifie la suite |
 | --- | --- | --- |
-| Anti-bullshit marketing IA | Un acheteur ou une équipe produit ouvre une enquête dans son environnement habituel. La skill, le catalogue, le cas fictif et le rapport JSON local constituent le premier livrable. | Mesurer sur le pilote si des utilisateurs retrouvent la preuve, évitent une accusation injustifiée et documentent une décision. |
+| AI Bullshit Decoder | Un acheteur ou une équipe produit ouvre une enquête dans son environnement habituel. La skill, le catalogue, le cas fictif et le rapport JSON local constituent le premier livrable. | Mesurer sur le pilote si des utilisateurs retrouvent la preuve, évitent une accusation injustifiée et documentent une décision. |
 | Claim Assurance Engine | Un mainteneur pourrait relire un changement de documentation en CI. Un acheteur pourrait réutiliser la même évaluation dans une qualification fournisseur. Une CLI servirait le premier usage et un outil MCP ou une API le second, selon les besoins observés. | Identifier deux consommateurs, leur faire échanger une fiche sur une révision précise, puis vérifier que chacun en conserve les réserves et la condition de réexamen. |
 | Open Claim Protocol | Des opérateurs indépendants pourraient publier, contester et réviser des évaluations d’une même phrase tout en choisissant leur politique de confiance. | Faire circuler une évaluation, une objection et une révision entre deux implémentations indépendantes. Les contrats éprouvés deviennent candidats à la standardisation. |
 

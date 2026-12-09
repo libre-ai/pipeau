@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "familles": [
     {
       "id": "capacites",
@@ -77,6 +77,13 @@
           "affirmation": "Mémoire persistante",
           "question": "Quelles données persistent, combien de temps et pour qui ?",
           "preuve": "Architecture de stockage"
+        },
+        {
+          "id": "capacites-13",
+          "affirmation": "AI-powered",
+          "question": "Quelle opération change si le modèle est désactivé ?",
+          "preuve": "Comparaison sur les mêmes tâches, avec et sans modèle.",
+          "test_propose": "Comparer les dossiers correctement terminés et les reprises dans les deux configurations."
         }
       ]
     },
@@ -156,6 +163,27 @@
           "affirmation": "Sans vendor lock-in",
           "question": "Peut-on quitter le fournisseur avec données, configurations et fonctionnalités ?",
           "preuve": "Exercice de migration"
+        },
+        {
+          "id": "architecture-13",
+          "affirmation": "Réponses sourcées",
+          "question": "Le passage existe-t-il et couvre-t-il exactement la réponse ?",
+          "preuve": "Question, réponse, référence et passage cité dans leur version.",
+          "test_propose": "Pour chaque réponse, pointer la phrase justificative et consigner les cas sans passage correspondant."
+        },
+        {
+          "id": "architecture-14",
+          "affirmation": "GraphRAG",
+          "question": "Quelle tâche bénéficie du graphe à budget et corpus identiques ?",
+          "preuve": "Résultats de recherche comparée et coût total.",
+          "test_propose": "Comparer la pertinence des passages et la qualité des réponses sur les mêmes requêtes."
+        },
+        {
+          "id": "architecture-15",
+          "affirmation": "Compatible MCP",
+          "question": "Quelles opérations du protocole ont été essayées avec quel client et quelle identité ?",
+          "preuve": "Versions, capacités déclarées et traces d’intégration.",
+          "test_propose": "Rapprocher chaque opération annoncée d’un résultat observé sur les versions indiquées."
         }
       ]
     },
@@ -235,6 +263,13 @@
           "affirmation": "Sécurité certifiée",
           "question": "Quel périmètre, quelle version et quelles exclusions ?",
           "preuve": "Certificat et rapport associé"
+        },
+        {
+          "id": "securite-13",
+          "affirmation": "Agent sécurisé",
+          "question": "Qui a le droit de proposer, autoriser et exécuter chaque action ?",
+          "preuve": "Matrice des identités et permissions, décisions du contrôle et traces d’exécution.",
+          "test_propose": "Relire des traces de contrôles existants et rapprocher identité, décision et effet observé."
         }
       ]
     },
@@ -314,6 +349,13 @@
           "affirmation": "Réversibilité garantie",
           "question": "La reconstruction est-elle réalisable sans le fournisseur ?",
           "preuve": "Exercice de sortie"
+        },
+        {
+          "id": "souverainete-13",
+          "affirmation": "Sans dépendance étrangère",
+          "question": "Quelles dépendances demeurent pour l’activation, le calcul, les mises à jour et l’assistance ?",
+          "preuve": "Inventaire des dépendances et entités opératrices, version datée.",
+          "test_propose": "Identifier pour chaque dépendance son opérateur et les conditions réelles de remplacement."
         }
       ]
     },
@@ -387,6 +429,13 @@
           "affirmation": "Production-ready",
           "question": "Quels critères opérationnels ont été validés ?",
           "preuve": "Historique d'exploitation"
+        },
+        {
+          "id": "benchmarks-12",
+          "affirmation": "Niveau expert",
+          "question": "Sur quelles tâches inédites, avec quels experts et quelles ressources ?",
+          "preuve": "Échantillon tenu à part, consignes, temps et résultats individuels.",
+          "test_propose": "Comparer les résultats sur les mêmes dossiers en incluant erreurs et abandons."
         }
       ]
     },
@@ -466,6 +515,13 @@
           "affirmation": "Avantage concurrentiel durable",
           "question": "Quelle barrière empêche la réplication de la solution ?",
           "preuve": "Analyse de différenciation"
+        },
+        {
+          "id": "economie-13",
+          "affirmation": "Coût par token imbattable",
+          "question": "Combien coûte un dossier correctement traité, revue comprise ?",
+          "preuve": "Consommation totale, frais de revue et nombre de dossiers acceptés.",
+          "test_propose": "Comparer le coût complet par dossier accepté au même seuil de qualité."
         }
       ]
     },
@@ -539,6 +595,13 @@
           "affirmation": "Infrastructure maîtrisée",
           "question": "Quels composants ne peuvent pas être réparés ou remplacés indépendamment ?",
           "preuve": "Cartographie des dépendances"
+        },
+        {
+          "id": "exploitation-12",
+          "affirmation": "No-code",
+          "question": "Qui prépare les règles, les connecteurs et les exceptions ?",
+          "preuve": "Journal d’installation sur un environnement vierge.",
+          "test_propose": "Relever chaque intervention nécessaire avant le premier traitement utilisable."
         }
       ]
     },
@@ -594,6 +657,13 @@
           "affirmation": "100 % renouvelable",
           "question": "Correspondance annuelle ou alimentation effective au moment du calcul ?",
           "preuve": "Données énergétiques"
+        },
+        {
+          "id": "environnement-09",
+          "affirmation": "Green AI",
+          "question": "Quelle consommation par tâche réussie à qualité égale ?",
+          "preuve": "Mesure énergétique avec périmètre, charge et taux de réussite.",
+          "test_propose": "Rapporter l’énergie mesurée aux tâches acceptées en documentant le périmètre matériel."
         }
       ]
     }

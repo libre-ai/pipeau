@@ -1,32 +1,43 @@
-# Anti-bullshit marketing IA
+# AI Bullshit Decoder
 
-**Votre agenda n’est pas une décharge à pitchs IA.** Trois fournisseurs « révolutionnent » votre métier avant même le premier café. Vous avez un créneau jeudi. À qui le donner ?
+**Une réponse cite le bon document. Dit-elle vrai pour autant ?** Libre IA propose un décodeur des promesses de l’IA. Donnez-lui la phrase et les pièces disponibles. Il vous rend ce que vous pouvez affirmer, la limite de cette conclusion et, quand la preuve manque, la question précise qui permettra d’avancer.
 
-Collez les sollicitations dans votre agent, avec deux lignes sur votre besoin. Le kit de Libre AI vous aide à choisir **qui rencontrer, à qui demander une preuve par mail et quelle offre décliner**. Pour chaque décision, vous récupérez le passage qui la justifie et une réponse prête à relire.
+## Un lien juste, une conclusion de trop
 
-![Illustration animée. Trois sollicitations se déplient. A demande une mesure, B mérite le créneau de jeudi et C est hors besoin.](docs/visuels/tri-en-mouvement.svg)
+Dans notre dossier fictif, un assistant dit à un client : « Vous serez remboursé sous 30 jours. » Il cite l’article 4. Ouvrons-le : « Vous disposez de 30 jours après réception pour demander un retour. »
 
-[Voir la version fixe](docs/visuels/tri-avant-rendez-vous.png) · [Lire la vidéo de 15 secondes](docs/visuels/tri-avant-rendez-vous.mp4)
+| Ce qui est dit | Ce qui est établi | Question qui tranche |
+| --- | --- | --- |
+| « Vous avez 30 jours après réception pour demander un retour. » | L’article 4 fixe ce délai. Le support peut reprendre la phrase pour les commandes couvertes par ce guide. | La question sur la demande de retour est résolue. |
+| « Vous serez remboursé sous 30 jours. » | La référence existe. Elle traite d’une autre étape. Le délai de paiement reste inconnu. | Quel texte fixe le délai de remboursement, et à partir de quel événement ? |
 
-## Jeudi, qui prend le créneau ?
+[Ouvrir les quatre pièces](examples/reponses-sourcees.md) · [Comparer avec le décodage complet](examples/reponses-sourcees-decodees.md) · [Voir le rapport JSON](examples/reponses-sourcees.audit.json)
 
-Vous gérez un support e-commerce. Le suivi des colis est réglé. Ce qui coince, ce sont les remboursements où le montant réclamé dépasse la facture. Voici ce qui arrive dans votre boîte mail.
+![Trois promesses IA décodées sur pièces. RAG et entraînement, autonomie et validation humaine, modèle sur site et confidentialité.](docs/visuels/decoder.svg)
 
-| Ce qu’on vous vend | Ce que vous répondez |
+[Voir la vidéo](docs/visuels/decoder.mp4) · [Feuilleter les trois cas IA](docs/visuels/decoder.pdf)
+
+## Essayer sur votre propre document
+
+Joignez une fiche produit, un benchmark ou un contrat, puis la [méthode de la skill](skills/ai-claim-auditor/SKILL.md). Vous pouvez aussi travailler à la main avec le [catalogue des promesses IA](docs/collection.md).
+
+> Cite la promesse exacte. Qu’est-ce que les pièces démontrent, sur quelle version et dans quelles conditions ? Quelle partie reste hypothétique ? Donne-moi la question à poser, la pièce à demander et une phrase que je peux reprendre aujourd’hui.
+
+## Quel genre de preuve chercher ?
+
+| Vous lisez… | Regardez… |
 | --- | --- |
-| « Notre IA divise par deux le temps de traitement des tickets. » Le seul lien mène à un agenda. | **Une preuve par mail.** « Sur quels litiges, temps de relecture compris ? Envoyez-moi un avant/après. » |
-| Un fournisseur joint une fiche qui signale l’écart de montant et réserve la validation au conseiller. Il propose de rejouer votre cas. | **Rendez-vous jeudi.** « Nous apportons notre dossier. Montrez-nous comment vous passez de la facture à cette fiche. » |
-| Un spécialiste du suivi de colis précise que les litiges sortent de son périmètre. | **On décline.** « Merci, ce besoin est déjà couvert chez nous. » |
+| Une capacité démontrée | La tâche réellement terminée, les interventions humaines et les conditions de l’essai. |
+| Une propriété architecturale | Le mécanisme décrit et la trace qui montre où il intervient. Une recherche de documents peut alimenter un modèle au moment de la réponse. Un entraînement demande sa propre preuve. |
+| Une garantie contractuelle | La clause signée, son périmètre, ses exclusions et les conséquences prévues. |
+| Une hypothèse | Le résultat observable qui permettrait de la confirmer ou de l’écarter. |
+| Une affirmation marketing | Le sens concret du terme employé et la première pièce qui permettrait de le vérifier. |
 
-**Essayez avec votre propre boîte mail.** Donnez à votre agent les messages, les pièces que vous pouvez partager et la [méthode de tri](skills/ai-claim-auditor/SKILL.md). Copiez cette demande :
+L’IA fournit les premiers cas : agents, données, performances, sécurité, souveraineté, ouverture, exploitation, économie et environnement. La même méthode s’applique ailleurs. Un scan de prise en charge peut établir quand un colis est parti. Vérifier une promesse « livré en 24 h » demande aussi la preuve de remise au destinataire.
 
-> Voilà les pitchs reçus et le problème que mon équipe veut résoudre. À qui donner mon prochain créneau ? Pour chaque offre, cite le passage qui fait la différence. Rédige ma réponse. Si une preuve par mail suffit, demande-la.
+[Guide des questions et des raccourcis à éviter](docs/decoder.md) · [Exemple d’une métrique exacte mal interprétée](examples/detection-resultat.md) · [Application au tri des fournisseurs](examples/tri-commente.md)
 
-[Essayer les trois sollicitations fictives](examples/trois-sollicitations.md) · [Lire le tri commenté](examples/tri-commente.md) · [Télécharger le carrousel](docs/visuels/trois-sollicitations.pdf)
-
-## Et si le fournisseur décroche le rendez-vous ?
-
-Choisissez le travail que vous voulez le voir faire. Pour un « agent autonome », apportez un dossier où un humain doit autoriser le remboursement. Pour une offre « souveraine », faites situer les sauvegardes et les accès du support. Le catalogue associe à chaque promesse une question et une pièce à demander. [Catalogue](docs/collection.md) · [Exercice de démo](examples/agent-autonome.md)
+Pour explorer les limites d’un chiffre ou consigner une revue, ouvrez [l’atelier HTML](examples/atelier.html) dans un navigateur depuis une copie locale du dépôt. Le simulateur recalcule les alertes quand la fréquence des attaques varie. La grille permet de copier une qualification par dimension avec sa réserve critique.
 
 ## Installer dans votre harnais
 
@@ -51,9 +62,9 @@ claude plugin marketplace add "$CLAIM_ASSURANCE_DIR" --scope local
 claude plugin install claim-assurance@libre-ai-claim-assurance --scope local
 ```
 
-## Libre AI passe aussi ses propres promesses au crible
+## Libre IA passe aussi ses propres promesses au crible
 
-« Chaque action d’agent est autorisée, vérifiée et tracée. » Pour reprendre cette phrase sur son site, l’équipe doit pouvoir montrer quelles actions ont été contrôlées et quelles traces ont été conservées. Le profil Libre AI permet de rattacher le rapport au dossier `pi-evidence` de la version examinée. L’équipe éditoriale décide ensuite de la formulation publiable. [Revue de la promesse](docs/positionnement.md) · [Profil intégré](skills/ai-claim-auditor/references/libre-ai.md)
+« Chaque action d’agent est autorisée, vérifiée et tracée. » Pour reprendre cette phrase sur son site, l’équipe doit pouvoir montrer quelles actions ont été contrôlées et quelles traces ont été conservées. Le profil Libre IA permet de rattacher le rapport au dossier `pi-evidence` de la version examinée. L’équipe éditoriale décide ensuite de la formulation publiable. [Revue de la promesse](docs/positionnement.md) · [Profil intégré](skills/ai-claim-auditor/references/libre-ai.md)
 
 Les outils peuvent relire le [référentiel JSON](skills/ai-claim-auditor/references/claims.json) et le [schéma du rapport](skills/ai-claim-auditor/references/audit.schema.json). Le [cas du détecteur](examples/detection.md) fournit un [exemple de rapport structuré](examples/detection.audit.json).
 

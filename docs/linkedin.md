@@ -1,37 +1,32 @@
-# Anti-bullshit marketing IA · Publication LinkedIn
+# AI Bullshit Decoder · Publication LinkedIn
 
 ## Texte à copier
 
-« On se cale 30 minutes ? »
+Encore une invitation à « découvrir notre IA entraînée sur vos documents ». Avant de bloquer une heure, quelle pièce demander ?
 
-Pour me montrer quoi ?
+Prenons un cas fictif. En démo, on pose une question sur un guide de retour. L’assistant retrouve l’article et le cite. Que vient-on de voir ?
 
-Prenez ce cas fictif. Lundi matin, trois vendeurs veulent vous parler d’IA pour le support. Votre équipe, elle, a un problème précis : un client réclame 109 €, la facture indique 89 €, et quelqu’un doit comprendre l’écart.
+La trace montre quel passage a été fourni au modèle pour répondre. Elle établit que la recherche documentaire a fonctionné sur cet essai. Pour vérifier l’entraînement annoncé, la question à poser est précise. « Quels poids ont changé, et quel relevé d’entraînement permet de le vérifier ? »
 
-Qui mérite le créneau de jeudi ?
+Deux autres promesses méritent le même coup de crayon.
 
-Le premier vendeur promet de diviser par deux le temps de traitement. Son seul lien mène à son agenda. Je lui demande un avant/après sur un vrai litige, relecture humaine comprise.
+« Notre agent est autonome. » Il prépare un remboursement. Qui a les permissions pour le déclencher, et qui l’autorise sur ce dossier ?
 
-Le deuxième m’envoie une fiche où l’écart est signalé, le remboursement en attente et la décision laissée au conseiller. Il propose de refaire l’exercice sur mon dossier. Lui, je lui garde jeudi.
+« Notre IA est privée. » Le modèle tourne chez le client. Qui peut lire les journaux quand le support intervient ?
 
-Le troisième explique franchement qu’il traite le suivi de colis. C’est déjà réglé chez nous. On s’épargne une visio.
+C’est le principe d’AI Bullshit Decoder, par Libre IA. On part des mots exacts de l’offre. On regarde ce que les pièces démontrent. On repart avec une question à envoyer au fournisseur avant de convenir d’une démo.
 
-Voilà à quoi sert Anti-bullshit marketing IA, par Libre AI. Collez le pitch et votre besoin dans votre agent. Vous repartez avec une décision, sa raison et un mail de réponse. Le rendez-vous commence quand on sait ce qu’on veut y vérifier.
+Le dossier de démo, son corrigé et la skill sont ici :
+https://github.com/libre-ai/claim-assurance
 
-Le cas à essayer : https://github.com/libre-ai/claim-assurance
+#IntelligenceArtificielle #RAG #AgentsIA #OpenSource
 
-Quelle réponse d’un fournisseur vous fait vraiment ouvrir votre agenda ?
+## Supports de publication
 
-#MarketingIA #Achats #OpenSource
+Joindre la [vidéo carrée de 15 secondes](visuels/decoder.mp4) sous le titre « Que fait cette IA ? ». Chaque scène ouvre une promesse sur une pièce fictive. Le talon détachable porte la qualification et la question à poser. Utiliser le [carrousel PDF](visuels/decoder.pdf) pour une lecture page à page, ou la [planche PNG](visuels/decoder.png) pour une image seule.
 
-## Supports
+Texte alternatif : « Trois promesses IA se déplient. La recherche d’un passage laisse ouverte la question de l’entraînement. L’agent prépare un brouillon soumis à validation. Le calcul local laisse ouverts les accès du support aux journaux. »
 
-**Vidéo pour le fil LinkedIn.** Joindre le [MP4 carré, 15 secondes](visuels/tri-avant-rendez-vous.mp4) avec le titre « Qui prend le créneau ? ». Chaque mail s’ouvre sur la pièce fournie, puis le talon se déplie et se détache avec la réponse proposée. La séquence se lit sans le son.
-
-**Document à feuilleter.** Joindre le [PDF de trois pages](visuels/trois-sollicitations.pdf) pour laisser le lecteur examiner chaque cas à son rythme. Pour un post illustré, utiliser la [synthèse carrée en PNG](visuels/tri-avant-rendez-vous.png).
-
-Texte alternatif : « Trois mails, un créneau jeudi. L’équipe demande une mesure au fournisseur A, accepte la démo du fournisseur B sur un litige de son choix et décline l’offre de suivi colis de C. »
-
-La direction artistique reprend l’ouverture bleu nuit, la découpe du papier, les facettes, le pli pointillé et le talon de décision du site Libre IA. Les titres sont composés en Literata, les textes en Atkinson Hyperlegible Next et les annotations en Caveat. [Direction artistique du site, ADR 0010](https://github.com/libre-ai/project-website/blob/760817eb9d55e5200a90900fc1e0cfbb8a2d8f74/docs/adr/0010-refonte-papier-plie-etat-reel.md)
+La composition reprend le fond bleu nuit, le papier à facettes et les plis de la maquette de référence du site. Les titres sont composés en Literata, les textes en Atkinson Hyperlegible Next et les annotations en Caveat. [Direction artistique du site Libre IA, ADR 0010](https://github.com/libre-ai/project-website/blob/760817eb9d55e5200a90900fc1e0cfbb8a2d8f74/docs/adr/0010-refonte-papier-plie-etat-reel.md)
 
 Vérifier l’accès public au dépôt avant diffusion.

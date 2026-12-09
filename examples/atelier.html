@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier de qualification · AI Bullshit Decoder</title>
+<style>
+:root{color:#15213b;background:#fbfaf7;font:1rem/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+body{max-width:54rem;margin:auto;padding:1.5rem}h1,h2{font-family:Literata,Georgia,serif;line-height:1.15}h1{font-size:clamp(2rem,7vw,3.8rem)}h2{margin-top:2.5rem}
+label{display:block;margin:.5rem 0}input,select,button,textarea{font:inherit;color:inherit;padding:.35rem}input{width:7rem}
+fieldset{border:1px solid #87909a;padding:1rem}output{display:block;margin:1rem 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.4rem;border-bottom:1px solid #ccd0d1}
+button{margin:.5rem .3rem .5rem 0}textarea{width:95%}:focus-visible{outline:3px solid #1f5bb5}
+</style>
+<main><p>Libre IA · AI Bullshit Decoder</p><h1>Que démontre le dossier ?</h1>
+<h2>Un détecteur annoncé à 99 %</h2><p>Modifiez le flux et les taux. Les effectifs calculés sont des valeurs attendues pour ce scénario fictif.</p>
+<form id="simulation"><fieldset><legend>Flux de requêtes</legend>
+<label>Requêtes analysées <input id="volume" type="number" min="1" step="1" value="100000" required></label>
+<label>Attaques dans le flux (%) <input id="base" type="number" min="0" max="100" step="any" value="0.1" required></label>
+<label>Attaques détectées (%) <input id="rappel" type="number" min="0" max="100" step="any" value="99" required></label>
+<label>Requêtes légitimes signalées (%) <input id="faux" type="number" min="0" max="100" step="any" value="1" required></label>
+</fieldset><output id="resultat" aria-live="polite"></output></form>
+<h2>Qualifier les pièces fournies</h2><p>Pour chaque dimension, évaluez la couverture de la promesse par les pièces applicables. Une dimension critique doit faire l’objet d’une décision explicite.</p>
+<form id="grille"><table><thead><tr><th>Dimension</th><th>Éléments fournis</th></tr></thead><tbody id="dimensions"></tbody></table>
+<label>Réserve critique ou preuve à demander<br><textarea id="reserve" rows="2"></textarea></label>
+<output id="bilan" aria-live="polite"></output>
+<button type="button" id="copier">Copier l’évaluation</button><button type="reset">Réinitialiser la grille</button>
+<textarea id="export" aria-label="Évaluation à copier" hidden readonly></textarea></form>
+<noscript>Le calcul interactif nécessite JavaScript. Le corrigé du cas de détection est disponible dans ce dossier.</noscript></main>
+<script>
+const byId = id => document.getElementById(id);
+const nombre = new Intl.NumberFormat('fr-FR', {maximumFractionDigits: 2});
+function calculer() {
+  const champs = ['volume', 'base', 'rappel', 'faux'].map(byId);
+  if (!champs.every(champ => champ.validity.valid)) {
+    byId('resultat').textContent = 'Saisissez un volume positif et des taux entre 0 et 100 %.';
+    return;
+  }
+  const [volume, base, rappel, faux] = champs.map(champ => champ.valueAsNumber);
+  const attaques = volume * (base / 100);
+  const legitimes = volume - attaques;
+  const vp = attaques * (rappel / 100);
+  const fp = legitimes * (faux / 100);
+  const alertes = vp + fp;
+  const precision = alertes > 0 ? nombre.format(100 * (vp / alertes)) + ' %' : 'indéfinie (aucune alerte)';
+  byId('resultat').textContent = [
+    nombre.format(vp) + ' attaques détectées', nombre.format(attaques - vp) + ' manquées',
+    nombre.format(fp) + ' fausses alertes', nombre.format(legitimes - fp) + ' requêtes légitimes acceptées'
+  ].join(' · ') + '. Part des alertes justifiées : ' + precision + '.';
+}
+const noms = ['Définition', 'Architecture', 'Comparaison', 'Mesure', 'Reproductibilité', 'Représentativité', 'Limites', 'Économie', 'Résilience', 'Réversibilité'];
+const options = ['À examiner', 'Preuve manquante', 'Portée partielle', 'Étayé dans le périmètre', 'Sans objet'];
+const choix = noms.map(nom => {
+  const ligne = byId('dimensions').insertRow();
+  ligne.insertCell().textContent = nom;
+  const select = document.createElement('select');
+  select.setAttribute('aria-label', nom);
+  options.forEach(libelle => select.add(new Option(libelle, libelle)));
+  ligne.insertCell().append(select);
+  return select;
+});
+function resumer() {
+  byId('bilan').textContent = options.map(option => option + ' : ' + choix.filter(c => c.value === option).length).join(' · ');
+  byId('export').hidden = true;
+}
+byId('simulation').addEventListener('submit', event => event.preventDefault());
+byId('simulation').addEventListener('input', calculer);
+byId('grille').addEventListener('input', resumer);
+byId('grille').addEventListener('reset', () => setTimeout(resumer, 0));
+byId('copier').addEventListener('click', async () => {
+  const texte = noms.map((n, i) => n + ' — ' + choix[i].value).join('\n') + '\nRéserve — ' + byId('reserve').value;
+  try {
+    await navigator.clipboard.writeText(texte);
+    byId('bilan').textContent = 'Évaluation copiée.';
+  } catch {
+    const sortie = byId('export');
+    sortie.value = texte; sortie.hidden = false; sortie.select();
+    byId('bilan').textContent = 'Texte sélectionné pour copie manuelle.';
+  }
+});
+calculer(); resumer();
+</script></html>

@@ -1,6 +1,6 @@
 {
   "name": "claim-assurance",
-  "description": "Anti-bullshit marketing IA de Libre AI. Trier les sollicitations de fournisseurs IA selon votre besoin et les pièces reçues. Choisir qui rencontrer, quelle preuve demander par mail et quelle offre décliner.",
-  "version": "0.2.0",
+  "description": "AI Bullshit Decoder de Libre IA. Décoder une promesse en distinguant ce qui est dit, ce que les pièces établissent et la question à poser. Exemples IA, méthode transférable à d’autres métiers.",
+  "version": "0.3.0",
   "author": { "name": "Libre AI contributors" }
 }

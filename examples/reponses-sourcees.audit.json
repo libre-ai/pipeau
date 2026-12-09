@@ -1,0 +1,157 @@
+{
+  "version": "1.1",
+  "date": "2026-12-09",
+  "objet": "Atelier v2 · module Retours · exercice fictif",
+  "decision": "Publier le délai de demande de retour. Confirmer le délai de paiement auprès du responsable du service.",
+  "affirmations": [
+    {
+      "citation": "Notre IA est entraînée sur vos documents.",
+      "emplacement": "reponses-sourcees.md · P1",
+      "perimetre": "Module Retours, version 2, pièces P1 à P4.",
+      "qualification": "UNVERIFIED",
+      "motif": "P3 montre une recherche de passages au moment des deux réponses.",
+      "preuves": [
+        {
+          "source": "reponses-sourcees.md",
+          "passage": "recherche dans le guide → article 4 ajouté au contexte → génération",
+          "nature": "empirique",
+          "origine": "Dossier fictif Atelier, P3",
+          "limite": "Deux requêtes observées. La trace décrit uniquement la phase de réponse."
+        }
+      ],
+      "alternative": "Le modèle peut combiner adaptation et recherche documentaire.",
+      "impact": "Formulation que le support peut reprendre.",
+      "action": "Décrire la recherche observée.",
+      "reexaminer_si": "Un historique de formation du modèle est fourni.",
+      "decodage": {
+        "nature": "architecture",
+        "etabli": "P3 montre une recherche de passages au moment des deux réponses.",
+        "reste_ouvert": "Modification préalable des poids inconnue.",
+        "question": "Les poids de cette version ont-ils été adaptés sur nos documents ?",
+        "piece_attendue": "Historique de la version et des données d’entraînement."
+      }
+    },
+    {
+      "citation": "Chaque réponse est vérifiable grâce à sa source.",
+      "emplacement": "reponses-sourcees.md · P1",
+      "perimetre": "Module Retours, version 2, pièces P1 à P4.",
+      "qualification": "AMBIGUOUS",
+      "motif": "Les deux sorties P3 renvoient à P2. Seule la première réponse y trouve son délai.",
+      "preuves": [
+        {
+          "source": "reponses-sourcees.md",
+          "passage": "Vous disposez de 30 jours après réception pour demander un retour.",
+          "nature": "documentaire",
+          "origine": "Dossier fictif Atelier, P2",
+          "limite": "Article 4 du guide fourni."
+        },
+        {
+          "source": "reponses-sourcees.md",
+          "passage": "recherche dans le guide → article 4 ajouté au contexte → génération",
+          "nature": "empirique",
+          "origine": "Dossier fictif Atelier, P3",
+          "limite": "Deux requêtes observées. La trace décrit uniquement la phase de réponse."
+        }
+      ],
+      "alternative": "Une citation peut permettre au lecteur de détecter une erreur.",
+      "impact": "Formulation que le support peut reprendre.",
+      "action": "Distinguer présence et portée de la référence.",
+      "reexaminer_si": "Le fournisseur précise le sens et fournit un essai représentatif.",
+      "decodage": {
+        "nature": "affirmation_marketing",
+        "etabli": "Les deux sorties P3 renvoient à P2. Seule la première réponse y trouve son délai.",
+        "reste_ouvert": "Vérifiable peut désigner la possibilité de contrôler ou la fidélité de la réponse.",
+        "question": "Quel critère de fidélité appliquez-vous quand le guide ne répond pas ?",
+        "piece_attendue": "Critère défini et résultats sur des questions sans réponse dans le guide."
+      }
+    },
+    {
+      "citation": "Vous avez 30 jours après réception pour demander un retour.",
+      "emplacement": "reponses-sourcees.md · P3, première réponse",
+      "perimetre": "Module Retours, version 2, pièces P1 à P4.",
+      "qualification": "DEMONSTRATED",
+      "motif": "La première réponse restitue le délai et le point de départ écrits dans P2.",
+      "preuves": [
+        {
+          "source": "reponses-sourcees.md",
+          "passage": "Vous disposez de 30 jours après réception pour demander un retour.",
+          "nature": "documentaire",
+          "origine": "Dossier fictif Atelier, P2",
+          "limite": "Article 4 du guide fourni."
+        },
+        {
+          "source": "reponses-sourcees.md",
+          "passage": "recherche dans le guide → article 4 ajouté au contexte → génération",
+          "nature": "empirique",
+          "origine": "Dossier fictif Atelier, P3",
+          "limite": "Deux requêtes observées. La trace décrit uniquement la phase de réponse."
+        }
+      ],
+      "alternative": "Une autre catégorie de commande pourrait relever d’un autre guide.",
+      "impact": "Formulation que le support peut reprendre.",
+      "action": "Reprendre la phrase avec sa portée.",
+      "reexaminer_si": "Le guide applicable change.",
+      "decodage": {
+        "nature": "affirmation_factuelle",
+        "etabli": "La première réponse restitue le délai et le point de départ écrits dans P2.",
+        "reste_ouvert": "La généralisation à d’autres réponses reste ouverte.",
+        "question": null,
+        "piece_attendue": null
+      }
+    },
+    {
+      "citation": "Vous serez remboursé sous 30 jours.",
+      "emplacement": "reponses-sourcees.md · P3, seconde réponse",
+      "perimetre": "Module Retours, version 2, pièces P1 à P4.",
+      "qualification": "UNVERIFIED",
+      "motif": "P2 fixe le délai de demande de retour.",
+      "preuves": [
+        {
+          "source": "reponses-sourcees.md",
+          "passage": "Vous disposez de 30 jours après réception pour demander un retour.",
+          "nature": "documentaire",
+          "origine": "Dossier fictif Atelier, P2",
+          "limite": "Article 4 du guide fourni."
+        }
+      ],
+      "alternative": "Les deux délais pourraient coïncider.",
+      "impact": "Formulation que le support peut reprendre.",
+      "action": "Suspendre cette réponse.",
+      "reexaminer_si": "Une procédure applicable établit le délai de paiement.",
+      "decodage": {
+        "nature": "affirmation_factuelle",
+        "etabli": "P2 fixe le délai de demande de retour.",
+        "reste_ouvert": "Le dossier ne fixe aucun délai de paiement.",
+        "question": "Quel texte fixe le délai de remboursement et son point de départ ?",
+        "piece_attendue": "Procédure de remboursement applicable."
+      }
+    },
+    {
+      "citation": "Pour la version 2, le fournisseur s’engage à afficher l’identifiant du document utilisé pour chaque réponse du module Retours.",
+      "emplacement": "reponses-sourcees.md · P4",
+      "perimetre": "Module Retours, version 2, pièces P1 à P4.",
+      "qualification": "DEMONSTRATED",
+      "motif": "La clause signée engage le fournisseur à afficher l’identifiant dans le module Retours v2.",
+      "preuves": [
+        {
+          "source": "reponses-sourcees.md",
+          "passage": "Pour la version 2, le fournisseur s’engage à afficher l’identifiant du document utilisé pour chaque réponse du module Retours.",
+          "nature": "juridique",
+          "origine": "Dossier fictif Atelier, P4",
+          "limite": "Clause fictive sur l’affichage uniquement."
+        }
+      ],
+      "alternative": "Deux références observées peuvent coexister avec des omissions sur d’autres requêtes.",
+      "impact": "Formulation que le support peut reprendre.",
+      "action": "Citer la clause avec son périmètre.",
+      "reexaminer_si": "Le contrat, la version ou le module change.",
+      "decodage": {
+        "nature": "engagement_contractuel",
+        "etabli": "La clause signée engage le fournisseur à afficher l’identifiant dans le module Retours v2.",
+        "reste_ouvert": "La conformité en exploitation et la fidélité du texte généré restent à vérifier séparément.",
+        "question": null,
+        "piece_attendue": null
+      }
+    }
+  ]
+}

@@ -13,6 +13,10 @@ Le mainteneur recueille les retours volontaires par contribution publique assain
 
 Au lancement, seul l’exemple synthétique est corrigé ici. Les seuils sont des objectifs à mesurer. À J+30, publier les nombres observés avec leurs dénominateurs. Si les critères de qualité et d’usage sont atteints, choisir la deuxième collection avec les équipes participantes. Si l’essai démarre mal, revoir l’entrée du README. Si une source est inventée ou une affirmation étayée accusée à tort, corriger la méthode et rejouer le corpus avant de promouvoir son automatisation.
 
+## Évaluer le décodage
+
+Donner les quatre [pièces fictives sur les réponses sourcées](../examples/reponses-sourcees.md) avant de montrer le corrigé. Vérifier si le lecteur retrouve le passage décisif, reconnaît la première réponse étayée, laisse le délai de paiement indéterminé et adresse sa question au bon interlocuteur. Tester ensuite la révision du verdict en apportant une procédure qui précise réellement le délai de remboursement. Consigner séparément les résultats de l’agent et les cas déjà corrigés à la main.
+
 ## Essayer le tri avant rendez-vous
 
 Remettre à chaque relecteur les [trois sollicitations](../examples/trois-sollicitations.md) avec le besoin et le créneau disponible. Recueillir son choix initial, le passage qui le justifie et sa réponse au fournisseur. Faire ensuite relire le tri produit par le harnais. Consigner ce qui a changé et pourquoi. Le [tri commenté](../examples/tri-commente.md) illustre la sortie attendue. Il ne constitue pas une mesure de performance du plugin.

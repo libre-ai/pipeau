@@ -1,4 +1,4 @@
-# Anti-bullshit marketing IA · Les promesses à passer au crible
+# AI Bullshit Decoder · Catalogue d’investigation
 
 Choisissez la famille de l’affirmation, posez la question indiquée et cherchez la pièce attendue sur la version examinée. Les identifiants permettent de retrouver les entrées dans le [référentiel JSON](../skills/ai-claim-auditor/references/claims.json).
 
@@ -20,6 +20,7 @@ Délimiter les tâches couvertes, puis chercher un cas représentatif hors démo
 | capacites-10 | IA généraliste | Quelles tâches et distributions de données sont couvertes ? | Évaluations diversifiées |
 | capacites-11 | Sans hallucination | Comment sont définies et mesurées les erreurs factuelles ? | Protocole et taux d'erreur |
 | capacites-12 | Mémoire persistante | Quelles données persistent, combien de temps et pour qui ? | Architecture de stockage |
+| capacites-13 | AI-powered | Quelle opération change si le modèle est désactivé ? | Comparaison sur les mêmes tâches, avec et sans modèle. |
 
 ## Architecture et données
 
@@ -39,6 +40,9 @@ Suivre un parcours complet de la donnée sur la version annoncée et relever les
 | architecture-10 | Open weights | Les poids sont-ils accompagnés des éléments permettant leur exploitation et leur modification ? | Artefacts et conditions d'utilisation |
 | architecture-11 | Interopérabilité | Standards ouverts ou intégrations propriétaires ? | Tests avec implémentations tierces |
 | architecture-12 | Sans vendor lock-in | Peut-on quitter le fournisseur avec données, configurations et fonctionnalités ? | Exercice de migration |
+| architecture-13 | Réponses sourcées | Le passage existe-t-il et couvre-t-il exactement la réponse ? | Question, réponse, référence et passage cité dans leur version. |
+| architecture-14 | GraphRAG | Quelle tâche bénéficie du graphe à budget et corpus identiques ? | Résultats de recherche comparée et coût total. |
+| architecture-15 | Compatible MCP | Quelles opérations du protocole ont été essayées avec quel client et quelle identité ? | Versions, capacités déclarées et traces d’intégration. |
 
 ## Sécurité
 
@@ -58,6 +62,7 @@ Rapprocher le périmètre revendiqué des contrôles et des limites dans les rap
 | securite-10 | Protection contre les jailbreaks | Quelle couverture contre les attaques adaptatives ? | Évaluation adversariale |
 | securite-11 | Sandbox sécurisée | Quelle isolation, quelles ressources et quelles sorties réseau ? | Architecture et tests |
 | securite-12 | Sécurité certifiée | Quel périmètre, quelle version et quelles exclusions ? | Certificat et rapport associé |
+| securite-13 | Agent sécurisé | Qui a le droit de proposer, autoriser et exécuter chaque action ? | Matrice des identités et permissions, décisions du contrôle et traces d’exécution. |
 
 ## Souveraineté et conformité
 
@@ -77,6 +82,7 @@ Identifier entité, territoire, sous-traitants, version du contrat et exceptions
 | souverainete-10 | Privacy by design | Quelles données sont évitées, minimisées ou supprimées ? | Flux et tests d'effacement |
 | souverainete-11 | Zero data retention | Quels composants et quelles exceptions sont concernés ? | Configuration et contrat |
 | souverainete-12 | Réversibilité garantie | La reconstruction est-elle réalisable sans le fournisseur ? | Exercice de sortie |
+| souverainete-13 | Sans dépendance étrangère | Quelles dépendances demeurent pour l’activation, le calcul, les mises à jour et l’assistance ? | Inventaire des dépendances et entités opératrices, version datée. |
 
 ## Performances et benchmarks
 
@@ -95,6 +101,7 @@ Recalculer la métrique avec son dénominateur, ses conditions et une référenc
 | benchmarks-09 | Supporte 10 000 utilisateurs | Inscrits, actifs ou concurrents ? | Tests de concurrence |
 | benchmarks-10 | Moins de ressources | À qualité et niveau de service équivalents ? | Benchmark normalisé |
 | benchmarks-11 | Production-ready | Quels critères opérationnels ont été validés ? | Historique d'exploitation |
+| benchmarks-12 | Niveau expert | Sur quelles tâches inédites, avec quels experts et quelles ressources ? | Échantillon tenu à part, consignes, temps et résultats individuels. |
 
 ## Économie et valeur
 
@@ -114,6 +121,7 @@ Recalculer le gain net à volume, qualité et horizon égaux, en incluant revue 
 | economie-10 | Time-to-market réduit | Par rapport à quelle méthode alternative ? | Mesure comparative |
 | economie-11 | Aucun coût de maintenance | Qui gère les mises à jour, incidents et évolutions ? | Modèle d'exploitation |
 | economie-12 | Avantage concurrentiel durable | Quelle barrière empêche la réplication de la solution ? | Analyse de différenciation |
+| economie-13 | Coût par token imbattable | Combien coûte un dossier correctement traité, revue comprise ? | Consommation totale, frais de revue et nombre de dossiers acceptés. |
 
 ## Résilience et exploitation
 
@@ -132,6 +140,7 @@ Comparer le service promis aux exercices datés et aux incidents ou exclusions d
 | exploitation-09 | Déploiement reproductible | Peut-on reconstruire le système depuis ses sources ? | Reconstruction vierge |
 | exploitation-10 | Pas de dette technique | Comment est-elle définie et mesurée ? | Analyse longitudinale |
 | exploitation-11 | Infrastructure maîtrisée | Quels composants ne peuvent pas être réparés ou remplacés indépendamment ? | Cartographie des dépendances |
+| exploitation-12 | No-code | Qui prépare les règles, les connecteurs et les exceptions ? | Journal d’installation sur un environnement vierge. |
 
 ## Environnement
 
@@ -147,6 +156,7 @@ Comparer par tâche réussie à qualité égale, sur des frontières matérielle
 | environnement-06 | Quantification écologique | La baisse des ressources compense-t-elle les éventuelles pertes de qualité ? | Benchmark de bout en bout |
 | environnement-07 | Réduction de l'empreinte grâce à l'IA | Les effets rebond sont-ils pris en compte ? | Scénarios comparatifs |
 | environnement-08 | 100 % renouvelable | Correspondance annuelle ou alimentation effective au moment du calcul ? | Données énergétiques |
+| environnement-09 | Green AI | Quelle consommation par tâche réussie à qualité égale ? | Mesure énergétique avec périmètre, charge et taux de réussite. |
 
 ## Signaux argumentatifs
 
@@ -184,3 +194,5 @@ Chaque signal appelle une investigation. Consignez la pièce qui confirme ou dis
 | B28 | Optimisation de la métrique | Performance sur benchmark sans amélioration métier |
 | B29 | Confusion entre possibilité et probabilité | Une capacité ponctuelle présentée comme systématique |
 | B30 | Argument de nouveauté | Technologie récente présentée comme intrinsèquement supérieure |
+
+Les entrées enrichies du [catalogue JSON](../skills/ai-claim-auditor/references/claims.json) comportent aussi une vérification proposée. Chaque entrée garde son identifiant lors d’une extension. [Schéma du catalogue](../skills/ai-claim-auditor/references/claim.schema.json)

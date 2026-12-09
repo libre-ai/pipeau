@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Évaluation locale Claim Assurance 1.0",
+  "title": "AI Bullshit Decoder · Rapport local 1.0 ou 1.1",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -12,7 +12,10 @@
   ],
   "properties": {
     "version": {
-      "const": "1.0"
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
     },
     "date": {
       "type": "string",
@@ -130,6 +133,51 @@
           "reexaminer_si": {
             "type": "string",
             "minLength": 1
+          },
+          "decodage": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "nature",
+              "etabli",
+              "reste_ouvert",
+              "question",
+              "piece_attendue"
+            ],
+            "properties": {
+              "nature": {
+                "enum": [
+                  "capacite",
+                  "architecture",
+                  "engagement_contractuel",
+                  "hypothese",
+                  "affirmation_marketing",
+                  "affirmation_factuelle"
+                ]
+              },
+              "etabli": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reste_ouvert": {
+                "type": "string",
+                "minLength": 1
+              },
+              "question": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "piece_attendue": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            }
           }
         },
         "allOf": [
@@ -157,6 +205,46 @@
           }
         ]
       }
+    }
+  },
+  "if": {
+    "properties": {
+      "version": {
+        "const": "1.1"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "affirmations": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/contient_decodage"
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "affirmations": {
+        "type": "array",
+        "items": {
+          "not": {
+            "$ref": "#/$defs/contient_decodage"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "contient_decodage": {
+      "type": "object",
+      "properties": {
+        "decodage": true
+      },
+      "required": [
+        "decodage"
+      ]
     }
   }
 }
