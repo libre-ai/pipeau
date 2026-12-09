@@ -1,0 +1,114 @@
+{
+  "schema": "pipeau.lexicon.v1",
+  "signaux": [
+    {
+      "id": "superlatif",
+      "signal": "B01",
+      "libelle": "Superlatif ou multiplicateur sans comparateur",
+      "question": "Meilleur ou plus rapide que quoi, mesuré comment, sur quelle tâche ?",
+      "poids": "moyen",
+      "langue": "*",
+      "motifs": [
+        "\\b(?:le|la|les)\\s+(?:meilleur|meilleure|meilleurs|meilleures)\\b",
+        "\\b(?:le|la|les)\\s+plus\\s+(?:performant|rapide|puissant|fiable|s[ée]curis[ée]|pr[ée]cis|avanc[ée])\\w*\\b",
+        "\\b(?:num[ée]ro\\s+(?:un|1)|n[°o]\\s?1|leader\\s+(?:mondial|du\\s+march[ée]))\\b",
+        "\\b\\d+\\s?(?:x|fois)\\s+(?:plus|moins|mieux)\\b",
+        "\\b(?:the\\s+)?(?:best|fastest)\\b",
+        "\\bmost\\s+(?:accurate|powerful|advanced|secure|reliable)\\b",
+        "\\b(?:world[- ]class|industry[- ]leading|market[- ]leading|best[- ]in[- ]class|state[- ]of[- ]the[- ]art|cutting[- ]edge)\\b",
+        "\\b\\d+\\s?x\\s+(?:faster|better|more|cheaper|less)\\b"
+      ]
+    },
+    {
+      "id": "universel",
+      "signal": "B07",
+      "libelle": "Généralisation ou garantie absolue",
+      "question": "Sur quels cas, quelle version et avec quelles exceptions cette garantie tient-elle ?",
+      "poids": "faible",
+      "langue": "*",
+      "motifs": [
+        "\\b(?:toujours|jamais|garanti(?:e|s|es)?|z[ée]ro\\s+(?:erreur|risque|faille|d[ée]faut))\\b",
+        "\\b100\\s?%\\s+(?:fiable|s[ûu]r|s[ée]curis[ée]|pr[ée]cis|automatis[ée]|des\\s+cas)",
+        "\\b(?:always|never|guaranteed|100\\s?%\\s+(?:reliable|secure|accurate|automated)|zero\\s+(?:errors?|risk|failures?))\\b",
+        "\\bevery\\s+(?:single\\s+)?(?:action|request|task|query|document)\\b",
+        "\\bchaque\\s+(?:action|requ[êe]te|t[âa]che|r[ée]ponse|document)\\b"
+      ]
+    },
+    {
+      "id": "jusqua",
+      "signal": "B29",
+      "libelle": "Maximum présenté comme valeur courante",
+      "question": "Maximum observé sur un cas favorable ou valeur typique ? Quelle distribution ?",
+      "poids": "moyen",
+      "langue": "*",
+      "motifs": ["\\bjusqu['’]à\\s+\\d", "\\bup\\s+to\\s+\\d"]
+    },
+    {
+      "id": "futur",
+      "signal": "B09",
+      "libelle": "Promesse future",
+      "question": "Qu'est-ce qui est disponible aujourd'hui, sur quelle version, et qu'est-ce qui est prévu ?",
+      "poids": "moyen",
+      "langue": "*",
+      "motifs": [
+        "\\b(?:bient[ôo]t|prochainement|à\\s+venir|sera\\s+disponible|seront\\s+disponibles|feuille\\s+de\\s+route|roadmap)\\b",
+        "\\b(?:coming\\s+soon|upcoming|will\\s+(?:soon\\s+)?(?:be\\s+available|support|include|launch|ship))\\b"
+      ]
+    },
+    {
+      "id": "autorite",
+      "signal": "B06",
+      "libelle": "Argument d'autorité ou de popularité",
+      "question": "Quelle référence cliente applicable, sur quel périmètre et avec quel résultat ?",
+      "poids": "moyen",
+      "langue": "*",
+      "motifs": [
+        "\\butilis[ée]e?s?\\s+par\\s+(?:les\\s+)?(?:plus\\s+grand|des\\s+milliers|de\\s+nombreuses|\\d+)",
+        "\\b(?:approuv[ée]e?s?|recommand[ée]e?s?|plébiscit[ée]e?s?)\\s+par\\b",
+        "\\b(?:trusted|used|chosen|recommended)\\s+by\\s+(?:leading|the\\s+world|thousands|over\\s+\\d|top|\\d)",
+        "\\bfortune\\s+(?:100|500)\\b"
+      ]
+    },
+    {
+      "id": "nouveaute",
+      "signal": "B30",
+      "libelle": "Argument de nouveauté",
+      "question": "Qu'apporte concrètement la nouveauté sur la tâche de l'acheteur, mesuré face à l'existant ?",
+      "poids": "faible",
+      "langue": "*",
+      "motifs": [
+        "\\b(?:r[ée]volutionnaire|r[ée]volutionne|disruptif|disruptive|nouvelle\\s+g[ée]n[ée]ration)\\b",
+        "\\b(?:revolutionary|groundbreaking|game[- ]chang\\w+|breakthrough|next[- ]gen(?:eration)?|paradigm\\s+shift)\\b"
+      ]
+    },
+    {
+      "id": "temps-reel",
+      "libelle": "Vitesse annoncée sans mesure",
+      "question": "Latence mesurée (médiane et 95e centile), sur quelle charge et quel matériel ?",
+      "poids": "faible",
+      "langue": "*",
+      "motifs": ["\\b(?:temps\\s+r[ée]el|instantan[ée]ment|en\\s+un\\s+clic)\\b", "\\b(?:real[- ]time|instantly|one[- ]click)\\b"]
+    },
+    {
+      "id": "sans-effort",
+      "libelle": "Simplicité annoncée sans coût d'intégration",
+      "question": "Combien de temps et de personnes pour intégrer, exploiter et corriger ?",
+      "poids": "faible",
+      "langue": "*",
+      "motifs": ["\\b(?:sans\\s+effort|sans\\s+code|cl[ée]\\s+en\\s+main)\\b", "\\b(?:no[- ]code|zero[- ]config|plug[- ]and[- ]play|out[- ]of[- ]the[- ]box|effortless)\\b"]
+    },
+    {
+      "id": "gain-chiffre",
+      "signal": "B10",
+      "libelle": "Gain économique chiffré",
+      "question": "Par rapport à quelle référence, sur quelle période, coûts d'exploitation et de reprise compris ?",
+      "poids": "moyen",
+      "langue": "*",
+      "motifs": [
+        "\\b(?:[ée]conomis\\w+|r[ée]duis\\w+|r[ée]duct\\w+|gagne[zr]?)\\b.{0,40}\\d+\\s?%",
+        "\\b(?:save[sd]?|reduc\\w+|cut[s]?|boost\\w*|increase[sd]?)\\b.{0,40}\\d+\\s?%",
+        "\\b(?:roi|retour\\s+sur\\s+investissement)\\b.{0,40}\\d"
+      ]
+    }
+  ]
+}

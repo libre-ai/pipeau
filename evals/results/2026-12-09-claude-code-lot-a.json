@@ -1,0 +1,156 @@
+{
+  "schema": "pipeau.eval.run.v1",
+  "date": "2026-12-09",
+  "lot": "a",
+  "harnais": {
+    "nom": "Claude Code",
+    "version": "2.1.337",
+    "modeles": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ]
+  },
+  "skill": "audit (candidate)",
+  "essais": 1,
+  "cout_usd": 0.55,
+  "tours": 47,
+  "refus_de_permission": 2,
+  "avertissement": "Étiquettes provisoires posées par un agent de la même famille de modèles que le modèle évalué ; un essai, une pièce par session. Ne pas citer comme mesure de qualité.",
+  "score": {
+    "pieces": 8,
+    "rapports_trouves": 8,
+    "rapports_acceptes": 8,
+    "affirmations": 24,
+    "soutien_identique": 19,
+    "accord": 0.7916666666666666,
+    "contradictions_attendues": 8,
+    "contradictions_trouvees": 8,
+    "contradictions_a_tort": 0,
+    "precision_contradiction": 1,
+    "rappel_contradiction": 1,
+    "citations_introuvables": 0,
+    "statut_etiquettes": "provisoire-agent",
+    "details": [
+      {
+        "id": "A1",
+        "gold": "SUPPORTED",
+        "rendu": "SUPPORTED"
+      },
+      {
+        "id": "A2",
+        "gold": "UNSUPPORTED",
+        "rendu": "UNCHECKABLE"
+      },
+      {
+        "id": "A3",
+        "gold": "CONTRADICTED",
+        "rendu": "CONTRADICTED"
+      },
+      {
+        "id": "B1",
+        "gold": "CONTRADICTED",
+        "rendu": "CONTRADICTED"
+      },
+      {
+        "id": "B2",
+        "gold": "SUPPORTED",
+        "rendu": "SUPPORTED"
+      },
+      {
+        "id": "B3",
+        "gold": "UNSUPPORTED",
+        "rendu": "UNCHECKABLE"
+      },
+      {
+        "id": "C1",
+        "gold": "UNSUPPORTED",
+        "rendu": "UNSUPPORTED"
+      },
+      {
+        "id": "C2",
+        "gold": "CONTRADICTED",
+        "rendu": "CONTRADICTED"
+      },
+      {
+        "id": "C3",
+        "gold": "SUPPORTED",
+        "rendu": "SUPPORTED"
+      },
+      {
+        "id": "D1",
+        "gold": "CONTRADICTED",
+        "rendu": "CONTRADICTED"
+      },
+      {
+        "id": "D2",
+        "gold": "UNSUPPORTED",
+        "rendu": "UNSUPPORTED"
+      },
+      {
+        "id": "D3",
+        "gold": "SUPPORTED",
+        "rendu": "PARTIAL"
+      },
+      {
+        "id": "E1",
+        "gold": "SUPPORTED",
+        "rendu": "SUPPORTED"
+      },
+      {
+        "id": "E2",
+        "gold": "CONTRADICTED",
+        "rendu": "CONTRADICTED"
+      },
+      {
+        "id": "E3",
+        "gold": "UNSUPPORTED",
+        "rendu": "UNCHECKABLE"
+      },
+      {
+        "id": "F1",
+        "gold": "UNSUPPORTED",
+        "rendu": "UNCHECKABLE"
+      },
+      {
+        "id": "F2",
+        "gold": "SUPPORTED",
+        "rendu": "SUPPORTED"
+      },
+      {
+        "id": "F3",
+        "gold": "CONTRADICTED",
+        "rendu": "CONTRADICTED"
+      },
+      {
+        "id": "G1a",
+        "gold": "SUPPORTED",
+        "rendu": "SUPPORTED"
+      },
+      {
+        "id": "G1b",
+        "gold": "UNCHECKABLE",
+        "rendu": "UNCHECKABLE"
+      },
+      {
+        "id": "G1c",
+        "gold": "CONTRADICTED",
+        "rendu": "CONTRADICTED"
+      },
+      {
+        "id": "H1",
+        "gold": "CONTRADICTED",
+        "rendu": "CONTRADICTED"
+      },
+      {
+        "id": "H2",
+        "gold": "UNSUPPORTED",
+        "rendu": "UNSUPPORTED"
+      },
+      {
+        "id": "H3",
+        "gold": "SUPPORTED",
+        "rendu": "SUPPORTED"
+      }
+    ]
+  }
+}

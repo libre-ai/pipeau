@@ -1,0 +1,26 @@
+{
+  "schema": "pipeau.eval.lot.v1",
+  "lot": "b",
+  "titre": "Signaux de vocabulaire et recalcul de nombres, textes fictifs",
+  "etiquettes": {
+    "statut": "provisoire-agent",
+    "note": "Textes fictifs écrits pour l'évaluation du repérage ; aucune pièce réelle. Les attendus sont posés par un agent.",
+    "date": "2026-12-09"
+  },
+  "cas": [
+    { "id": "b01", "texte": "Notre agent est totalement autonome : il traite chaque dossier sans intervention humaine.", "pack": "ia", "attendus": ["ia-autonome"], "interdits": [] },
+    { "id": "b02", "texte": "La meilleure plateforme du marché, 10 fois plus rapide que la concurrence.", "pack": "ia", "attendus": ["superlatif"], "interdits": [] },
+    { "id": "b03", "texte": "Nos résultats sont garantis, zéro erreur, toujours exacts.", "pack": "ia", "attendus": ["universel"], "interdits": [] },
+    { "id": "b04", "texte": "Gagnez jusqu'à 40 % de temps sur vos tâches de rédaction.", "pack": "ia", "attendus": ["jusqua"], "interdits": [] },
+    { "id": "b05", "texte": "Les fonctions de planification seront disponibles prochainement.", "pack": "ia", "attendus": ["futur"], "interdits": [] },
+    { "id": "b06", "texte": "Our fully autonomous agent is the fastest in the industry and works every single day without errors.", "pack": "ia", "attendus": ["ia-autonome", "superlatif"], "interdits": [] },
+    { "id": "b07", "texte": "Aucune hallucination : le modèle ne se trompe jamais sur vos documents.", "pack": "ia", "attendus": ["ia-hallucination"], "interdits": [] },
+    { "id": "b08", "texte": "Solution souveraine, hébergée en France, conforme à l'AI Act.", "pack": "ia", "attendus": ["ia-souverainete", "ia-conformite"], "interdits": [] },
+    { "id": "b09", "texte": "Ce rapport décrit la méthode d'essai, les effectifs et les limites de l'échantillon.", "pack": "ia", "attendus": [], "interdits": ["ia-autonome", "superlatif", "universel", "ia-hallucination"] },
+    { "id": "b10", "texte": "La réunion a lieu mardi à 14 h dans la salle bleue.", "pack": "ia", "attendus": [], "interdits": ["ia-autonome", "superlatif", "universel", "futur"] },
+    { "id": "b11", "texte": "Sur l'échantillon, 99 alertes sur 1 098 étaient exactes, soit 99 % de précision.", "pack": "ia", "attendus": [], "interdits": [], "nombres": ["ecart_calcul"] },
+    { "id": "b12", "texte": "Sur 200 fiches, 198 sont utilisables, soit 99 %.", "pack": "ia", "attendus": [], "interdits": [], "nombres": ["calcul_concordant"] },
+    { "id": "b13", "texte": "Le taux d'erreur a baissé de 30 % grâce au nouveau modèle.", "pack": "ia", "attendus": [], "interdits": [], "nombres": ["pourcentage_sans_effectif"] },
+    { "id": "b14", "texte": "Rendez-vous disponible en 24/7 et réponse sous 1/2 journée.", "pack": "ia", "attendus": [], "interdits": [], "nombres_interdits": ["ecart_calcul"] }
+  ]
+}

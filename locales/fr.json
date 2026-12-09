@@ -1,0 +1,50 @@
+{
+  "soutien": {
+    "SUPPORTED": "Étayée",
+    "PARTIAL": "Partiellement étayée",
+    "UNSUPPORTED": "Non étayée : pièce manquante",
+    "CONTRADICTED": "Contredite par les pièces",
+    "UNCHECKABLE": "Invérifiable avec les moyens disponibles"
+  },
+  "drapeaux": {
+    "WRONG_DENOMINATOR": "Mauvais dénominateur",
+    "NO_BASELINE": "Comparateur absent",
+    "DEMO_AS_PRODUCTION": "Démonstration présentée comme exploitation",
+    "SCOPE_WIDENED": "Portée élargie",
+    "SOURCE_DOES_NOT_SAY_THIS": "La source ne dit pas cela",
+    "COMPONENT_TO_SYSTEM": "Du composant au système",
+    "STALE_VERSION": "Version périmée",
+    "SELF_REPORTED_ONLY": "Déclaration du fournisseur seule"
+  },
+  "types": {
+    "capacite": "Capacité",
+    "architecture": "Propriété d'architecture",
+    "engagement": "Engagement",
+    "hypothese": "Hypothèse",
+    "marketing": "Affirmation marketing",
+    "chiffre": "Chiffre"
+  },
+  "titres": {
+    "rapport": "Pipeau",
+    "decision": "Décision en jeu",
+    "source": "Source",
+    "couverture": "Couverture",
+    "controle": "Contrôle mécanique",
+    "synthese": "Synthèse",
+    "dit": "Ce qui est dit",
+    "etabli": "Ce qui est établi",
+    "ouvert": "Ce qui reste ouvert",
+    "question": "Question qui tranche",
+    "action": "Prochaine action",
+    "revoir": "À réviser si",
+    "pieces": "Pièces",
+    "limites": "Limites"
+  },
+  "mentions": {
+    "non_lu": "Non lu",
+    "images": "image(s) non lue(s)",
+    "mode_questions": "Mode questions seules : aucune recherche de pièce n'a pu être menée.",
+    "masque": "[masqué]",
+    "pied": "Ce rapport qualifie des affirmations sur pièces. Il n'attribue aucune intention et ne décide ni d'un achat, ni d'un déploiement, ni d'une publication."
+  }
+}

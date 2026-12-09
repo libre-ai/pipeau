@@ -1,0 +1,9 @@
+{
+  "schema": "pipeau.pack.v1",
+  "id": "ia",
+  "version": "1.0.0",
+  "titre": "Promesses sur l'IA",
+  "langues": ["fr", "en"],
+  "extends": ["general"],
+  "fichiers": { "catalogue": "catalogue.json", "lexique": "lexique.json" }
+}

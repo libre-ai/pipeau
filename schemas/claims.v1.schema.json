@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/libre-ai/pipeau/schemas/claims.v1.schema.json",
+  "title": "Pipeau · Affirmations retenues v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "source_sha256", "couverture", "claims"],
+  "properties": {
+    "schema": { "const": "pipeau.claims.v1" },
+    "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "couverture": { "$ref": "#/$defs/couverture" },
+    "claims": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "citation", "segment_id", "type", "decision_en_jeu"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "citation": { "type": "string", "minLength": 1 },
+          "segment_id": { "type": "string", "pattern": "^s[0-9]{4,}$" },
+          "type": { "enum": ["capacite", "architecture", "engagement", "hypothese", "marketing", "chiffre"] },
+          "decision_en_jeu": { "type": "string", "minLength": 1 },
+          "signaux": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "couverture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lu", "non_lu", "images_non_lues", "mode"],
+      "properties": {
+        "lu": { "type": "string", "minLength": 1 },
+        "non_lu": { "type": "array", "items": { "type": "string" } },
+        "images_non_lues": { "type": "integer", "minimum": 0 },
+        "mode": { "enum": ["complet", "questions_seules"] }
+      }
+    }
+  }
+}

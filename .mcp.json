@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pipeau": {
+      "command": "bun",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/bin/pipeau.ts",
+        "mcp"
+      ]
+    }
+  }
+}

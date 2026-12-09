@@ -17,7 +17,7 @@ Deux autres promesses méritent le même coup de crayon.
 C’est le principe d’AI Bullshit Decoder, par Libre IA. On part des mots exacts de l’offre. On regarde ce que les pièces démontrent. On repart avec une question à envoyer au fournisseur avant de convenir d’une démo.
 
 Le dossier de démo, son corrigé et la skill sont ici :
-https://github.com/libre-ai/claim-assurance
+https://github.com/libre-ai/pipeau
 
 #IntelligenceArtificielle #RAG #AgentsIA #OpenSource
 

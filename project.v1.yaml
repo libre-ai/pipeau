@@ -1,0 +1,50 @@
+schema_version: libre-ai.project.v1
+project: pipeau
+repository: libre-ai/pipeau
+kind: tool
+layer: transverse
+statement:
+  for: people who must decide on the strength of a presentation, page, document or talk about AI
+  who_faces: promises whose evidence is missing, narrower than claimed or invented by the model summarising them
+  enables: seeing what is said, what the evidence establishes and the question that settles it, with every quotation checked in the source
+  producing:
+  - a checked claims file and report (quotations found verbatim, numbers recomputed)
+  - Markdown or HTML review of each decisive claim
+  without_depending_on:
+  - an API key or a hosted model
+  - one agent harness (Claude Code, Codex, OpenCode and Pi are supported)
+summary: Standalone plugin and CLI (Pipeau) that audits claims in presentations, pages, documents and video transcripts.
+current_situation: Version 0.5.0, published as the npm package pipeau and the Claude Code plugin pipeau@libre-ai. The deterministic core, CLI, skill and adapters exist; evaluation lots are seeded with agent-annotated labels that still need human review.
+scope:
+- Ingestion of text, HTML, URL, PDF, PPTX, DOCX, transcripts and YouTube captions
+- Deterministic scans, claim and report verification, rendering
+- Skill, subagents and per-harness adapters
+non_goals:
+- Judging the truth of a claim without evidence
+- Scoring people or vendors
+- Publishing on a person's behalf
+dependencies:
+- 'on': libre-ai/project-governance
+  why: Skills doctrine and reusable workflows.
+  pinned: github:libre-ai/project-governance#fb4a20fa7b0cd0eef76b59c55e22d6e73817bcd7
+maturity: developer-preview
+confidence: low
+exposure: spec-published
+freshness:
+  last_verified_on: '2026-12-09'
+scope_stability: evolving
+phases:
+- id: deterministic-core
+  title: Deterministic core and CLI
+  exit_criteria:
+  - id: core-checks
+    text: Ingestion, scans, verification and rendering pass the package quality gate.
+    weight: 1
+    status: pending
+- id: field-evaluation
+  title: Field evaluation
+  exit_criteria:
+  - id: human-annotated-lot
+    text: A lot of claims is double-annotated by people and the metrics are published.
+    weight: 1
+    status: pending

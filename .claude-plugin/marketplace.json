@@ -1,11 +1,15 @@
 {
-  "name": "libre-ai-claim-assurance",
-  "owner": { "name": "Libre AI contributors" },
+  "name": "libre-ai",
+  "owner": {
+    "name": "Libre AI contributors"
+  },
   "plugins": [
     {
-      "name": "claim-assurance",
+      "name": "pipeau",
       "source": "./",
-      "description": "AI Bullshit Decoder de Libre IA. Décoder une promesse en distinguant ce qui est dit, ce que les pièces établissent et la question à poser. Exemples IA, méthode transférable à d’autres métiers."
+      "description": "Passer au crible les promesses d'une présentation, d'une page, d'un document ou d'une vidéo (transcript).",
+      "version": "0.5.0",
+      "category": "productivity"
     }
   ]
 }

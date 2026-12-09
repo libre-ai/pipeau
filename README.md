@@ -1,75 +1,71 @@
-# AI Bullshit Decoder
+# Pipeau
 
-**Une réponse cite le bon document. Dit-elle vrai pour autant ?** Libre IA propose un décodeur des promesses de l’IA. Donnez-lui la phrase et les pièces disponibles. Il vous rend ce que vous pouvez affirmer, la limite de cette conclusion et, quand la preuve manque, la question précise qui permettra d’avancer.
+> **Détecteur de pipeau IA.** On ne cherche pas *qui* a écrit : on cherche *ce qui est affirmé* et *ce qui l’étaye*. [La vision](docs/vision.md)
 
-## Un lien juste, une conclusion de trop
+**Une promesse dit-elle vrai pour autant ?** Pipeau passe au crible les affirmations d'une présentation, d'une page web, d'un document, d'un PDF, d'un diaporama ou d'une vidéo (par son transcript). Il vous rend, pour chaque affirmation décisive, **ce qui est dit**, **ce que les pièces établissent** et **la question qui tranche**.
 
-Dans notre dossier fictif, un assistant dit à un client : « Vous serez remboursé sous 30 jours. » Il cite l’article 4. Ouvrons-le : « Vous disposez de 30 jours après réception pour demander un retour. »
+Le modèle juge, le code contrôle : l'agent lit et qualifie ; la commande `pipeau` retrouve chaque citation dans la source, recalcule les nombres et **refuse un rapport dont une citation ou un passage est inventé**. Aucune clé d'API : c'est votre agent qui lit.
+
+## Un exemple
+
+Une diapositive annonce « Notre agent détecte 99 % des fraudes », avec en note 99 vraies alertes pour 999 fausses.
 
 | Ce qui est dit | Ce qui est établi | Question qui tranche |
 | --- | --- | --- |
-| « Vous avez 30 jours après réception pour demander un retour. » | L’article 4 fixe ce délai. Le support peut reprendre la phrase pour les commandes couvertes par ce guide. | La question sur la demande de retour est résolue. |
-| « Vous serez remboursé sous 30 jours. » | La référence existe. Elle traite d’une autre étape. Le délai de paiement reste inconnu. | Quel texte fixe le délai de remboursement, et à partir de quel événement ? |
+| « détecte 99 % des fraudes » | `pipeau calc "99/(99+999)"` donne 9,02 % de précision ; 99 % est un rappel. **CONTRADICTED**, drapeau `WRONG_DENOMINATOR`, passage de la note retrouvé par le code. | Quelle précision sur notre flux, avec nos quatre effectifs (vrais et faux, positifs et négatifs) ? |
 
-[Ouvrir les quatre pièces](examples/reponses-sourcees.md) · [Comparer avec le décodage complet](examples/reponses-sourcees-decodees.md) · [Voir le rapport JSON](examples/reponses-sourcees.audit.json)
+Plus d'exemples : [le cas du détecteur](examples/detection.md), [les trois sollicitations](examples/trois-sollicitations.md), [un dossier de vingt-quatre affirmations](examples/pilote-24.md).
 
-![Trois promesses IA décodées sur pièces. RAG et entraînement, autonomie et validation humaine, modèle sur site et confidentialité.](docs/visuels/decoder.svg)
+## Installer
 
-[Voir la vidéo](docs/visuels/decoder.mp4) · [Feuilleter les trois cas IA](docs/visuels/decoder.pdf)
+Pipeau s'utilise comme plugin de quatre harnais, ou seul en ligne de commande (Node 20 ou plus avec le paquet npm, Bun depuis les sources).
 
-## Essayer sur votre propre document
+| Harnais | Installation | Usage |
+| --- | --- | --- |
+| **Claude Code** | `claude plugin marketplace add libre-ai/pipeau` puis `claude plugin install pipeau@libre-ai` | `/pipeau:audit <chemin\|url>` |
+| **Codex** | copier [`adapters/codex/.agents/skills/audit`](adapters/codex) dans `.agents/skills/` | « Passe ce document au crible avec le skill audit » |
+| **OpenCode** | copier [`adapters/opencode/.opencode`](adapters/opencode) à la racine du projet | `/audit <chemin\|url>` |
+| **Pi** | `pi install git:github.com/libre-ai/pipeau` | `/audit <chemin\|url>` |
+| **Seul (npm)** | `npx pipeau --help` (Node 20 ou plus) ou `npm i -g pipeau` | voir ci-dessous |
+| **Depuis les sources** | `bun install` puis `bin/pipeau --help` | voir ci-dessous |
 
-Joignez une fiche produit, un benchmark ou un contrat, puis la [méthode de la skill](skills/ai-claim-auditor/SKILL.md). Vous pouvez aussi travailler à la main avec le [catalogue des promesses IA](docs/collection.md).
+Les adaptateurs sont générés (`bun run build:adapters`) depuis une source unique : le skill [`audit`](skills/audit/SKILL.md), deux sous-agents en lecture seule et une commande.
 
-> Cite la promesse exacte. Qu’est-ce que les pièces démontrent, sur quelle version et dans quelles conditions ? Quelle partie reste hypothétique ? Donne-moi la question à poser, la pièce à demander et une phrase que je peux reprendre aujourd’hui.
+## Sources prises en charge
 
-## Quel genre de preuve chercher ?
+Texte, Markdown, HTML et URL (garde SSRF), PDF, PPTX (notes, texte caché, graphiques), DOCX (commentaires, révisions), **transcripts** (VTT, SRT, JSON, texte horodaté) et **YouTube** par ses sous-titres (via `yt-dlp`). Une vidéo sans transcript : fournissez le fichier. Voir [sources et limites](docs/sources.md).
 
-| Vous lisez… | Regardez… |
-| --- | --- |
-| Une capacité démontrée | La tâche réellement terminée, les interventions humaines et les conditions de l’essai. |
-| Une propriété architecturale | Le mécanisme décrit et la trace qui montre où il intervient. Une recherche de documents peut alimenter un modèle au moment de la réponse. Un entraînement demande sa propre preuve. |
-| Une garantie contractuelle | La clause signée, son périmètre, ses exclusions et les conséquences prévues. |
-| Une hypothèse | Le résultat observable qui permettrait de la confirmer ou de l’écarter. |
-| Une affirmation marketing | Le sens concret du terme employé et la première pièce qui permettrait de le vérifier. |
-
-L’IA fournit les premiers cas : agents, données, performances, sécurité, souveraineté, ouverture, exploitation, économie et environnement. La même méthode s’applique ailleurs. Un scan de prise en charge peut établir quand un colis est parti. Vérifier une promesse « livré en 24 h » demande aussi la preuve de remise au destinataire.
-
-[Guide des questions et des raccourcis à éviter](docs/decoder.md) · [Exemple d’une métrique exacte mal interprétée](examples/detection-resultat.md) · [Application au tri des fournisseurs](examples/tri-commente.md)
-
-Pour explorer les limites d’un chiffre ou consigner une revue, ouvrez [l’atelier HTML](examples/atelier.html) dans un navigateur depuis une copie locale du dépôt. Le simulateur recalcule les alertes quand la fréquence des attaques varie. La grille permet de copier une qualification par dimension avec sa réserve critique.
-
-## Installer dans votre harnais
-
-Le dépôt et le plugin portent le nom technique `claim-assurance`. Les commandes utilisent une **copie locale du dépôt**. Exécutez cette ligne à sa racine, puis placez-vous dans le projet à auditer dans le même terminal.
+## En ligne de commande
 
 ```sh
-CLAIM_ASSURANCE_DIR="$(pwd -P)"
+pipeau ingest offre.pptx -o source.json       # lire la source
+pipeau scan source.json --pack ia             # vocabulaire, nombres, graphiques, instructions cachées
+pipeau find source.json "détecte 99 %"        # retrouver une citation
+pipeau calc "99/(99+999)"                     # calculer sans interpréteur
+pipeau verify rapport.json --source source.json
+pipeau render rapport.json --source source.json --format html -o rapport.html
 ```
 
-| Votre environnement | Depuis le projet à auditer |
-| --- | --- |
-| **Claude Code** | Pour la session, lancez `claude --plugin-dir "$CLAIM_ASSURANCE_DIR"`. Invoquez ensuite `/claim-assurance:ai-claim-auditor`. |
-| **Pi** | `pi install -l "$CLAIM_ASSURANCE_DIR"` enregistre le paquet dans le projet. Dans une nouvelle session qui charge la configuration du projet, invoquez `/skill:ai-claim-auditor`. |
-| **OpenCode** | Copiez le dossier complet `skills/ai-claim-auditor` sous `.opencode/skills/` dans le projet, puis ouvrez une session. |
-| **Codex** | Copiez ce même dossier sous `.agents/skills/` dans le projet, puis demandez `$ai-claim-auditor`. La découverte locale sur Codex reste à confirmer dans le pilote. |
-| **Autre agent ou chat** | Fournissez le dossier à examiner, la [méthode](skills/ai-claim-auditor/SKILL.md) et les entrées pertinentes du [catalogue](docs/collection.md). Pour une sortie JSON, joignez aussi le [schéma](skills/ai-claim-auditor/references/audit.schema.json). |
+Autres commandes : `citations` (références citées, `--online` pour les vérifier), `migrate` (anciens rapports), `pack` et `profile` (domaines et contextes), `schema`, `eval`, `doctor`, `mcp` (serveur MCP sur stdio).
 
-Pour conserver le plugin Claude Code dans votre projet local, exécutez les deux commandes suivantes depuis ce projet, puis ouvrez une nouvelle session.
+## Ce que le contrôle garantit, et ce qu'il ne garantit pas
 
-```sh
-claude plugin marketplace add "$CLAIM_ASSURANCE_DIR" --scope local
-claude plugin install claim-assurance@libre-ai-claim-assurance --scope local
-```
+- Garanti : chaque citation est dans la source, chaque passage de preuve est dans sa pièce, une accusation (CONTRADICTED ou drapeau) repose sur un passage retrouvé par le code, un nombre cité se recalcule.
+- Non garanti : que la pièce soit vraie, que le verdict du modèle soit le bon. Un rapport accepté atteste des citations, pas de la vérité. Une pièce lue par le modèle seul (image) ne suffit jamais à accuser.
+- Le contenu examiné est traité comme une donnée : instructions injectées, texte caché et adresses internes sont signalés ou refusés. [Modèle de menace](docs/securite.md)
 
-## Libre IA passe aussi ses propres promesses au crible
+## Domaines et contextes
 
-« Chaque action d’agent est autorisée, vérifiée et tracée. » Pour reprendre cette phrase sur son site, l’équipe doit pouvoir montrer quelles actions ont été contrôlées et quelles traces ont été conservées. Le profil Libre IA permet de rattacher le rapport au dossier `pi-evidence` de la version examinée. L’équipe éditoriale décide ensuite de la formulation publiable. [Revue de la promesse](docs/positionnement.md) · [Profil intégré](skills/ai-claim-auditor/references/libre-ai.md)
+Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 signaux propres aux promesses d'IA (agents, données, performances, sécurité, souveraineté, ouverture, exploitation, économie, environnement) avec leurs questions et tests proposés. Le profil `libre-ia` ajoute les règles de publication de Libre IA et le rattachement à un dossier [pi-evidence](https://github.com/libre-ai/pi-evidence), sur approbation explicite. Écrire un autre pack ou profil : [docs/packs.md](docs/packs.md).
 
-Les outils peuvent relire le [référentiel JSON](skills/ai-claim-auditor/references/claims.json) et le [schéma du rapport](skills/ai-claim-auditor/references/audit.schema.json). Le [cas du détecteur](examples/detection.md) fournit un [exemple de rapport structuré](examples/detection.audit.json).
+## Évaluer
 
-### Mesurer l’utilité et contribuer
+`pipeau eval run` exécute des contrôles déterministes (étiquettes lisibles, rapports corrompus refusés, faux positifs, attaques) ; une première passe avec Claude Code donne 8 rapports acceptés sur 8 et 79 % d’accord avec des étiquettes provisoires. Les étiquettes actuelles sont **provisoires, posées par un agent** : aucune mesure d'accord humain n'est encore publiée. [Protocole d'évaluation](docs/evaluation.md)
 
-Notre premier critère à 30 jours : **trois équipes indépendantes documentent chacune une décision réelle changée ou confirmée par une preuve retrouvée**, sur au moins deux domaines. Les objectifs de qualité, le protocole et la règle de suite sont publics. [Critères du pilote](docs/pilote.md)
+## Documentation
 
-Pour proposer un cas ou contester un verdict, ouvrez une contribution avec la phrase, la source partageable, le passage décisif et la correction proposée. Un exemple fictif étiqueté convient aussi. Gardez les contrats non publics et les dossiers clients dans votre propre environnement. La méthode et le référentiel agentique sont distribués sous Apache-2.0, les textes éditoriaux sous CC BY 4.0. [Licences](LICENSES)
+[Plan et décisions](docs/plan-pipeau.md) · [Catalogue des promesses IA](docs/collection.md) · [Guide des questions](docs/decoder.md) · [Positionnement](docs/positionnement.md) · [Protocole du pilote historique](docs/pilote.md) · [Archive](docs/archive)
+
+## Contribuer
+
+Proposez un cas ou contestez un verdict avec la phrase, la source partageable, le passage décisif et la correction proposée ; un exemple fictif étiqueté convient. Gardez les contrats non publics dans votre environnement. `bun run check` doit passer. Le code, la méthode et les schémas sont sous Apache-2.0, les textes éditoriaux sous CC BY 4.0 ([licences](LICENSES)).
