@@ -55,9 +55,9 @@ function claude(files: Files): void {
     json({
       mcpServers: {
         pipeau: {
+          command: "bun",
           // biome-ignore lint/suspicious/noTemplateCurlyInString: placeholder expanded by Claude Code, not by this script
-          command: "${CLAUDE_PLUGIN_ROOT}/bin/pipeau",
-          args: ["mcp"],
+          args: ["${CLAUDE_PLUGIN_ROOT}/bin/pipeau.ts", "mcp"],
         },
       },
     }),

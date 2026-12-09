@@ -212,5 +212,11 @@ export async function serveMcp(): Promise<void> {
       ),
   );
 
-  await server.connect(new StdioServerTransport());
+  const transport = new StdioServerTransport();
+  // The process must stay alive until the client closes the pipe.
+  const closed = new Promise<void>((resolve) => {
+    transport.onclose = resolve;
+  });
+  await server.connect(transport);
+  await closed;
 }

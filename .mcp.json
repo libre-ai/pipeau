@@ -1,8 +1,9 @@
 {
   "mcpServers": {
     "pipeau": {
-      "command": "${CLAUDE_PLUGIN_ROOT}/bin/pipeau",
+      "command": "bun",
       "args": [
+        "${CLAUDE_PLUGIN_ROOT}/bin/pipeau.ts",
         "mcp"
       ]
     }
