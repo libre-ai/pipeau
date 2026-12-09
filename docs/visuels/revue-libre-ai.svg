@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="titre desc">
+<title id="titre">De la phrase à la décision</title><desc id="desc">L’agent extrait la promesse, le contrôle établit le périmètre démontré et l’équipe décide du texte à publier.</desc>
+<rect x="0" y="0" width="1536" height="1024" fill="#fbfaf7"/>
+<text x="76" y="80" fill="#15213b" font-family="Literata, Liberation Serif, serif" font-size="42" font-weight="700">Libre AI</text>
+<text x="76" y="975" fill="#15213b" font-family="Literata, Liberation Serif, serif" font-size="30" font-weight="700">Claim Assurance</text>
+<text x="76" y="211" fill="#15213b" font-family="Literata, Liberation Serif, serif" font-size="77" font-weight="700">De la phrase à la décision</text>
+<text x="78" y="295" fill="#15213b" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="38" font-weight="400">Revue de publication dans un projet Libre AI</text>
+<rect x="76" y="400" width="398" height="5" fill="#1f5bb5"/>
+<text x="76" y="469" fill="#1f5bb5" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="37" font-weight="700">01</text>
+<text x="76" y="547" fill="#15213b" font-family="Literata, Liberation Serif, serif" font-size="47" font-weight="700">L’agent extrait</text>
+<text x="76" y="613" fill="#15213b" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="32" font-weight="400">La citation exacte,</text>
+<text x="76" y="659" fill="#15213b" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="32" font-weight="400">la version et la</text>
+<text x="76" y="705" fill="#15213b" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="32" font-weight="400">propriété annoncée.</text>
+<rect x="565" y="400" width="398" height="5" fill="#1b6e45"/>
+<text x="565" y="469" fill="#1b6e45" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="37" font-weight="700">02</text>
+<text x="565" y="547" fill="#15213b" font-family="Literata, Liberation Serif, serif" font-size="47" font-weight="700">Le contrôle établit</text>
+<text x="565" y="613" fill="#15213b" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="32" font-weight="400">Ce que la pièce</text>
+<text x="565" y="659" fill="#15213b" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="32" font-weight="400">démontre dans les</text>
+<text x="565" y="705" fill="#15213b" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="32" font-weight="400">conditions testées.</text>
+<rect x="1054" y="400" width="398" height="5" fill="#875000"/>
+<text x="1054" y="469" fill="#875000" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="37" font-weight="700">03</text>
+<text x="1054" y="547" fill="#15213b" font-family="Literata, Liberation Serif, serif" font-size="47" font-weight="700">L’équipe décide</text>
+<text x="1054" y="613" fill="#15213b" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="32" font-weight="400">Conserver la phrase,</text>
+<text x="1054" y="659" fill="#15213b" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="32" font-weight="400">préciser sa portée ou</text>
+<text x="1054" y="705" fill="#15213b" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="32" font-weight="400">demander une pièce.</text>
+<path d="M490 531h54m-16 -12l16 12 -16 12" fill="none" stroke="#15213b" stroke-width="4"/>
+<path d="M979 531h54m-16 -12l16 12 -16 12" fill="none" stroke="#15213b" stroke-width="4"/>
+<rect x="76" y="790" width="1382" height="104" fill="#eaf0f6"/>
+<text x="103" y="854" fill="#15213b" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="32" font-weight="400">Une nouvelle version ou une preuve contradictoire déclenche un réexamen.</text>
+<text x="1218" y="975" fill="#445166" font-family="Atkinson Hyperlegible Next, DejaVu Sans, sans-serif" font-size="26" font-weight="400">Profil Libre AI</text>
+</svg>

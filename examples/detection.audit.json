@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "date": "2026-12-09",
+  "objet": "Deux affirmations sur un détecteur IA fictif",
+  "decision": "Demander les quatre effectifs sur un flux représentatif avant de dimensionner la revue.",
+  "affirmations": [
+    {
+      "citation": "Sur cet échantillon, le système détecte 99 % des événements recherchés.",
+      "emplacement": "detection.md, affirmation 1",
+      "perimetre": "Échantillon synthétique A1, version 1",
+      "qualification": "DEMONSTRATED",
+      "motif": "99 / (99 + 1) = 99 %.",
+      "preuves": [
+        {
+          "source": "detection.md#relevé-a1",
+          "passage": "Colonne Événement présent : 99 alertes et 1 absence d’alerte.",
+          "nature": "empirique",
+          "origine": "Relevé synthétique A1 fourni avec le cas",
+          "limite": "Calcul sur un échantillon fictif unique."
+        }
+      ],
+      "alternative": "La prévalence peut différer sur le flux du client.",
+      "impact": "Dimensionnement de la revue humaine des alertes",
+      "action": "Conserver la phrase avec sa réserve.",
+      "reexaminer_si": "La matrice, le seuil ou la population change."
+    },
+    {
+      "citation": "Sur cet échantillon, 99 % des alertes correspondent donc à un événement recherché.",
+      "emplacement": "detection.md, affirmation 2",
+      "perimetre": "Échantillon synthétique A1, version 1",
+      "qualification": "CONTRADICTED",
+      "motif": "99 / (99 + 999) = 9,02 % après arrondi.",
+      "preuves": [
+        {
+          "source": "detection.md#relevé-a1",
+          "passage": "Ligne Alerte : 99 événements présents et 999 absents.",
+          "nature": "empirique",
+          "origine": "Relevé synthétique A1 fourni avec le cas",
+          "limite": "Calcul sur un échantillon fictif unique."
+        }
+      ],
+      "alternative": "99 % correspond au rappel annoncé dans la première phrase.",
+      "impact": "Dimensionnement de la revue humaine des alertes",
+      "action": "Remplacer 99 % par 9,02 % sur cet échantillon.",
+      "reexaminer_si": "La matrice, le seuil ou la population change."
+    }
+  ]
+}

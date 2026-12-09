@@ -1,0 +1,11 @@
+{
+  "name": "libre-ai-claim-assurance",
+  "owner": { "name": "Libre AI contributors" },
+  "plugins": [
+    {
+      "name": "claim-assurance",
+      "source": "./",
+      "description": "Méthode d’audit des affirmations, référentiel IA et profil de revue Libre AI."
+    }
+  ]
+}
