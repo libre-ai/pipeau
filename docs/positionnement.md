@@ -31,10 +31,10 @@ Le premier essai utilise le langage naturel et les fichiers du dépôt. La compa
 | Équipe propriétaire du document | Conserver la phrase et sa révision. Décider d’une correction, d’une publication ou de l’acceptation d’un risque. |
 | claim-assurance | Maintenir la méthode, les questions par domaine, les cas d’étalonnage et le format local. Examiner séparément ce qui est établi, ce qui reste incertain et la décision qu’en tire le lecteur. |
 | pi-evidence et artifact-verification | Fournir respectivement une pièce sur le contrôle exécuté et une vérification d’intégrité de l’artefact. L’auditeur doit encore relier le contenu de la pièce à la propriété annoncée. |
-| product-research et project-governance | Accueillir respectivement les hypothèses produit assainies et les décisions communes. Pour une qualification publique, appliquer l’invariant I-29. L’admission d’une skill dans la collection gouvernée suit sa procédure propre. |
+| project-governance | Accueillir les décisions communes. Pour une qualification publique, appliquer l’invariant I-29. L’admission d’une skill dans la collection gouvernée suit sa procédure propre. |
 | schemas-and-contracts | Examiner la promotion d’un format local lorsque des projets distincts en dépendent. Préserver la version du contrat et la possibilité de relire une ancienne évaluation. |
 
-[Preuves d’exécution](https://github.com/libre-ai/pi-evidence) · [Intégrité des artefacts](https://github.com/libre-ai/artifact-verification) · [Recherche produit](https://github.com/libre-ai/product-research) · [Invariants de gouvernance](https://github.com/libre-ai/project-governance/blob/HEAD/docs/decisions/INVARIANTS.md) · [Admission des skills](https://github.com/libre-ai/project-governance/blob/HEAD/docs/adr/0050-amend-adr-0025-observed-failure-working-signs-collision-replay.md) · [Contrats partagés](https://github.com/libre-ai/schemas-and-contracts)
+[Preuves d’exécution](https://github.com/libre-ai/pi-evidence) · [Intégrité des artefacts](https://github.com/libre-ai/artifact-verification) · [Invariants de gouvernance](https://github.com/libre-ai/project-governance/blob/HEAD/docs/decisions/INVARIANTS.md) · [Admission des skills](https://github.com/libre-ai/project-governance/blob/HEAD/docs/adr/0050-amend-adr-0025-observed-failure-working-signs-collision-replay.md) · [Contrats partagés](https://github.com/libre-ai/schemas-and-contracts)
 
 ## De l’audit ponctuel à une preuve réutilisable
 

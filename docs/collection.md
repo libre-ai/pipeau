@@ -1,6 +1,6 @@
 # AI Bullshit Decoder · Catalogue d’investigation
 
-Choisissez la famille de l’affirmation, posez la question indiquée et cherchez la pièce attendue sur la version examinée. Les identifiants permettent de retrouver les entrées dans le [référentiel JSON](../skills/ai-claim-auditor/references/claims.json).
+Choisissez la famille de l’affirmation, posez la question indiquée et cherchez la pièce attendue sur la version examinée. Les identifiants permettent de retrouver les entrées dans le [référentiel JSON](../packs/ia/catalogue.json).
 
 ## Capacités et autonomie
 
@@ -195,4 +195,4 @@ Chaque signal appelle une investigation. Consignez la pièce qui confirme ou dis
 | B29 | Confusion entre possibilité et probabilité | Une capacité ponctuelle présentée comme systématique |
 | B30 | Argument de nouveauté | Technologie récente présentée comme intrinsèquement supérieure |
 
-Les entrées enrichies du [catalogue JSON](../skills/ai-claim-auditor/references/claims.json) comportent aussi une vérification proposée. Chaque entrée garde son identifiant lors d’une extension. [Schéma du catalogue](../skills/ai-claim-auditor/references/claim.schema.json)
+Les entrées enrichies du [catalogue JSON](../packs/ia/catalogue.json) comportent aussi une vérification proposée. Chaque entrée garde son identifiant lors d’une extension. [Schéma du catalogue](../skills/ai-claim-auditor/references/claim.schema.json)

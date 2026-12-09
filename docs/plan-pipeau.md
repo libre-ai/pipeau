@@ -3,7 +3,24 @@
 
 # Plan Pipeau — de la méthode à l'outil
 
-Statut : proposition du 2026-12-09, non validée, rien de poussé. Ce document remplace l'ambition « méthode + exemples » du dépôt actuel par un outil installable.
+Statut au 2026-12-09 : les phases 0 à 3 sont **implémentées localement** sur la branche `feat/pipeau-v0` (rien de poussé, dépôt non renommé, rien de publié). Ce document remplace l'ambition « méthode + exemples » du dépôt actuel par un outil installable.
+
+### État d'implémentation
+
+| Élément | État |
+| --- | --- |
+| Noyau (schémas, normalisation, vérification, rendu, migration 1.x) | fait, testé |
+| Ingestion texte, HTML/URL, PDF, PPTX, DOCX, transcripts, YouTube (yt-dlp, exécuteur injectable) | fait, testé ; YouTube sans réseau (exécuteur simulé) |
+| Scans (lexique, nombres, graphiques, citations, injection) | fait, testé |
+| CLI, serveur MCP | CLI testée ; MCP **non testé de bout en bout** |
+| Packs `general`, `ia`, profil `libre-ia` | fait, testé |
+| Skill `audit`, agents `extractor` et `verifier`, commande `/audit` | écrits, conformes à la barre locale ; **jamais joués par un agent réel** |
+| Adaptateurs Claude Code, Codex, OpenCode, Pi (générés) | générés et synchronisés ; **non installés sur chaque harnais** (Pi et OpenCode absents de la machine, Codex et Claude Code non exercés) |
+| Évaluation (lots A, B, C, `eval run | prepare | score`) | déterministe fait ; **étiquettes provisoires posées par un agent**, aucune double annotation humaine, aucune mesure avec modèle |
+| Qualité (`bun run check`) | vert localement ; `reuse lint` et le pin Bun de la CI **non vérifiables localement** |
+| Bundle Node (`dist/pipeau.mjs`) | se construit ; **non exécuté** (Node absent de la machine) |
+
+Écart de disposition : un seul paquet (`src/`, `bin/`) au lieu de `packages/`, suffisant tant qu'il n'y a qu'un artefact.
 
 ## 0. Décisions actées
 

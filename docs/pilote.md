@@ -36,7 +36,7 @@ Ces essais portent sur l’installation et la découverte de la méthode. Un ess
 
 ## Rattachement à Libre AI
 
-Essai local avec pi-evidence à la révision `26dc08b`. Dans un dépôt Git temporaire contenant le rapport A1, la recette a vérifié que le rapport comptait deux affirmations. La CLI a produit un dossier `conformant` pour ce critère. La commande `attach` a rattaché le JSON comme pièce de type `report` à cet identifiant. La relecture par `show`, la comparaison octet par octet et le recalcul SHA-256 ont confirmé le rattachement. L’empreinte était `4e23e00bb97ba1264ed8f7e29c5502713a4a0e90f12f326a27851d93ccaff30d`. Les deux qualifications individuelles sont restées dans le JSON et le verdict générique de la pièce valait `UNKNOWN`. [Procédure intégrée](../skills/ai-claim-auditor/references/libre-ai.md)
+Essai local avec pi-evidence à la révision `26dc08b`. Dans un dépôt Git temporaire contenant le rapport A1, la recette a vérifié que le rapport comptait deux affirmations. La CLI a produit un dossier `conformant` pour ce critère. La commande `attach` a rattaché le JSON comme pièce de type `report` à cet identifiant. La relecture par `show`, la comparaison octet par octet et le recalcul SHA-256 ont confirmé le rattachement. L’empreinte était `4e23e00bb97ba1264ed8f7e29c5502713a4a0e90f12f326a27851d93ccaff30d`. Les deux qualifications individuelles sont restées dans le JSON et le verdict générique de la pièce valait `UNKNOWN`. [Procédure intégrée](../profiles/libre-ia/pi-evidence.md)
 
 ## Recueil des premières lectures
 
