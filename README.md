@@ -69,3 +69,17 @@ Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 si
 ## Contribuer
 
 Proposez un cas ou contestez un verdict avec la phrase, la source partageable, le passage décisif et la correction proposée ; un exemple fictif étiqueté convient. Gardez les contrats non publics dans votre environnement. `bun run check` doit passer. Le code, la méthode et les schémas sont sous Apache-2.0, les textes éditoriaux sous CC BY 4.0 ([licences](LICENSES)).
+
+## État du projet
+
+<!-- libre-ai:project-status:begin -->
+<!-- Section générée depuis project.v1.yaml — ne pas éditer à la main. -->
+
+- Situation actuelle : Version 0.5.0, published as the npm package pipeau and the Claude Code plugin pipeau@libre-ai. The deterministic core, CLI, skill and adapters exist; evaluation lots are seeded with agent-annotated labels that still need human review.
+- Maturité : usable
+- Exposition : spec-published
+- Confiance : low
+- Preuves vérifiées le : 2026-12-09
+- Avancement : Avancement non calculable — périmètre à clarifier
+
+<!-- libre-ai:project-status:end -->
