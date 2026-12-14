@@ -27,12 +27,12 @@ dependencies:
 - 'on': libre-ai/project-governance
   why: Skills doctrine and reusable workflows.
   pinned: github:libre-ai/project-governance#fb4a20fa7b0cd0eef76b59c55e22d6e73817bcd7
-maturity: developer-preview
+maturity: usable
 confidence: low
 exposure: spec-published
 freshness:
   last_verified_on: '2026-12-09'
-scope_stability: evolving
+scope_stability: unstable
 phases:
 - id: deterministic-core
   title: Deterministic core and CLI

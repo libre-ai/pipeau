@@ -68,8 +68,8 @@ export function scanLexicon(
     for (const lexicon of lexicons) {
       for (const sig of lexicon.signaux) {
         for (const motif of sig.motifs) {
-          const m = compile(motif).exec(seg.text);
-          if (!m) continue;
+          const m = seg.text.match(compile(motif));
+          if (m?.index === undefined) continue;
           out.push({
             segment_id: seg.id,
             id: sig.id,
