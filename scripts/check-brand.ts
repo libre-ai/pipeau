@@ -1,9 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Libre AI contributors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Fails closed while the mascot is an unpublished candidate (TRADEMARKS.md of
-// libre-ai/project-governance): it must not reach the npm package, the README or
-// the plugin manifest.
+// Fails closed while the mascot is an unpublished candidate (brand/candidate/README.md):
+// it must not reach the npm package, the README or the plugin manifest.
 
 import { ROOT, read } from "./lib.ts";
 

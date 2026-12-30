@@ -38,7 +38,7 @@ Conséquences, et refus qui en découlent :
 
 | Front | Exemples de pipeau | Ce que Pipeau regarde |
 | --- | --- | --- |
-| **La promesse** (deck, page produit, livre blanc, appel d'offres) | « 99 % de détection » sans dénominateur, démo présentée comme production, benchmark maison, « agent » qui est un script, « souverain » sans localisation des traitements | recalcul des nombres, drapeaux `WRONG_DENOMINATOR`, `DEMO_AS_PRODUCTION`, `SCOPE_WIDENED`, pack `ia` (30 signaux) |
+| **La promesse** (deck, page produit, livre blanc, appel d'offres) | « 99 % de détection » sans dénominateur, démo présentée comme production, benchmark maison, « agent » qui est un script, « souverain » sans localisation des traitements | `calc` pour recalculer un nombre, drapeaux `WRONG_DENOMINATOR`, `DEMO_AS_PRODUCTION`, `SCOPE_WIDENED`, pack `ia` (30 signaux) |
 | **La production** (rapport, réponse ou plan rédigé par un agent) | références inventées, chiffres jamais recalculables, « j'ai testé » sans trace, conclusion plus large que les données | `citations`, `calc`, refus d'un rapport dont une citation ou un passage n'existe pas |
 | **La démonstration** (vidéo, webinaire, conférence) | « regardez, ça marche » sans cas contraire, métriques en voix off non recoupées | transcript horodaté, comparaison à la ligne de base absente (`NO_BASELINE`) |
 
@@ -67,7 +67,7 @@ Chaque piste dit ce qui la rendrait honnête ; aucune n'est engagée.
    et aux calculs, qui sont vérifiables mécaniquement.
 3. **Reçu de preuve** : une fiche par audit (affirmations, passages, empreintes des sources, date),
    partageable sans le texte intégral, pour qu'un acheteur ou un relecteur puisse refaire la
-   vérification. S'appuie sur le dossier [pi-evidence](https://github.com/libre-ai/pi-evidence).
+   vérification.
 4. **Catalogue ouvert du pipeau IA** : les 30 signaux du pack `ia` deviennent un catalogue public
    où chaque entrée a un exemple réel, la question qui tranche et le test proposé ; les
    contributions passent par des paquets, pas par du code.
@@ -80,6 +80,6 @@ Chaque piste dit ce qui la rendrait honnête ; aucune n'est engagée.
 
 - Le taux de faux positifs est mesuré et publié, sinon l'outil devient lui-même du pipeau.
 - Aucun verdict n'est présenté comme une vérité : un rapport accepté atteste des citations, pas du
-  fond. [Ce que le contrôle garantit](../README.md#ce-que-le-contrôle-garantit-et-ce-quil-ne-garantit-pas)
+  fond. [Ce que le contrôle fait](../README.md#ce-que-le-contrôle-fait-et-ce-quil-ne-fait-pas)
 - Le nom et l'ironie ne dispensent pas de la méthode : un détecteur de pipeau sans pièce serait
   le premier pipeau.

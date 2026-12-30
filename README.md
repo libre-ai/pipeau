@@ -22,7 +22,7 @@ Plus d'exemples : [le cas du détecteur](examples/detection.md), [les trois soll
 
 | Harnais | Installation | Usage | Ce que l'essai a montré |
 | --- | --- | --- | --- |
-| **Claude Code** | `claude plugin marketplace add libre-ai/pipeau` puis `claude plugin install pipeau@libre-ai` | `/pipeau:audit <chemin\|url>` | Claude Code 2.1.358 : place de marché et plugin installés, sans authentification. `bin/pipeau` n'était pas exécutable dans le plugin installé (« permission refusée ») ; `bun <dossier du plugin>/bin/pipeau.ts` fonctionne. Le bit est corrigé ici, non revérifié. **L'audit lui-même n'a pas été lancé** (session non authentifiée). |
+| **Claude Code** | `claude plugin marketplace add libre-ai/pipeau` puis `claude plugin install pipeau@libre-ai` | `/pipeau:audit <chemin\|url>` | Claude Code 2.1.358 : place de marché et plugin installés, sans authentification. `bin/pipeau` n'était pas exécutable dans le plugin installé (« permission refusée ») ; `bun <dossier du plugin>/bin/pipeau.ts` fonctionne. Le bit est corrigé : depuis un plugin installé à partir d'un clone local, `bin/pipeau calc` s'exécute. **L'audit lui-même n'a pas été lancé** (session non authentifiée). |
 | **Pi** | `pi install git:github.com/libre-ai/pipeau` | « Utilise le skill audit sur `<chemin\|url>` » | Pi 1.12.0 : installé, skill et outil `pipeau` chargés, audit de `examples/detection.md` mené jusqu'à un rapport accepté par `verify`. `/audit` lancé par `pi -p` ne fait rien : demander en clair. Mode interactif non essayé. |
 | **Codex** | cloner le dépôt, `bun install`, puis copier [`adapters/codex/.agents/skills/audit`](adapters/codex) dans `.agents/skills/` | « Passe ce document au crible avec le skill audit » | Codex 0.174.0 : skill trouvé et lu. Avec la seule copie du skill, `pipeau` est introuvable ; l'agent n'a abouti qu'en trouvant un clone déjà présent sur le poste. D'où le clone dans la colonne de gauche. |
 | **OpenCode** | copier [`adapters/opencode/.opencode`](adapters/opencode) à la racine du projet | `/audit <chemin\|url>` | Non essayé. |
@@ -36,13 +36,15 @@ Texte, Markdown, HTML et URL (garde SSRF), PDF, PPTX (notes, texte caché, graph
 
 ## En ligne de commande
 
+Depuis la racine du clone, sur la [note d'exemple](examples/detection.md) et son [rapport](examples/detection.report.json) :
+
 ```sh
-pipeau ingest offre.pptx -o source.json       # lire la source
-pipeau scan source.json --pack ia             # vocabulaire, nombres, graphiques, instructions cachées
-pipeau find source.json "détecte 99 %"        # retrouver une citation
-pipeau calc "99/(99+999)"                     # calculer sans interpréteur
-pipeau verify rapport.json --source source.json
-pipeau render rapport.json --source source.json --format html -o rapport.html
+pipeau ingest examples/detection.md -o source.json   # lire la source
+pipeau scan source.json --pack ia                    # vocabulaire, nombres, graphiques, instructions cachées
+pipeau find source.json "détecte 99 %"               # retrouver une citation
+pipeau calc "99/(99+999)"                            # calculer sans interpréteur
+pipeau verify examples/detection.report.json --source source.json
+pipeau render examples/detection.report.json --source source.json --format html -o rapport.html
 ```
 
 Sans `pipeau` dans le PATH, remplacer `pipeau` par `bun <clone>/bin/pipeau.ts`. Autres commandes : `citations` (références citées, `--online` pour les vérifier), `migrate` (anciens rapports), `pack` et `profile` (domaines et contextes), `schema`, `eval`, `doctor`, `mcp` (serveur MCP sur stdio).
@@ -70,7 +72,7 @@ Ce qui reste : le lecteur peut rejouer `pipeau verify` sur le rapport et la sour
 
 ## Domaines et contextes
 
-Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 signaux propres aux promesses d'IA (agents, données, performances, sécurité, souveraineté, ouverture, exploitation, économie, environnement) avec leurs questions et tests proposés. Le profil `libre-ia` ajoute les règles de publication de Libre IA et le rattachement à un dossier [pi-evidence](https://github.com/libre-ai/pi-evidence), sur approbation explicite. Écrire un autre pack ou profil : [docs/packs.md](docs/packs.md).
+Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 signaux propres aux promesses d'IA (agents, données, performances, sécurité, souveraineté, ouverture, exploitation, économie, environnement) avec leurs questions et tests proposés. Le profil `libre-ia` ajoute les règles de publication de Libre IA. Écrire un autre pack ou profil : [docs/packs.md](docs/packs.md).
 
 ## Évaluer
 
@@ -81,24 +83,16 @@ Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 si
 
 [Protocole, journal d'installation et résultats](docs/evaluation.md)
 
+## Critère d'arrêt
+
+Pipeau est gardé si, sur le [lot de référence](docs/evaluation.md#mesure-de-la-thèse--résultats-2026-12-30) (38 refus relus), après corrections, les refus à tort sont au plus 5 sur 38  
+et aucune citation infidèle du lot n'est acceptée ; sinon le dépôt est supprimé ([#10](https://github.com/libre-ai/pipeau/issues/10)).  
+Les étiquettes du lot, posées par un agent, doivent d'abord être relues par le propriétaire ([#13](https://github.com/libre-ai/pipeau/issues/13)).
+
 ## Documentation
 
-[Plan et décisions](docs/plan-pipeau.md) · [Catalogue des promesses IA](docs/collection.md) · [Guide des questions](docs/decoder.md) · [Positionnement](docs/positionnement.md) · [Protocole du pilote historique](docs/pilote.md) · [Archive](docs/archive)
+[Catalogue des promesses IA](docs/collection.md) · [Guide des questions](docs/decoder.md)
 
 ## Contribuer
 
 Proposez un cas ou contestez un verdict avec la phrase, la source partageable, le passage décisif et la correction proposée ; un exemple fictif étiqueté convient. Gardez les contrats non publics dans votre environnement. `bun run check` doit passer. Le code, la méthode et les schémas sont sous Apache-2.0, les textes éditoriaux sous CC BY 4.0 ([licences](LICENSES)).
-
-## État du projet
-
-<!-- libre-ai:project-status:begin -->
-<!-- Section générée depuis project.v1.yaml — ne pas éditer à la main. -->
-
-- Situation actuelle : Version 0.5.0, not published on any registry (no npm package, no release); it runs from a clone with Bun, or as the Claude Code plugin pipeau@libre-ai installed from this repository. The deterministic core, CLI, skill and adapters exist; evaluation lots are seeded with agent-annotated labels that still need human review.
-- Maturité : usable
-- Exposition : spec-published
-- Confiance : low
-- Preuves vérifiées le : 2026-12-09
-- Avancement : Avancement non calculable — périmètre à clarifier
-
-<!-- libre-ai:project-status:end -->

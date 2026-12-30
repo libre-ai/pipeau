@@ -487,7 +487,6 @@ export async function run(argv: string[], io: IO): Promise<number> {
           bun: toolPresent("bun"),
           "yt-dlp": toolPresent("yt-dlp"),
           ffmpeg: toolPresent("ffmpeg", ["-version"]),
-          evidence: toolPresent("evidence", ["--help"]),
         };
         const packs = listPacks(load).map((p) => p.id);
         const profiles = listProfiles(load).map((p) => p.id);
@@ -502,7 +501,7 @@ export async function run(argv: string[], io: IO): Promise<number> {
             outils_optionnels: tools,
             packs,
             profils: profiles,
-            note: "yt-dlp : sous-titres YouTube. ffmpeg : phase ultérieure. evidence : rattachement pi-evidence.",
+            note: "yt-dlp : sous-titres YouTube. ffmpeg : phase ultérieure.",
           },
           undefined,
         );

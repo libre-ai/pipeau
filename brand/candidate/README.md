@@ -9,8 +9,7 @@ Régénérer : `bun scripts/build-brand.ts`.
 
 ## Statut : candidat
 
-`TRADEMARKS.md` de `libre-ai/project-governance` interdit de publier un élément figuratif tant que
-deux contrôles ne sont pas faits : le texte de licence accepté par le propriétaire, et une revue de
+Le dessin ne se publie pas tant que deux contrôles ne sont pas faits : le texte de licence accepté par le propriétaire, et une revue de
 similarité visuelle datée (EUIPO, INPI, WIPO, références nommées). Ni l'un ni l'autre n'est fait pour
 ce dessin. En conséquence :
 
