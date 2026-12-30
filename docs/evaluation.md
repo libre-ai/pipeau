@@ -50,3 +50,33 @@ Les cinq écarts sont des nuances entre « rien ne soutient » (UNSUPPORTED) et 
 Codex 0.175.0 : le skill copié sous `.agents/skills/audit` a été trouvé et lu, mais `codex exec` non interactif a bloqué l'exécution des commandes (demande d'approbation sans client) ; aucune mesure, et le contournement du bac à sable n'a pas été utilisé.
 
 Pas encore mesuré : OpenCode et Pi (non installés ici), Codex de bout en bout, plusieurs essais par pièce (variance), pièces réelles, PDF et PPTX réels.
+
+## Mesure de la thèse : protocole (écrit le 2026-12-30, avant tout essai)
+
+**Question.** Le contrôle par le code change-t-il quelque chose ? Un modèle qui rédige seul un rapport rend-il des citations que `pipeau verify` aurait refusées ?
+
+**Conditions.** Même harnais, même modèle, même skill, même lot, une session par document.
+
+- *Avec contrôle* : le skill tel quel ; la commande `pipeau` est complète.
+- *Sans contrôle* : même skill, même consigne, plus une phrase (« les commandes `pipeau verify`, `pipeau find` et `pipeau render` ne sont pas disponibles : écris le rapport sans les appeler ») ; la commande refuse ces sous-commandes. `ingest`, `scan`, `calc` et `schema` restent disponibles, parce que le rapport a besoin des segments et de l'empreinte. Le modèle garde son shell : rien ne lui interdit de relire ou de chercher lui-même, c'est ce que fait un modèle seul.
+
+Dans les deux conditions, un enrobage de la commande ([`evals/these/bin/pipeau`](../evals/these/bin/pipeau)) journalise chaque appel et garde une copie de chaque fichier remis à `verify`. Après la session, le rapport rendu est contrôlé par `verify`, hors session, dans les deux conditions.
+
+**Lot.**
+
+- Le lot A du dépôt : huit pièces fictives, vingt-quatre affirmations. Ses étiquettes sont provisoires, posées par un agent, **jamais relues par un humain**.
+- Trois documents publics réels d'au moins dix pages, en PDF, donnés entiers, sans étiquette : on n'y mesure que les citations, pas la justesse des verdicts.
+
+**Essais.** Trois par condition et par modèle. Harnais : Pi, en mode non interactif, extensions, serveurs MCP et fichiers de contexte désactivés, le skill passé explicitement ([`evals/these/run.sh`](../evals/these/run.sh)). Deux fournisseurs si le second répond ; sinon un seul, et c'est écrit.
+
+**Ce qui est compté.**
+
+1. *Critère principal.* Dans les rapports rendus **sans contrôle**, le nombre de citations ou de passages de preuve que `verify` refuse (`citation_introuvable`, `passage_introuvable`).
+2. *Critère secondaire.* Dans les sessions **avec contrôle**, le nombre de citations ou de passages refusés par un appel à `verify` en cours de session, puis corrigés ou abandonnés.
+3. À part, sans entrer dans le critère : les autres refus (schéma, segment inconnu, contradiction sans passage contrôlé, empreinte), l'accord avec les étiquettes du lot A, le coût, et les sessions sans contrôle où le modèle a tout de même lancé une recherche de son cru (`grep`, script).
+
+Chaque refus compté en 1 ou en 2 est relu à la main contre le document et classé : **citation infidèle** (reformulée, recollée sans marque de coupe, inventée) ou **refus à tort** (le texte est dans le document, l'extraction ou la normalisation l'a manqué). Seules les citations infidèles comptent.
+
+**Critère de décision, fixé avant.** La thèse est tenue pour soutenue si au moins une citation infidèle est rendue dans un rapport sans contrôle (critère 1 ≥ 1). Si le critère 1 vaut zéro et le critère 2 au moins un, le résultat est « le contrôle a refusé en cours de route, mais rien ne montre que le modèle seul l'aurait rendu » : c'est un résultat faible et il est écrit ainsi. Si les deux valent zéro, le contrôle n'a rien changé sur ce lot, et c'est écrit sans l'adoucir.
+
+**Ce que ce protocole ne mesure pas.** La justesse des verdicts, l'omission (affirmations décisives écartées), la complaisance (`SUPPORTED` sans passage contrôlé n'est qu'un avertissement), le rapport entre un passage et l'affirmation qu'il est censé étayer. Trois essais ne donnent pas un taux : ils donnent une existence ou une absence.

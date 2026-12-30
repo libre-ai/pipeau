@@ -1,0 +1,32 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Libre AI contributors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Measurement wrapper around the pipeau command (see docs/evaluation.md, « Mesure de la thèse »).
+# It logs every call, keeps a copy of each file handed to `verify`, and, in the condition
+# without control (PIPEAU_CONDITION=sans), refuses the subcommands that check a quotation.
+#   PIPEAU_ROOT       repository root (holds bin/pipeau.ts)
+#   PIPEAU_LOG        directory that receives the log, outside the agent's work directory
+#   PIPEAU_CONDITION  avec | sans
+: "${PIPEAU_ROOT:?}" "${PIPEAU_LOG:?}" "${PIPEAU_CONDITION:?}"
+mkdir -p "$PIPEAU_LOG"
+stamp=$(date +%s%N)
+printf '%s\t%s\t%s\n' "$stamp" "$PIPEAU_CONDITION" "$*" >> "$PIPEAU_LOG/calls.tsv"
+case "$1" in
+  verify | find | render | migrate)
+    if [ "$PIPEAU_CONDITION" = sans ]; then
+      echo "pipeau : la commande $1 n'est pas disponible dans cet essai." >&2
+      exit 2
+    fi
+    ;;
+esac
+if [ "$1" = verify ] && [ -f "$2" ]; then
+  cp "$2" "$PIPEAU_LOG/$stamp.input.json"
+  bun "$PIPEAU_ROOT/bin/pipeau.ts" "$@" > "$PIPEAU_LOG/$stamp.out" 2> "$PIPEAU_LOG/$stamp.err"
+  code=$?
+  echo "$code" > "$PIPEAU_LOG/$stamp.code"
+  cat "$PIPEAU_LOG/$stamp.out"
+  cat "$PIPEAU_LOG/$stamp.err" >&2
+  exit "$code"
+fi
+exec bun "$PIPEAU_ROOT/bin/pipeau.ts" "$@"
