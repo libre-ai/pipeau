@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Libre AI contributors
+# SPDX-License-Identifier: Apache-2.0
+# Bun image of the workflows (toolchains/bun/Dockerfile).
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: "/toolchains/bun"
+    schedule:
+      interval: daily
+    commit-message:
+      prefix: "chore(deps)"
+    cooldown:
+      default-days: 3
