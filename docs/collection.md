@@ -195,4 +195,4 @@ Chaque signal appelle une investigation. Consignez la pièce qui confirme ou dis
 | B29 | Confusion entre possibilité et probabilité | Une capacité ponctuelle présentée comme systématique |
 | B30 | Argument de nouveauté | Technologie récente présentée comme intrinsèquement supérieure |
 
-Les entrées enrichies du [catalogue JSON](../packs/ia/catalogue.json) comportent aussi une vérification proposée. Chaque entrée garde son identifiant lors d’une extension. [Schéma du catalogue](../skills/ai-claim-auditor/references/claim.schema.json)
+Les entrées enrichies du [catalogue JSON](../packs/ia/catalogue.json) comportent aussi une vérification proposée. Chaque entrée garde son identifiant lors d’une extension. [Schéma du catalogue](../schemas/legacy/claim.v1.schema.json)
