@@ -1,0 +1,46 @@
+{
+  "schema": "pipeau.report.v2",
+  "date": "2026-12-09",
+  "objet": "Une affirmation sur un détecteur IA fictif",
+  "decision": "Dimensionner la revue des alertes avant achat.",
+  "langue": "fr",
+  "source": {
+    "sha256": "d0d9e2e8818acfe6e16ea4a059a516020a7346ed82bab680e9aa0da4266740f5",
+    "origine": "examples/detection.md",
+    "kind": "markdown"
+  },
+  "pack": "ia",
+  "couverture": {
+    "lu": "Note entière",
+    "non_lu": [],
+    "images_non_lues": 0,
+    "mode": "complet"
+  },
+  "affirmations": [
+    {
+      "id": "A2",
+      "citation": "Sur cet échantillon, 99 % des alertes correspondent donc à un événement recherché.",
+      "segment_id": "s0003",
+      "type": "chiffre",
+      "decision_en_jeu": "Dimensionner la revue des alertes",
+      "soutien": "CONTRADICTED",
+      "drapeaux": [
+        "WRONG_DENOMINATOR"
+      ],
+      "motif": "99 / (99 + 999) = 9,02 % de précision.",
+      "preuves": [
+        {
+          "source": "Relevé A1",
+          "source_id": "src-d0d9e2e8818a",
+          "passage": "| Alerte | 99 | 999 |",
+          "nature": "empirique",
+          "origine": "Relevé synthétique fourni avec le cas",
+          "limite": "Un seul échantillon fictif."
+        }
+      ],
+      "alternative": "99 % est le rappel de la première phrase.",
+      "prochaine_action": "Demander les quatre effectifs sur un flux représentatif.",
+      "reexaminer_si": "La matrice, le seuil ou la population change."
+    }
+  ]
+}

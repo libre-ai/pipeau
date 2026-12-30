@@ -10,8 +10,12 @@ Copyright 2026 Libre AI contributors. All rights reserved.
 2. What is permitted without further permission. You may view the covered
    works and reproduce them only as part of an unmodified copy of the
    repository that contains them, for the purpose of reviewing, building and
-   testing that repository. You may make the nominative references described in
-   TRADEMARKS.md.
+   testing that repository. You may make nominative references, meaning
+   truthful statements such as "based on Libre AI", "compatible with Libre AI"
+   or "fork of the Libre AI project", and references and links in
+   documentation, reviews and dependency notices. Such a reference must not
+   imply sponsorship, certification, partnership or an official distribution,
+   and must be no more prominent than your own product or organisation name.
 
 3. What requires prior written permission. Any other use, including modifying
    a covered work, distributing it apart from the repository, using it as the

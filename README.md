@@ -36,13 +36,15 @@ Texte, Markdown, HTML et URL (garde SSRF), PDF, PPTX (notes, texte caché, graph
 
 ## En ligne de commande
 
+Depuis la racine du clone, sur la [note d'exemple](examples/detection.md) et son [rapport](examples/detection.report.json) :
+
 ```sh
-pipeau ingest offre.pptx -o source.json       # lire la source
-pipeau scan source.json --pack ia             # vocabulaire, nombres, graphiques, instructions cachées
-pipeau find source.json "détecte 99 %"        # retrouver une citation
-pipeau calc "99/(99+999)"                     # calculer sans interpréteur
-pipeau verify rapport.json --source source.json
-pipeau render rapport.json --source source.json --format html -o rapport.html
+pipeau ingest examples/detection.md -o source.json   # lire la source
+pipeau scan source.json --pack ia                    # vocabulaire, nombres, graphiques, instructions cachées
+pipeau find source.json "détecte 99 %"               # retrouver une citation
+pipeau calc "99/(99+999)"                            # calculer sans interpréteur
+pipeau verify examples/detection.report.json --source source.json
+pipeau render examples/detection.report.json --source source.json --format html -o rapport.html
 ```
 
 Sans `pipeau` dans le PATH, remplacer `pipeau` par `bun <clone>/bin/pipeau.ts`. Autres commandes : `citations` (références citées, `--online` pour les vérifier), `migrate` (anciens rapports), `pack` et `profile` (domaines et contextes), `schema`, `eval`, `doctor`, `mcp` (serveur MCP sur stdio).
