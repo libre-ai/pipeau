@@ -33,23 +33,43 @@ Critère d'utilité à trente jours (inchangé) : trois équipes indépendantes 
 
 ## Première mesure avec un modèle (2026-12-09)
 
-Claude Code 2.1.337, modèle `claude-sonnet-5-5`, plugin chargé depuis ce dépôt, une session par pièce du lot A ([script](../evals/run-harness.sh), [résultat](../evals/results/2026-12-09-claude-code-lot-a.json)).
+Claude Code 2.1.337, modèles `claude-haiku-5-5` et `claude-sonnet-5-5` (les deux que liste le fichier de résultats), plugin chargé depuis ce dépôt par `--plugin-dir` (pas par une installation), une session par pièce du lot A ([script](../evals/run-harness.sh), [résultat](../evals/results/2026-12-09-claude-code-lot-a.json)).
 
 | Indicateur | Valeur |
 | --- | --- |
 | Rapports acceptés par `pipeau verify` | 8 sur 8 |
 | Citations introuvables | 0 |
 | Accord sur le soutien avec les étiquettes | 19 sur 24 (79 %) |
-| Contradictions : précision, rappel | 7 sur 7, 7 sur 7 |
-| Coût | environ 0,55 USD pour l'essai retenu |
+| Contradictions : précision, rappel | 8 sur 8, 8 sur 8 |
+| Coût | environ 0,55 USD pour l'essai retenu (47 tours, 2 refus de permission) |
 
 Les cinq écarts sont des nuances entre « rien ne soutient » (UNSUPPORTED) et « hors de nos moyens de trancher » (UNCHECKABLE) pour quatre d'entre eux, et entre SUPPORTED et PARTIAL pour D3 (vrai en valeur absolue, trompeur parce que le volume a baissé). Ce sont des cas où l'étiquette elle-même se discute : c'est exactement ce qu'une double annotation humaine doit trancher.
 
-**À ne pas sur-interpréter.** Étiquettes posées par un agent de la même famille que le modèle évalué, un seul essai par pièce, pièces fictives courtes, un seul harnais. Ce résultat montre que la chaîne fonctionne de bout en bout (le plugin se charge, le skill se déroule, le contrôle accepte), pas que la qualité est établie. Il a aussi révélé deux défauts corrigés : le serveur MCP se fermait aussitôt, et le skill ne disait pas de passer les pièces à `verify --evidence`.
+**À ne pas sur-interpréter.** Étiquettes posées par un agent de la même famille que le modèle évalué, un seul essai par pièce, pièces fictives courtes, un seul harnais. La « source » remise au modèle est la liste des trois affirmations de la pièce, une par paragraphe, et la pièce fait trois phrases : l'extraction des affirmations dans un vrai document et la recherche de la pièce compétente ne sont pas exercées. Ce résultat montre que la chaîne fonctionne de bout en bout (le plugin se charge, le skill se déroule, le contrôle accepte), pas que la qualité est établie. Il a aussi révélé deux défauts corrigés : le serveur MCP se fermait aussitôt, et le skill ne disait pas de passer les pièces à `verify --evidence`.
 
 Codex 0.175.0 : le skill copié sous `.agents/skills/audit` a été trouvé et lu, mais `codex exec` non interactif a bloqué l'exécution des commandes (demande d'approbation sans client) ; aucune mesure, et le contournement du bac à sable n'a pas été utilisé.
 
-Pas encore mesuré : OpenCode et Pi (non installés ici), Codex de bout en bout, plusieurs essais par pièce (variance), pièces réelles, PDF et PPTX réels.
+Pas mesuré à cette date : OpenCode et Pi, Codex de bout en bout, plusieurs essais par pièce, pièces réelles, PDF et PPTX réels. Les sections datées du 2026-12-30 ci-dessous en couvrent une partie.
+
+## Essai d'installation propre (2026-12-30)
+
+Premier essai depuis un poste sans rien de Pipeau dans la configuration du harnais : chaque harnais pointe sur un dossier jetable (`CLAUDE_CONFIG_DIR`, `PI_CODING_AGENT_DIR`, `CODEX_HOME` sous `mktemp -d`), on suit le README tel qu'il était au commit `99966d8`, on note le premier point de rupture. Poste : Linux x64, Bun 1.4.4, Node présent. `npm view pipeau` répond 404 ce jour.
+
+| Harnais, version | Commande | Résultat | Premier point de rupture |
+| --- | --- | --- | --- |
+| Claude Code 2.1.358 | `claude plugin marketplace add libre-ai/pipeau` | Réussi, sans authentification (clone HTTPS). | aucun |
+| | `claude plugin install pipeau@libre-ai` | Réussi : plugin 0.5.0 au commit `99966d8`, dépendances installées dans le dossier du plugin. | aucun |
+| | `<plugin>/bin/pipeau doctor` | « Permission non accordée ». | **`bin/pipeau` est suivi en mode 644** : la commande nue ne se lance pas. `bun <plugin>/bin/pipeau.ts doctor` et `ingest examples/detection.md` fonctionnent. Sans Bun dans le PATH : « Bun (ou Node avec dist/pipeau.mjs) est requis », et `dist/` n'est pas livré. |
+| | `/pipeau:audit examples/detection.md` | **Non lancé.** | L'audit demande une session authentifiée. Le seul moyen était de copier les identifiants du poste, dont le jeton était expiré : la session jetable l'aurait renouvelé, au risque de déconnecter le harnais réel. À rejouer par le propriétaire après reconnexion. |
+| Pi 1.12.0 | `pi install git:github.com/libre-ai/pipeau` | Réussi (clone, 129 paquets par npm). Le skill `audit` et l'outil `pipeau` sont vus par le modèle. | aucun |
+| | `pi -p --model anthropic/claude-fable-5-2 "/audit examples/detection.md"` | Sortie vide, code 0, aucun appel au modèle. | **La commande `/audit` ne fait rien en mode non interactif.** Mode interactif non essayé. |
+| | même commande, consigne en clair (« Utilise le skill audit sur examples/detection.md… ») | Réussi en une minute : `ingest`, `scan`, `calc`, `verify` sur les affirmations puis sur le rapport (accepté, 2 citations, 5 passages), `render`. Rapport revérifié hors session : accepté. | aucun ; l'outil tourne dans le processus de Pi, Bun n'a pas servi |
+| Codex 0.174.0 | copie de `adapters/codex/.agents/skills/audit` dans `.agents/skills/` d'un dossier vide, puis `codex exec --sandbox workspace-write "Passe examples/detection.md au crible avec le skill audit"` | Skill trouvé et lu. | **`pipeau` n'est pas dans le PATH et la notice de l'adaptateur renvoie à une commande qui ne s'obtient nulle part.** L'agent a fouillé le disque, trouvé un clone du dépôt déjà présent sur ce poste et lancé `bun <clone>/bin/pipeau.ts` ; le rapport a été accepté. Un inconnu n'a pas ce clone : pour lui l'essai s'arrête ici. L'agent a aussi écrit ses fichiers dans `/tmp`, hors du dossier de travail. |
+| OpenCode | non essayé | | |
+
+Ce que l'essai change : le README dit désormais que Bun est requis, retire la voie npm, demande un clone pour Codex et donne la consigne en clair pour Pi ; `bin/pipeau` passe en mode exécutable (non revérifié dans Claude Code). Ce qu'il ne change pas : les notices des adaptateurs, générées, disent toujours « installer la commande `pipeau` ».
+
+Les dossiers jetables ont été supprimés après l'essai.
 
 ## Mesure de la thèse : protocole (écrit le 2026-12-30, avant tout essai)
 
