@@ -85,9 +85,9 @@ Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 si
 
 ## Critère d'arrêt
 
-**Pipeau est gardé sous condition : le [contrôle de citation a quatre défauts](https://github.com/libre-ai/pipeau/issues/10) à corriger ([#6](https://github.com/libre-ai/pipeau/issues/6), [#7](https://github.com/libre-ai/pipeau/issues/7), [#8](https://github.com/libre-ai/pipeau/issues/8), [#9](https://github.com/libre-ai/pipeau/issues/9)).**  
-Refus à tort mesurés : 20 sur les 38 refus relus ([évaluation](docs/evaluation.md#mesure-de-la-thèse--résultats-2026-12-30)).
-Si la correction de ces quatre défauts ne réduit pas ce nombre, le dépôt est supprimé.
+Pipeau est gardé si, sur le [lot de référence](docs/evaluation.md#mesure-de-la-thèse--résultats-2026-12-30) (38 refus relus), après corrections, les refus à tort sont au plus 5 sur 38  
+et aucune citation infidèle du lot n'est acceptée ; sinon le dépôt est supprimé ([#10](https://github.com/libre-ai/pipeau/issues/10)).  
+Les étiquettes du lot, posées par un agent, doivent d'abord être relues par le propriétaire ([#13](https://github.com/libre-ai/pipeau/issues/13)).
 
 ## Documentation
 
