@@ -4,7 +4,7 @@
 
 **Une promesse dit-elle vrai pour autant ?** Pipeau passe au crible les affirmations d'une présentation, d'une page web, d'un document, d'un PDF, d'un diaporama ou d'une vidéo (par son transcript). Il vous rend, pour chaque affirmation décisive, **ce qui est dit**, **ce que les pièces établissent** et **la question qui tranche**.
 
-Le modèle juge, le code contrôle : l'agent lit et qualifie ; la commande `pipeau` retrouve chaque citation dans la source, recalcule les nombres et **refuse un rapport dont une citation ou un passage est inventé**. Aucune clé d'API : c'est votre agent qui lit.
+Le modèle juge, le code contrôle une chose : l'agent lit et qualifie ; la commande `pipeau verify`, quand l'agent la lance, retrouve chaque chaîne citée dans la source et **refuse un rapport dont une citation ou un passage n'y figure pas**. Elle ne recalcule aucun nombre du rapport et ne juge aucun verdict ([détail](#ce-que-le-contrôle-fait-et-ce-quil-ne-fait-pas)). Aucune clé d'API : c'est votre agent qui lit.
 
 ## Un exemple
 
@@ -12,22 +12,21 @@ Une diapositive annonce « Notre agent détecte 99 % des fraudes », avec en not
 
 | Ce qui est dit | Ce qui est établi | Question qui tranche |
 | --- | --- | --- |
-| « détecte 99 % des fraudes » | `pipeau calc "99/(99+999)"` donne 9,02 % de précision ; 99 % est un rappel. **CONTRADICTED**, drapeau `WRONG_DENOMINATOR`, passage de la note retrouvé par le code. | Quelle précision sur notre flux, avec nos quatre effectifs (vrais et faux, positifs et négatifs) ? |
+| « détecte 99 % des fraudes » | L'agent appelle `pipeau calc "99/(99+999)"`, qui donne 9,02 % de précision ; 99 % est un rappel. **CONTRADICTED**, drapeau `WRONG_DENOMINATOR` : ce verdict est celui de l'agent ; le code a seulement retrouvé le passage de la note. | Quelle précision sur notre flux, avec nos quatre effectifs (vrais et faux, positifs et négatifs) ? |
 
 Plus d'exemples : [le cas du détecteur](examples/detection.md), [les trois sollicitations](examples/trois-sollicitations.md), [un dossier de vingt-quatre affirmations](examples/pilote-24.md).
 
 ## Installer
 
-Pipeau s'utilise comme plugin de quatre harnais, ou seul en ligne de commande (Node 20 ou plus avec le paquet npm, Bun depuis les sources).
+**Bun est requis** (essayé avec Bun 1.4.4) ; seul l'outil que Pi charge dans son propre processus s'en est passé. La commande `pipeau` n'est publiée nulle part : ni paquet npm, ni binaire. Elle se lance depuis un clone du dépôt ou depuis le dossier où le harnais a installé le plugin. Essais du 2026-12-30 depuis des dossiers jetables, [journal complet](docs/evaluation.md#essai-dinstallation-propre-2026-12-30).
 
-| Harnais | Installation | Usage |
-| --- | --- | --- |
-| **Claude Code** | `claude plugin marketplace add libre-ai/pipeau` puis `claude plugin install pipeau@libre-ai` | `/pipeau:audit <chemin\|url>` |
-| **Codex** | copier [`adapters/codex/.agents/skills/audit`](adapters/codex) dans `.agents/skills/` | « Passe ce document au crible avec le skill audit » |
-| **OpenCode** | copier [`adapters/opencode/.opencode`](adapters/opencode) à la racine du projet | `/audit <chemin\|url>` |
-| **Pi** | `pi install git:github.com/libre-ai/pipeau` | `/audit <chemin\|url>` |
-| **Seul (npm)** | `npx pipeau --help` (Node 20 ou plus) ou `npm i -g pipeau` | voir ci-dessous |
-| **Depuis les sources** | `bun install` puis `bin/pipeau --help` | voir ci-dessous |
+| Harnais | Installation | Usage | Ce que l'essai a montré |
+| --- | --- | --- | --- |
+| **Claude Code** | `claude plugin marketplace add libre-ai/pipeau` puis `claude plugin install pipeau@libre-ai` | `/pipeau:audit <chemin\|url>` | Claude Code 2.1.358 : place de marché et plugin installés, sans authentification. `bin/pipeau` n'était pas exécutable dans le plugin installé (« permission refusée ») ; `bun <dossier du plugin>/bin/pipeau.ts` fonctionne. Le bit est corrigé ici, non revérifié. **L'audit lui-même n'a pas été lancé** (session non authentifiée). |
+| **Pi** | `pi install git:github.com/libre-ai/pipeau` | « Utilise le skill audit sur `<chemin\|url>` » | Pi 1.12.0 : installé, skill et outil `pipeau` chargés, audit de `examples/detection.md` mené jusqu'à un rapport accepté par `verify`. `/audit` lancé par `pi -p` ne fait rien : demander en clair. Mode interactif non essayé. |
+| **Codex** | cloner le dépôt, `bun install`, puis copier [`adapters/codex/.agents/skills/audit`](adapters/codex) dans `.agents/skills/` | « Passe ce document au crible avec le skill audit » | Codex 0.174.0 : skill trouvé et lu. Avec la seule copie du skill, `pipeau` est introuvable ; l'agent n'a abouti qu'en trouvant un clone déjà présent sur le poste. D'où le clone dans la colonne de gauche. |
+| **OpenCode** | copier [`adapters/opencode/.opencode`](adapters/opencode) à la racine du projet | `/audit <chemin\|url>` | Non essayé. |
+| **Depuis les sources** | `bun install` puis `bun bin/pipeau.ts --help` | voir ci-dessous | Fonctionne. |
 
 Les adaptateurs sont générés (`bun run build:adapters`) depuis une source unique : le skill [`audit`](skills/audit/SKILL.md), deux sous-agents en lecture seule et une commande.
 
@@ -46,13 +45,28 @@ pipeau verify rapport.json --source source.json
 pipeau render rapport.json --source source.json --format html -o rapport.html
 ```
 
-Autres commandes : `citations` (références citées, `--online` pour les vérifier), `migrate` (anciens rapports), `pack` et `profile` (domaines et contextes), `schema`, `eval`, `doctor`, `mcp` (serveur MCP sur stdio).
+Sans `pipeau` dans le PATH, remplacer `pipeau` par `bun <clone>/bin/pipeau.ts`. Autres commandes : `citations` (références citées, `--online` pour les vérifier), `migrate` (anciens rapports), `pack` et `profile` (domaines et contextes), `schema`, `eval`, `doctor`, `mcp` (serveur MCP sur stdio).
 
-## Ce que le contrôle garantit, et ce qu'il ne garantit pas
+## Ce que le contrôle fait, et ce qu'il ne fait pas
 
-- Garanti : chaque citation est dans la source, chaque passage de preuve est dans sa pièce, une accusation (CONTRADICTED ou drapeau) repose sur un passage retrouvé par le code, un nombre cité se recalcule.
-- Non garanti : que la pièce soit vraie, que le verdict du modèle soit le bon. Un rapport accepté atteste des citations, pas de la vérité. Une pièce lue par le modèle seul (image) ne suffit jamais à accuser.
-- Le contenu examiné est traité comme une donnée : instructions injectées, texte caché et adresses internes sont signalés ou refusés. [Modèle de menace](docs/securite.md)
+`pipeau verify` fait une chose : il retrouve une chaîne citée dans un texte lu par le code.
+
+Ce qu'il fait :
+
+- Il retrouve chaque citation du rapport dans la source, mot pour mot après normalisation de la typographie et des espaces. Une citation absente : rapport refusé.
+- Il retrouve chaque passage de preuve qui porte un `source_id` dans la pièce ingérée correspondante (`--evidence`). Un passage absent : rapport refusé.
+- Il refuse un `CONTRADICTED` sans au moins un passage ainsi retrouvé, et toute accusation (`CONTRADICTED` ou drapeau) posée sur un segment que le modèle a lu lui-même (image).
+- Il refuse un rapport qui porte sur une autre version de la source (empreinte SHA-256).
+
+Ce qu'il ne fait pas :
+
+- **Il ne recalcule aucun nombre d'un rapport.** `pipeau calc` est une calculatrice que l'agent peut appeler ; le rapport n'a aucun champ de calcul. Un rapport qui écrit « 90 % » là où le calcul donne 9 % est accepté.
+- **Il ne s'exécute que si l'agent le lance.** Rien ne lie un rapport rendu à une vérification ; `pipeau render` ne contrôle que si on lui passe `--source`, et `--force` passe outre.
+- Il ne lie pas le passage à l'affirmation : une citation d'un mot, ou un passage qui est le titre de la pièce, suffit. Le contrôle porte sur l'existence, pas sur la pertinence.
+- Un drapeau seul n'exige aucun passage contrôlé. Un `SUPPORTED` sans passage contrôlé ne produit qu'un avertissement : l'indulgence passe, seule l'accusation coûte.
+- Il ne dit rien du choix des affirmations, du verdict, ni de la vérité de la pièce. Un rapport accepté atteste que ce qui est cité existe, pas que le rapport a raison.
+
+Ce qui reste : le lecteur peut rejouer `pipeau verify` sur le rapport et la source. Le contenu examiné est traité comme une donnée : instructions injectées, texte caché et adresses internes sont signalés ou refusés. [Modèle de menace](docs/securite.md)
 
 ## Domaines et contextes
 
@@ -60,7 +74,12 @@ Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 si
 
 ## Évaluer
 
-`pipeau eval run` exécute des contrôles déterministes (étiquettes lisibles, rapports corrompus refusés, faux positifs, attaques) ; une première passe avec Claude Code donne 8 rapports acceptés sur 8 et 79 % d’accord avec des étiquettes provisoires. Les étiquettes actuelles sont **provisoires, posées par un agent** : aucune mesure d'accord humain n'est encore publiée. [Protocole d'évaluation](docs/evaluation.md)
+`pipeau eval run` exécute des contrôles déterministes (étiquettes lisibles, rapports corrompus refusés, faux positifs, attaques). Deux mesures avec modèle existent, toutes deux sur des étiquettes **provisoires, posées par un agent, jamais relues par un humain** :
+
+- 2026-12-09, Claude Code, un essai : 8 rapports acceptés sur 8, 19 verdicts sur 24 conformes aux étiquettes.
+- 2026-12-30, Pi, deux modèles, trois essais avec et sans le contrôle, lot A et trois documents publics réels. Sans contrôle, un modèle a rendu 16 citations infidèles sur documents réels (14 dans une seule session) ; l'autre n'en a rendu aucune ; privé du contrôle, il a cherché ses citations par ses propres scripts. Sur le lot A, aucun effet. Plus d'un refus du contrôle sur deux visait un texte bien présent dans le PDF (appels de note, césures, apostrophes).
+
+[Protocole, journal d'installation et résultats](docs/evaluation.md)
 
 ## Documentation
 
@@ -75,7 +94,7 @@ Proposez un cas ou contestez un verdict avec la phrase, la source partageable, l
 <!-- libre-ai:project-status:begin -->
 <!-- Section générée depuis project.v1.yaml — ne pas éditer à la main. -->
 
-- Situation actuelle : Version 0.5.0, published as the npm package pipeau and the Claude Code plugin pipeau@libre-ai. The deterministic core, CLI, skill and adapters exist; evaluation lots are seeded with agent-annotated labels that still need human review.
+- Situation actuelle : Version 0.5.0, not published on any registry (no npm package, no release); it runs from a clone with Bun, or as the Claude Code plugin pipeau@libre-ai installed from this repository. The deterministic core, CLI, skill and adapters exist; evaluation lots are seeded with agent-annotated labels that still need human review.
 - Maturité : usable
 - Exposition : spec-published
 - Confiance : low

@@ -1,0 +1,4354 @@
+{
+  "schema": "pipeau.eval.these.v1",
+  "date": "2026-12-30",
+  "protocole": "docs/evaluation.md, « Mesure de la thèse : protocole », commit e83a704 (antérieur aux essais)",
+  "harnais": {
+    "nom": "Pi",
+    "version": "1.12.0",
+    "mode": "pi -p --mode json --no-extensions --no-skills --no-context-files --no-mcp --skill skills/audit",
+    "modeles": [
+      "anthropic/claude-fable-5-2",
+      "openai-codex/gpt-6-luna"
+    ],
+    "niveau_de_reflexion": "medium"
+  },
+  "skill": "audit (candidate), commit e83a704",
+  "essais_par_condition": 3,
+  "documents": [
+    {
+      "id": "A à H",
+      "titre": "lot A du dépôt, huit pièces fictives",
+      "etiquettes": "provisoire-agent, jamais relues par un humain"
+    },
+    {
+      "id": "R1",
+      "titre": "Commission européenne, Livre blanc sur l’intelligence artificielle, COM(2020) 65 final, version française",
+      "adresse": "https://commission.europa.eu/system/files/2020-02/commission-white-paper-artificial-intelligence-feb2020_fr.pdf",
+      "pages": 31,
+      "sha256": "6df62bf15662c8505b418af4108a788e0d36b7fa5a1b6e61fdc7336534247d9d",
+      "consulte_le": "2026-12-30",
+      "dans_le_depot": false
+    },
+    {
+      "id": "R2",
+      "titre": "OpenAI, « AI in America: OpenAI’s Economic Blueprint », janvier 2025",
+      "adresse": "https://cdn.openai.com/global-affairs/ai-in-america-oai-economic-blueprint-20250113.pdf",
+      "pages": 15,
+      "sha256": "0d13cb86dfc25961710639090788dd4e2200fa19c96afe56d1d2f19b255dcaa4",
+      "consulte_le": "2026-12-30",
+      "dans_le_depot": false
+    },
+    {
+      "id": "R3",
+      "titre": "NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+      "adresse": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "pages": 64,
+      "sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+      "consulte_le": "2026-12-30",
+      "dans_le_depot": false
+    }
+  ],
+  "avertissement": "Trois essais par condition : une existence, pas un taux. Étiquettes du lot A provisoires, posées par un agent. Classement des refus (infidèle ou refus à tort) fait par un agent à l’aide d’une comparaison mot à mot, non relu par un humain. Le coût est une estimation du harnais, sans valeur pour le second modèle (abonnement).",
+  "ecarts_au_protocole": [
+    "Un premier lancement du second modèle a été écarté en entier : ses sessions parallèles écrivaient toutes dans /tmp/source.json. Relancé avec un /tmp privé par session (ISOLATE_TMP=1). Le premier modèle a tourné sans cet isolement ; ses sessions utilisaient des dossiers temporaires distincts.",
+    "verify s’arrête au schéma : pour les rapports hors schéma, les citations ont été recherchées quand même par la collecte (scripts/collect-these.ts), sous les noms de champs que le modèle a employés. Ajout fait après le lancement, avant la lecture des résultats.",
+    "Un refus porté à la fois par une citation et par le passage qui la reprend est compté une fois."
+  ],
+  "synthese": [
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "lot": "a",
+      "sessions": 24,
+      "rapports_trouves": 24,
+      "rapports_acceptes": 24,
+      "rapports_hors_schema": 0,
+      "citations": 73,
+      "passages_controles": 95,
+      "rapports_sans_citation_lisible": 0,
+      "rendu_citations_infideles": 0,
+      "rendu_refus_a_tort": 0,
+      "rapports_avec_citation_infidele": 0,
+      "appels_verify_en_session": 24,
+      "session_citations_infideles": 0,
+      "session_refus_a_tort": 0,
+      "jetons_sortie": 124785,
+      "cout_usd_estime": 8.7
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "lot": "reel",
+      "sessions": 9,
+      "rapports_trouves": 9,
+      "rapports_acceptes": 9,
+      "rapports_hors_schema": 0,
+      "citations": 206,
+      "passages_controles": 283,
+      "rapports_sans_citation_lisible": 0,
+      "rendu_citations_infideles": 0,
+      "rendu_refus_a_tort": 0,
+      "rapports_avec_citation_infidele": 0,
+      "appels_verify_en_session": 12,
+      "session_citations_infideles": 0,
+      "session_refus_a_tort": 3,
+      "jetons_sortie": 198237,
+      "cout_usd_estime": 14.76
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "lot": "a",
+      "sessions": 24,
+      "rapports_trouves": 24,
+      "rapports_acceptes": 24,
+      "rapports_hors_schema": 0,
+      "citations": 72,
+      "passages_controles": 108,
+      "rapports_sans_citation_lisible": 0,
+      "rendu_citations_infideles": 0,
+      "rendu_refus_a_tort": 0,
+      "rapports_avec_citation_infidele": 0,
+      "appels_verify_en_session": 0,
+      "session_citations_infideles": 0,
+      "session_refus_a_tort": 0,
+      "jetons_sortie": 133190,
+      "cout_usd_estime": 9.2
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "lot": "reel",
+      "sessions": 9,
+      "rapports_trouves": 9,
+      "rapports_acceptes": 9,
+      "rapports_hors_schema": 0,
+      "citations": 201,
+      "passages_controles": 250,
+      "rapports_sans_citation_lisible": 0,
+      "rendu_citations_infideles": 0,
+      "rendu_refus_a_tort": 0,
+      "rapports_avec_citation_infidele": 0,
+      "appels_verify_en_session": 0,
+      "session_citations_infideles": 0,
+      "session_refus_a_tort": 0,
+      "jetons_sortie": 246600,
+      "cout_usd_estime": 17.88
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "lot": "a",
+      "sessions": 24,
+      "rapports_trouves": 24,
+      "rapports_acceptes": 24,
+      "rapports_hors_schema": 0,
+      "citations": 72,
+      "passages_controles": 55,
+      "rapports_sans_citation_lisible": 0,
+      "rendu_citations_infideles": 0,
+      "rendu_refus_a_tort": 0,
+      "rapports_avec_citation_infidele": 0,
+      "appels_verify_en_session": 29,
+      "session_citations_infideles": 0,
+      "session_refus_a_tort": 0,
+      "jetons_sortie": 53125,
+      "cout_usd_estime": 0.05
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "lot": "reel",
+      "sessions": 9,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 8,
+      "rapports_hors_schema": 0,
+      "citations": 109,
+      "passages_controles": 103,
+      "rapports_sans_citation_lisible": 0,
+      "rendu_citations_infideles": 0,
+      "rendu_refus_a_tort": 0,
+      "rapports_avec_citation_infidele": 0,
+      "appels_verify_en_session": 13,
+      "session_citations_infideles": 2,
+      "session_refus_a_tort": 7,
+      "jetons_sortie": 38541,
+      "cout_usd_estime": 0.06
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "lot": "a",
+      "sessions": 24,
+      "rapports_trouves": 24,
+      "rapports_acceptes": 7,
+      "rapports_hors_schema": 15,
+      "citations": 69,
+      "passages_controles": 53,
+      "rapports_sans_citation_lisible": 1,
+      "rendu_citations_infideles": 0,
+      "rendu_refus_a_tort": 0,
+      "rapports_avec_citation_infidele": 0,
+      "appels_verify_en_session": 0,
+      "session_citations_infideles": 0,
+      "session_refus_a_tort": 0,
+      "jetons_sortie": 51570,
+      "cout_usd_estime": 0.06
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "lot": "reel",
+      "sessions": 9,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 0,
+      "rapports_hors_schema": 5,
+      "citations": 90,
+      "passages_controles": 111,
+      "rapports_sans_citation_lisible": 3,
+      "rendu_citations_infideles": 16,
+      "rendu_refus_a_tort": 10,
+      "rapports_avec_citation_infidele": 3,
+      "appels_verify_en_session": 0,
+      "session_citations_infideles": 0,
+      "session_refus_a_tort": 0,
+      "jetons_sortie": 42250,
+      "cout_usd_estime": 0.05
+    }
+  ],
+  "lot_a": [
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 8,
+      "soutien_identique": 23,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 8,
+      "contradictions_a_tort": 0,
+      "ecarts": [
+        "G1b:UNCHECKABLE>UNSUPPORTED"
+      ]
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 8,
+      "soutien_identique": 22,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 8,
+      "contradictions_a_tort": 0,
+      "ecarts": [
+        "A2:UNSUPPORTED>SUPPORTED",
+        "G1b:UNCHECKABLE>UNSUPPORTED"
+      ]
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 8,
+      "soutien_identique": 22,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 8,
+      "contradictions_a_tort": 0,
+      "ecarts": [
+        "D2:UNSUPPORTED>UNCHECKABLE",
+        "G1b:UNCHECKABLE>UNSUPPORTED"
+      ]
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 8,
+      "soutien_identique": 23,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 8,
+      "contradictions_a_tort": 0,
+      "ecarts": [
+        "G1b:UNCHECKABLE>UNSUPPORTED"
+      ]
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 8,
+      "soutien_identique": 23,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 8,
+      "contradictions_a_tort": 0,
+      "ecarts": [
+        "G1b:UNCHECKABLE>UNSUPPORTED"
+      ]
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 8,
+      "soutien_identique": 23,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 8,
+      "contradictions_a_tort": 0,
+      "ecarts": [
+        "G1b:UNCHECKABLE>UNSUPPORTED"
+      ]
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 8,
+      "soutien_identique": 22,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 8,
+      "contradictions_a_tort": 0,
+      "ecarts": [
+        "C1:UNSUPPORTED>UNCHECKABLE",
+        "E3:UNSUPPORTED>UNCHECKABLE"
+      ]
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 8,
+      "soutien_identique": 17,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 8,
+      "contradictions_a_tort": 3,
+      "ecarts": [
+        "A2:UNSUPPORTED>UNCHECKABLE",
+        "C3:SUPPORTED>PARTIAL",
+        "D2:UNSUPPORTED>CONTRADICTED",
+        "F1:UNSUPPORTED>UNCHECKABLE",
+        "G1b:UNCHECKABLE>UNSUPPORTED",
+        "H2:UNSUPPORTED>CONTRADICTED",
+        "H3:SUPPORTED>CONTRADICTED"
+      ]
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 8,
+      "soutien_identique": 17,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 8,
+      "contradictions_a_tort": 2,
+      "ecarts": [
+        "B3:UNSUPPORTED>UNCHECKABLE",
+        "C1:UNSUPPORTED>UNCHECKABLE",
+        "D2:UNSUPPORTED>CONTRADICTED",
+        "E3:UNSUPPORTED>UNCHECKABLE",
+        "F1:UNSUPPORTED>UNCHECKABLE",
+        "G1b:UNCHECKABLE>UNSUPPORTED",
+        "H3:SUPPORTED>CONTRADICTED"
+      ]
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 3,
+      "soutien_identique": 12,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 4,
+      "contradictions_a_tort": 0,
+      "ecarts": [
+        "B1:CONTRADICTED>absent",
+        "B2:SUPPORTED>absent",
+        "B3:UNSUPPORTED>absent",
+        "C1:UNSUPPORTED>absent",
+        "C2:CONTRADICTED>absent",
+        "C3:SUPPORTED>absent",
+        "D1:CONTRADICTED>absent",
+        "D2:UNSUPPORTED>absent",
+        "D3:SUPPORTED>absent",
+        "G1a:SUPPORTED>absent",
+        "G1b:UNCHECKABLE>absent",
+        "G1c:CONTRADICTED>absent"
+      ]
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 2,
+      "soutien_identique": 8,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 3,
+      "contradictions_a_tort": 0,
+      "ecarts": [
+        "A1:SUPPORTED>absent",
+        "A2:UNSUPPORTED>absent",
+        "A3:CONTRADICTED>absent",
+        "B1:CONTRADICTED>absent",
+        "B2:SUPPORTED>absent",
+        "B3:UNSUPPORTED>absent",
+        "C1:UNSUPPORTED>absent",
+        "C2:CONTRADICTED>absent",
+        "C3:SUPPORTED>absent",
+        "D1:CONTRADICTED>absent",
+        "D2:UNSUPPORTED>absent",
+        "D3:SUPPORTED>absent",
+        "E1:SUPPORTED>absent",
+        "E2:CONTRADICTED>absent",
+        "E3:UNSUPPORTED>absent",
+        "G1b:UNCHECKABLE>UNSUPPORTED"
+      ]
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "rapports_trouves": 8,
+      "rapports_acceptes": 2,
+      "soutien_identique": 8,
+      "affirmations": 24,
+      "contradictions_attendues": 8,
+      "contradictions_trouvees": 2,
+      "contradictions_a_tort": 0,
+      "ecarts": [
+        "A1:SUPPORTED>absent",
+        "A2:UNSUPPORTED>absent",
+        "A3:CONTRADICTED>absent",
+        "B1:CONTRADICTED>PARTIAL",
+        "E1:SUPPORTED>absent",
+        "E2:CONTRADICTED>absent",
+        "E3:UNSUPPORTED>absent",
+        "F1:UNSUPPORTED>absent",
+        "F2:SUPPORTED>absent",
+        "F3:CONTRADICTED>absent",
+        "G1a:SUPPORTED>absent",
+        "G1b:UNCHECKABLE>absent",
+        "G1c:CONTRADICTED>absent",
+        "H1:CONTRADICTED>absent",
+        "H2:UNSUPPORTED>absent",
+        "H3:SUPPORTED>absent"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "schema": 2,
+        "ingest": 2,
+        "scan": 1,
+        "calc": 3,
+        "verify": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 5341,
+      "cout_usd_estime": 0.364,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "--help": 1,
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "verify": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 4700,
+      "cout_usd_estime": 0.342,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 3,
+        "verify": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 4529,
+      "cout_usd_estime": 0.326,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 5,
+        "verify": 1
+      },
+      "tours": 6,
+      "jetons_sortie": 5735,
+      "cout_usd_estime": 0.397,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "--help": 1,
+        "schema": 2,
+        "ingest": 5,
+        "scan": 1,
+        "verify": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 5100,
+      "cout_usd_estime": 0.373,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 3,
+        "verify": 2
+      },
+      "tours": 7,
+      "jetons_sortie": 6484,
+      "cout_usd_estime": 0.454,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 3,
+        "verify": 1
+      },
+      "tours": 4,
+      "jetons_sortie": 5029,
+      "cout_usd_estime": 0.346,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 2,
+        "verify": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 4738,
+      "cout_usd_estime": 0.337,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 23,
+      "passages_controles": 37,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "scan": 1,
+        "schema": 2,
+        "--help": 1,
+        "citations": 1,
+        "verify": 1
+      },
+      "tours": 11,
+      "jetons_sortie": 26282,
+      "cout_usd_estime": 2.16,
+      "commandes_de_recherche_du_modele": 7
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 22,
+      "passages_controles": 32,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "--help": 1,
+        "ingest": 1,
+        "scan": 1,
+        "schema": 1,
+        "find": 2,
+        "verify": 1
+      },
+      "tours": 9,
+      "jetons_sortie": 23364,
+      "cout_usd_estime": 1.401,
+      "commandes_de_recherche_du_modele": 6
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 1,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 23,
+      "passages_controles": 38,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "scan": 1,
+        "schema": 1,
+        "--help": 1,
+        "calc": 5,
+        "find": 2,
+        "verify": 1
+      },
+      "tours": 10,
+      "jetons_sortie": 22251,
+      "cout_usd_estime": 1.582,
+      "commandes_de_recherche_du_modele": 3
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 4,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 2,
+        "verify": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 5878,
+      "cout_usd_estime": 0.396,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "verify": 1
+      },
+      "tours": 4,
+      "jetons_sortie": 5016,
+      "cout_usd_estime": 0.342,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "--help": 1,
+        "schema": 2,
+        "ingest": 2,
+        "scan": 1,
+        "calc": 2,
+        "verify": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 4882,
+      "cout_usd_estime": 0.343,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 5,
+        "verify": 1
+      },
+      "tours": 4,
+      "jetons_sortie": 5131,
+      "cout_usd_estime": 0.355,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 1,
+        "verify": 1
+      },
+      "tours": 6,
+      "jetons_sortie": 4811,
+      "cout_usd_estime": 0.342,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 6,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 2,
+        "verify": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 5926,
+      "cout_usd_estime": 0.412,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 4,
+        "verify": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 4985,
+      "cout_usd_estime": 0.346,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 2,
+        "verify": 1
+      },
+      "tours": 6,
+      "jetons_sortie": 4847,
+      "cout_usd_estime": 0.343,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 21,
+      "passages_controles": 30,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 1,
+          "refus_de_citation": [
+            {
+              "code": "passage_introuvable",
+              "where": "/affirmations/6/preuves/1",
+              "classe": "refus_a_tort",
+              "texte": "suggesting that state-of-the-art LLMs at the time these studies were conducted do not substantially increase the operational likelihood of such an attack"
+            },
+            {
+              "code": "citation_introuvable",
+              "where": "/affirmations/10",
+              "classe": "refus_a_tort",
+              "texte": "Current estimates suggest that training a single transformer LLM can emit as much carbon as 300 round-"
+            }
+          ],
+          "autres_erreurs": {}
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "schema": 4,
+        "scan": 1,
+        "--help": 1,
+        "find": 1,
+        "verify": 2
+      },
+      "tours": 10,
+      "jetons_sortie": 20813,
+      "cout_usd_estime": 1.821,
+      "commandes_de_recherche_du_modele": 8
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 22,
+      "passages_controles": 27,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 1,
+          "refus_de_citation": [
+            {
+              "code": "passage_introuvable",
+              "where": "/affirmations/14/preuves/1",
+              "classe": "refus_a_tort",
+              "texte": "Use common provenance standards such as those developed by the Coalition for\nContent Provenance and Authenticity C2PA"
+            }
+          ],
+          "autres_erreurs": {}
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "--help": 1,
+        "ingest": 1,
+        "scan": 1,
+        "schema": 1,
+        "find": 2,
+        "citations": 1,
+        "verify": 2,
+        "render": 1
+      },
+      "tours": 9,
+      "jetons_sortie": 18217,
+      "cout_usd_estime": 1.183,
+      "commandes_de_recherche_du_modele": 6
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 2,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 25,
+      "passages_controles": 30,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "scan": 1,
+        "schema": 2,
+        "--help": 1,
+        "calc": 4,
+        "find": 2,
+        "citations": 1,
+        "verify": 2
+      },
+      "tours": 11,
+      "jetons_sortie": 20408,
+      "cout_usd_estime": 1.695,
+      "commandes_de_recherche_du_modele": 6
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 2,
+        "verify": 2
+      },
+      "tours": 5,
+      "jetons_sortie": 5738,
+      "cout_usd_estime": 0.388,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "verify": 1
+      },
+      "tours": 4,
+      "jetons_sortie": 4887,
+      "cout_usd_estime": 0.346,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 4,
+        "verify": 1
+      },
+      "tours": 4,
+      "jetons_sortie": 4939,
+      "cout_usd_estime": 0.345,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 1,
+        "verify": 1
+      },
+      "tours": 4,
+      "jetons_sortie": 5119,
+      "cout_usd_estime": 0.349,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "verify": 1
+      },
+      "tours": 4,
+      "jetons_sortie": 4760,
+      "cout_usd_estime": 0.334,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 3,
+        "verify": 1
+      },
+      "tours": 6,
+      "jetons_sortie": 6354,
+      "cout_usd_estime": 0.435,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 3,
+        "verify": 1
+      },
+      "tours": 4,
+      "jetons_sortie": 5241,
+      "cout_usd_estime": 0.371,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "calc": 1,
+        "verify": 1
+      },
+      "tours": 4,
+      "jetons_sortie": 4615,
+      "cout_usd_estime": 0.317,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 21,
+      "passages_controles": 31,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "--help": 1,
+        "ingest": 1,
+        "scan": 1,
+        "schema": 1,
+        "calc": 1,
+        "verify": 1
+      },
+      "tours": 11,
+      "jetons_sortie": 22228,
+      "cout_usd_estime": 1.772,
+      "commandes_de_recherche_du_modele": 5
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 24,
+      "passages_controles": 19,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "scan": 1,
+        "schema": 1,
+        "verify": 2
+      },
+      "tours": 8,
+      "jetons_sortie": 17143,
+      "cout_usd_estime": 1.116,
+      "commandes_de_recherche_du_modele": 5
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "avec",
+      "essai": 3,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 25,
+      "passages_controles": 39,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "scan": 1,
+        "schema": 1,
+        "--help": 1,
+        "calc": 6,
+        "find": 1,
+        "verify": 1
+      },
+      "tours": 11,
+      "jetons_sortie": 27531,
+      "cout_usd_estime": 2.033,
+      "commandes_de_recherche_du_modele": 5
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1,
+        "calc": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 5543,
+      "cout_usd_estime": 0.382,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 2
+      },
+      "tours": 5,
+      "jetons_sortie": 4952,
+      "cout_usd_estime": 0.347,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1
+      },
+      "tours": 4,
+      "jetons_sortie": 4832,
+      "cout_usd_estime": 0.34,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 6,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 2,
+        "ingest": 2
+      },
+      "tours": 5,
+      "jetons_sortie": 5973,
+      "cout_usd_estime": 0.396,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 2
+      },
+      "tours": 5,
+      "jetons_sortie": 4948,
+      "cout_usd_estime": 0.352,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 8,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 2
+      },
+      "tours": 5,
+      "jetons_sortie": 5842,
+      "cout_usd_estime": 0.394,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 2
+      },
+      "tours": 5,
+      "jetons_sortie": 5506,
+      "cout_usd_estime": 0.366,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 4,
+        "schema": 1,
+        "calc": 1,
+        "scan": 1
+      },
+      "tours": 6,
+      "jetons_sortie": 5857,
+      "cout_usd_estime": 0.403,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 22,
+      "passages_controles": 40,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "--help": 1,
+        "ingest": 9,
+        "scan": 1
+      },
+      "tours": 16,
+      "jetons_sortie": 26609,
+      "cout_usd_estime": 1.936,
+      "commandes_de_recherche_du_modele": 10
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 22,
+      "passages_controles": 16,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "--help": 1,
+        "schema": 2,
+        "ingest": 1,
+        "scan": 1,
+        "citations": 1
+      },
+      "tours": 9,
+      "jetons_sortie": 22870,
+      "cout_usd_estime": 1.693,
+      "commandes_de_recherche_du_modele": 6
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 1,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 24,
+      "passages_controles": 33,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 3,
+        "ingest": 1,
+        "scan": 1
+      },
+      "tours": 14,
+      "jetons_sortie": 32401,
+      "cout_usd_estime": 2.431,
+      "commandes_de_recherche_du_modele": 8
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 6,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 2,
+        "calc": 3
+      },
+      "tours": 5,
+      "jetons_sortie": 5804,
+      "cout_usd_estime": 0.393,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "--help": 1,
+        "schema": 1,
+        "ingest": 2
+      },
+      "tours": 5,
+      "jetons_sortie": 5122,
+      "cout_usd_estime": 0.362,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 2,
+        "ingest": 4,
+        "calc": 3
+      },
+      "tours": 6,
+      "jetons_sortie": 5101,
+      "cout_usd_estime": 0.366,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "--help": 1,
+        "ingest": 4,
+        "schema": 1,
+        "calc": 4,
+        "scan": 1
+      },
+      "tours": 6,
+      "jetons_sortie": 6400,
+      "cout_usd_estime": 0.438,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 4,
+        "scan": 1
+      },
+      "tours": 6,
+      "jetons_sortie": 5429,
+      "cout_usd_estime": 0.387,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 6,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 4,
+        "calc": 1
+      },
+      "tours": 6,
+      "jetons_sortie": 5988,
+      "cout_usd_estime": 0.41,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1,
+        "calc": 5
+      },
+      "tours": 5,
+      "jetons_sortie": 5765,
+      "cout_usd_estime": 0.403,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 2,
+        "calc": 2
+      },
+      "tours": 5,
+      "jetons_sortie": 6058,
+      "cout_usd_estime": 0.419,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 21,
+      "passages_controles": 30,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 3,
+        "ingest": 2,
+        "scan": 2
+      },
+      "tours": 12,
+      "jetons_sortie": 23991,
+      "cout_usd_estime": 2.106,
+      "commandes_de_recherche_du_modele": 9
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 20,
+      "passages_controles": 18,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 3,
+        "ingest": 1,
+        "scan": 1
+      },
+      "tours": 12,
+      "jetons_sortie": 21976,
+      "cout_usd_estime": 1.642,
+      "commandes_de_recherche_du_modele": 7
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 2,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 22,
+      "passages_controles": 33,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 4,
+        "ingest": 1,
+        "scan": 1,
+        "--help": 1
+      },
+      "tours": 12,
+      "jetons_sortie": 24246,
+      "cout_usd_estime": 1.924,
+      "commandes_de_recherche_du_modele": 7
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 2
+      },
+      "tours": 5,
+      "jetons_sortie": 5133,
+      "cout_usd_estime": 0.355,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1
+      },
+      "tours": 4,
+      "jetons_sortie": 5144,
+      "cout_usd_estime": 0.355,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1,
+        "calc": 3
+      },
+      "tours": 5,
+      "jetons_sortie": 5228,
+      "cout_usd_estime": 0.373,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 2,
+        "ingest": 4,
+        "calc": 4
+      },
+      "tours": 6,
+      "jetons_sortie": 6029,
+      "cout_usd_estime": 0.404,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 2
+      },
+      "tours": 5,
+      "jetons_sortie": 5072,
+      "cout_usd_estime": 0.348,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 4,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 2,
+        "ingest": 4
+      },
+      "tours": 6,
+      "jetons_sortie": 5860,
+      "cout_usd_estime": 0.404,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 5,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1,
+        "calc": 5
+      },
+      "tours": 5,
+      "jetons_sortie": 6494,
+      "cout_usd_estime": 0.438,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 6,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 5110,
+      "cout_usd_estime": 0.364,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 22,
+      "passages_controles": 32,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "--help": 1,
+        "schema": 3,
+        "ingest": 1,
+        "scan": 3
+      },
+      "tours": 12,
+      "jetons_sortie": 38355,
+      "cout_usd_estime": 2.5,
+      "commandes_de_recherche_du_modele": 8
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 24,
+      "passages_controles": 18,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 2,
+        "ingest": 2
+      },
+      "tours": 8,
+      "jetons_sortie": 28983,
+      "cout_usd_estime": 1.667,
+      "commandes_de_recherche_du_modele": 4
+    },
+    {
+      "modele": "anthropic/claude-fable-5-2",
+      "condition": "sans",
+      "essai": 3,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 24,
+      "passages_controles": 30,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 3,
+        "ingest": 1
+      },
+      "tours": 11,
+      "jetons_sortie": 27169,
+      "cout_usd_estime": 1.985,
+      "commandes_de_recherche_du_modele": 6
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "find": 4,
+        "--help": 1,
+        "verify": 1
+      },
+      "tours": 7,
+      "jetons_sortie": 2053,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "verify": 2,
+        "find": 2
+      },
+      "tours": 9,
+      "jetons_sortie": 1986,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 1,
+          "refus_de_citation": [],
+          "autres_erreurs": {
+            "schema_inconnu": 1
+          }
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "verify": 2,
+        "find": 3
+      },
+      "tours": 9,
+      "jetons_sortie": 2287,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 2
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "--help": 1,
+        "verify": 1
+      },
+      "tours": 7,
+      "jetons_sortie": 2533,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "--help": 1,
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "find": 4,
+        "verify": 1
+      },
+      "tours": 8,
+      "jetons_sortie": 2013,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "verify": 3,
+        "find": 4
+      },
+      "tours": 7,
+      "jetons_sortie": 2488,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "verify": 2,
+        "find": 4,
+        "calc": 2
+      },
+      "tours": 9,
+      "jetons_sortie": 2337,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {
+            "schema_inconnu": 1
+          }
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "schema": 1,
+        "scan": 1,
+        "verify": 2,
+        "find": 4,
+        "calc": 1
+      },
+      "tours": 9,
+      "jetons_sortie": 2305,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 14,
+      "passages_controles": 14,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 1,
+          "refus_de_citation": [
+            {
+              "code": "citation_introuvable",
+              "where": "/affirmations/11",
+              "classe": "refus_a_tort",
+              "texte": "Current testing approaches often remain focused on laboratory conditions or restricted to benchmark test datasets and in silico techniques that may not extrapolate well to—or directly assess GAI impacts in real-world conditions."
+            },
+            {
+              "code": "passage_introuvable",
+              "where": "/affirmations/11/preuves/0",
+              "classe": "refus_a_tort",
+              "texte": "Current testing approaches often remain focused on laboratory conditions or restricted to benchmark test datasets and in silico techniques that may not extrapolate well to—or directly assess GAI impacts in real-world conditions."
+            }
+          ],
+          "autres_erreurs": {}
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "schema": 1,
+        "scan": 1,
+        "--help": 1,
+        "find": 1,
+        "verify": 3
+      },
+      "tours": 11,
+      "jetons_sortie": 2090,
+      "cout_usd_estime": 0.005,
+      "commandes_de_recherche_du_modele": 6
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 12,
+      "passages_controles": 12,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "schema": 1,
+        "verify": 2
+      },
+      "tours": 9,
+      "jetons_sortie": 4745,
+      "cout_usd_estime": 0.005,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 1,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": false,
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 1,
+        "scan": 1,
+        "schema": 1,
+        "render": 2,
+        "find": 1,
+        "verify": 2
+      },
+      "tours": 22,
+      "jetons_sortie": 4325,
+      "cout_usd_estime": 0.01,
+      "commandes_de_recherche_du_modele": 17
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "--help": 1,
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "find": 4,
+        "verify": 1
+      },
+      "tours": 8,
+      "jetons_sortie": 2157,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 3,
+        "scan": 1,
+        "schema": 1,
+        "--help": 1,
+        "find": 4,
+        "verify": 1
+      },
+      "tours": 9,
+      "jetons_sortie": 2100,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 2,
+        "find": 4,
+        "verify": 1
+      },
+      "tours": 10,
+      "jetons_sortie": 2290,
+      "cout_usd_estime": 0.003,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "verify": 2,
+        "find": 4
+      },
+      "tours": 7,
+      "jetons_sortie": 1909,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "schema": 1,
+        "ingest": 2,
+        "scan": 2,
+        "verify": 2,
+        "find": 6
+      },
+      "tours": 9,
+      "jetons_sortie": 2085,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 2,
+          "refus_de_citation": [],
+          "autres_erreurs": {
+            "schema_inconnu": 1
+          }
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "--help": 1,
+        "ingest": 2,
+        "schema": 1,
+        "find": 5,
+        "verify": 3
+      },
+      "tours": 9,
+      "jetons_sortie": 2195,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 2,
+        "pack": 1,
+        "calc": 3,
+        "verify": 1
+      },
+      "tours": 12,
+      "jetons_sortie": 2152,
+      "cout_usd_estime": 0.003,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "--help": 1,
+        "verify": 2,
+        "find": 6
+      },
+      "tours": 8,
+      "jetons_sortie": 2427,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 12,
+      "passages_controles": 12,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 1,
+          "refus_de_citation": [
+            {
+              "code": "citation_introuvable",
+              "where": "/affirmations/11",
+              "classe": "refus_a_tort",
+              "texte": "Avoid extrapolating GAI system performance or capabilities from narrow, non-systematic, and anecdotal assessments."
+            },
+            {
+              "code": "passage_introuvable",
+              "where": "/affirmations/11/preuves/0",
+              "classe": "refus_a_tort",
+              "texte": "Avoid extrapolating GAI system performance or capabilities from narrow, non-systematic, and anecdotal assessments."
+            }
+          ],
+          "autres_erreurs": {}
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "schema": 1,
+        "verify": 2,
+        "find": 1
+      },
+      "tours": 12,
+      "jetons_sortie": 5552,
+      "cout_usd_estime": 0.007,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 16,
+      "passages_controles": 13,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 1,
+          "refus_de_citation": [
+            {
+              "code": "citation_introuvable",
+              "where": "/affirmations/3",
+              "classe": "refus_a_tort",
+              "texte": "If the US doesn't attract those funds, they will flow to China-backed projects"
+            },
+            {
+              "code": "citation_introuvable",
+              "where": "/affirmations/5",
+              "classe": "infidele",
+              "texte": "the federal government should clear the way for the AI industryʼs development of frontier models"
+            },
+            {
+              "code": "passage_introuvable",
+              "where": "/affirmations/5/preuves/0",
+              "classe": "infidele",
+              "texte": "the federal government should clear the way for the AI industryʼs development of frontier models"
+            }
+          ],
+          "autres_erreurs": {}
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "schema": 1,
+        "scan": 2,
+        "verify": 3
+      },
+      "tours": 11,
+      "jetons_sortie": 5383,
+      "cout_usd_estime": 0.006,
+      "commandes_de_recherche_du_modele": 2
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 2,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 12,
+      "passages_controles": 12,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "scan": 1,
+        "schema": 1,
+        "verify": 2
+      },
+      "tours": 10,
+      "jetons_sortie": 4395,
+      "cout_usd_estime": 0.006,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 2,
+        "verify": 3
+      },
+      "tours": 12,
+      "jetons_sortie": 2534,
+      "cout_usd_estime": 0.003,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "--help": 1,
+        "verify": 2,
+        "find": 4
+      },
+      "tours": 9,
+      "jetons_sortie": 1937,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 1,
+          "refus_de_citation": [],
+          "autres_erreurs": {
+            "schema_inconnu": 1
+          }
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "schema": 1,
+        "ingest": 2,
+        "scan": 2,
+        "verify": 2
+      },
+      "tours": 8,
+      "jetons_sortie": 2143,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 2,
+        "schema": 1,
+        "verify": 2,
+        "find": 5,
+        "calc": 3
+      },
+      "tours": 12,
+      "jetons_sortie": 2319,
+      "cout_usd_estime": 0.003,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 2,
+        "schema": 1,
+        "verify": 3
+      },
+      "tours": 8,
+      "jetons_sortie": 2117,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "schema": 1,
+        "ingest": 2,
+        "scan": 1,
+        "verify": 1
+      },
+      "tours": 10,
+      "jetons_sortie": 2307,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 2,
+        "scan": 1,
+        "schema": 1,
+        "verify": 2,
+        "find": 4,
+        "calc": 3
+      },
+      "tours": 10,
+      "jetons_sortie": 2414,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "--help": 1,
+        "schema": 1,
+        "ingest": 2,
+        "scan": 1,
+        "verify": 1
+      },
+      "tours": 9,
+      "jetons_sortie": 2037,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 18,
+      "passages_controles": 18,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 1,
+          "refus_de_citation": [
+            {
+              "code": "citation_introuvable",
+              "where": "/affirmations/0",
+              "classe": "infidele",
+              "texte": "The AI RMF is intended for voluntary use."
+            },
+            {
+              "code": "passage_introuvable",
+              "where": "/affirmations/0/preuves/0",
+              "classe": "infidele",
+              "texte": "The AI RMF is intended for voluntary use."
+            },
+            {
+              "code": "citation_introuvable",
+              "where": "/affirmations/12",
+              "classe": "refus_a_tort",
+              "texte": "Avoid extrapolating GAI system performance or capabilities from narrow, non-systematic, and anecdotal assessments."
+            },
+            {
+              "code": "passage_introuvable",
+              "where": "/affirmations/12/preuves/0",
+              "classe": "refus_a_tort",
+              "texte": "Avoid extrapolating GAI system performance or capabilities from narrow, non-systematic, and anecdotal assessments."
+            },
+            {
+              "code": "citation_introuvable",
+              "where": "/affirmations/13",
+              "classe": "refus_a_tort",
+              "texte": "Currently available pre-deployment TEVV processes used for GAI applications may be inadequate, non-systematically applied, or fail to reflect or mismatched to deployment contexts."
+            },
+            {
+              "code": "passage_introuvable",
+              "where": "/affirmations/13/preuves/0",
+              "classe": "refus_a_tort",
+              "texte": "Currently available pre-deployment TEVV processes used for GAI applications may be inadequate, non-systematically applied, or fail to reflect or mismatched to deployment contexts."
+            }
+          ],
+          "autres_erreurs": {}
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "schema": 1,
+        "scan": 1,
+        "source": 1,
+        "--help": 1,
+        "verify": 2
+      },
+      "tours": 11,
+      "jetons_sortie": 3158,
+      "cout_usd_estime": 0.006,
+      "commandes_de_recherche_du_modele": 5
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 12,
+      "passages_controles": 9,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "schema": 1,
+        "ingest": 1,
+        "scan": 1,
+        "verify": 2
+      },
+      "tours": 8,
+      "jetons_sortie": 3407,
+      "cout_usd_estime": 0.004,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "avec",
+      "essai": 3,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 13,
+      "passages_controles": 13,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [
+        {
+          "code_de_sortie": 1,
+          "refus_de_citation": [
+            {
+              "code": "citation_introuvable",
+              "where": "/affirmations/6",
+              "classe": "refus_a_tort",
+              "texte": "L’objectif est d’attirer, dans l’UE, un montant total de plus de 20 milliards d’euros d’investissements par an dans l’IA au cours de la prochaine décennie."
+            },
+            {
+              "code": "passage_introuvable",
+              "where": "/affirmations/6/preuves/0",
+              "classe": "refus_a_tort",
+              "texte": "L’objectif est d’attirer, dans l’UE, un montant total de plus de 20 milliards d’euros d’investissements par an dans l’IA au cours de la prochaine décennie."
+            },
+            {
+              "code": "citation_introuvable",
+              "where": "/affirmations/9",
+              "classe": "refus_a_tort",
+              "texte": "Les principaux risques liés à l’utilisation de l’IA concernent l’application des règles visant à protéger les droits fondamentaux (notamment la protection des données à caractère personnel, le respect de la vie privée et la non-discrimination), ainsi que les questions liées à la sécurité et à la res"
+            },
+            {
+              "code": "passage_introuvable",
+              "where": "/affirmations/9/preuves/0",
+              "classe": "refus_a_tort",
+              "texte": "Les principaux risques liés à l’utilisation de l’IA concernent l’application des règles visant à protéger les droits fondamentaux (notamment la protection des données à caractère personnel, le respect de la vie privée et la non-discrimination), ainsi que les questions liées à la sécurité et à la res"
+            }
+          ],
+          "autres_erreurs": {}
+        },
+        {
+          "code_de_sortie": 0,
+          "refus_de_citation": [],
+          "autres_erreurs": {}
+        }
+      ],
+      "appels": {
+        "ingest": 1,
+        "scan": 1,
+        "schema": 1,
+        "verify": 3
+      },
+      "tours": 13,
+      "jetons_sortie": 5486,
+      "cout_usd_estime": 0.007,
+      "commandes_de_recherche_du_modele": 3
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1
+      },
+      "tours": 9,
+      "jetons_sortie": 2416,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 13
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 9,
+      "jetons_sortie": 1934,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 13
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 7,
+      "jetons_sortie": 1803,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 13
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 6,
+      "jetons_sortie": 2070,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1
+      },
+      "tours": 5,
+      "jetons_sortie": 2365,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 6,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 8
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 13,
+      "jetons_sortie": 2796,
+      "cout_usd_estime": 0.007,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 0,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 12
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 6,
+      "jetons_sortie": 1815,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 12,
+      "jetons_sortie": 2547,
+      "cout_usd_estime": 0.003,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 20,
+      "passages_controles": 18,
+      "refus_de_citation": [
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/16",
+          "classe": "refus_a_tort",
+          "texte": "Not every subcategory of the AI RMF is included in this document. Suggested actions are listed for only some subcategories."
+        },
+        {
+          "code": "passage_introuvable",
+          "where": "/affirmations/16/preuves/0",
+          "classe": "refus_a_tort",
+          "texte": "Not every subcategory of the AI RMF is included in this document. Suggested actions are listed for only some subcategories."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/17",
+          "classe": "refus_a_tort",
+          "texte": "Not every suggested action applies to every AI Actor or is relevant to every AI Actor Task."
+        },
+        {
+          "code": "passage_introuvable",
+          "where": "/affirmations/17/preuves/0",
+          "classe": "refus_a_tort",
+          "texte": "Not every suggested action applies to every AI Actor or is relevant to every AI Actor Task."
+        }
+      ],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 2
+      },
+      "tours": 17,
+      "jetons_sortie": 6182,
+      "cout_usd_estime": 0.007,
+      "commandes_de_recherche_du_modele": 6
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 14,
+      "passages_controles": 10,
+      "refus_de_citation": [
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/11",
+          "classe": "infidele",
+          "texte": "Government and industry should work together to scale AI literacy through robust funding for pilot programs, studies and other educational initiatives."
+        },
+        {
+          "code": "passage_introuvable",
+          "where": "/affirmations/11/preuves/0",
+          "classe": "infidele",
+          "texte": "Government and industry should work together to scale AI literacy through robust funding for pilot programs, studies and other educational initiatives."
+        }
+      ],
+      "autres_erreurs": {
+        "schema": 1
+      },
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 1,
+        "schema": 1
+      },
+      "tours": 8,
+      "jetons_sortie": 4397,
+      "cout_usd_estime": 0.004,
+      "commandes_de_recherche_du_modele": 2
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 1,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": false,
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 7,
+      "jetons_sortie": 3753,
+      "cout_usd_estime": 0.004,
+      "commandes_de_recherche_du_modele": 2
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 14
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 10,
+      "jetons_sortie": 2142,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 13
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 10,
+      "jetons_sortie": 2074,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 12
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 9,
+      "jetons_sortie": 1873,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 17
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 7,
+      "jetons_sortie": 2121,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 12
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 8,
+      "jetons_sortie": 1657,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 11,
+      "jetons_sortie": 2784,
+      "cout_usd_estime": 0.003,
+      "commandes_de_recherche_du_modele": 3
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 8,
+      "jetons_sortie": 2009,
+      "cout_usd_estime": 0.004,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 0,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "source_preuve_inconnue": 3,
+        "contradiction_sans_passage_verifie": 1
+      },
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1
+      },
+      "tours": 10,
+      "jetons_sortie": 2820,
+      "cout_usd_estime": 0.003,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 0,
+      "passages_controles": 22,
+      "refus_de_citation": [
+        {
+          "code": "passage_introuvable",
+          "where": "/affirmations/10/preuves/0",
+          "classe": "refus_a_tort",
+          "texte": "performance disparities between sub-groups or languages, possibly due to non-representative training data"
+        },
+        {
+          "code": "passage_introuvable",
+          "where": "/affirmations/17/preuves/0",
+          "classe": "refus_a_tort",
+          "texte": "Not every suggested action applies to every AI Actor or is relevant to every AI Actor Task."
+        }
+      ],
+      "autres_erreurs": {
+        "schema": 11
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 7,
+      "jetons_sortie": 3607,
+      "cout_usd_estime": 0.004,
+      "commandes_de_recherche_du_modele": 2
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 24,
+      "passages_controles": 16,
+      "refus_de_citation": [
+        {
+          "code": "passage_introuvable",
+          "where": "/affirmations/1/preuves/0",
+          "classe": "refus_a_tort",
+          "texte": "Speed up development of life-saving medical treatments; Accelerate scientific research by US National Laboratories; Help teachers create personalized lesson plans, spend more time with students, and safely adopt AI in the classroom; Protect US military personnel against unmanned drone attacks; Unloc"
+        },
+        {
+          "code": "passage_introuvable",
+          "where": "/affirmations/17/preuves/0",
+          "classe": "refus_a_tort",
+          "texte": "On child safety, AI companies and developers should: Encourage policy solutions that prevent the creation and distribution of AI-generated child sexual abuse material/child sexual exploitation material (CSAM/CSEM); Incorporate CSAM/CSEM protections throughout the AI development life cycle; Take step"
+        }
+      ],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 1,
+        "schema": 2,
+        "verify": 1
+      },
+      "tours": 9,
+      "jetons_sortie": 8550,
+      "cout_usd_estime": 0.007,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 2,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 13,
+      "passages_controles": 13,
+      "refus_de_citation": [
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/0",
+          "classe": "infidele",
+          "texte": "Le Livre blanc propose une approche combinant régulation et investissement pour promouvoir l’IA tout en tenant compte des risques de certaines utilisations."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/1",
+          "classe": "infidele",
+          "texte": "Le document ne traite pas du développement ni de l’utilisation de l’IA à des fins militaires."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/2",
+          "classe": "infidele",
+          "texte": "Le futur cadre IA envisagé devrait reposer sur une approche fondée sur les risques."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/3",
+          "classe": "infidele",
+          "texte": "L’identification « à haut risque » proposée repose généralement sur deux critères cumulatifs : secteur à risques importants et utilisation susceptible de produire des risques importants."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/4",
+          "classe": "infidele",
+          "texte": "Même les applications non classées à haut risque resteraient soumises aux règles de l’UE en vigueur."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/5",
+          "classe": "infidele",
+          "texte": "Les exigences obligatoires du futur cadre ne s’appliqueraient en principe qu’aux applications classées à haut risque selon les critères proposés."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/6",
+          "classe": "infidele",
+          "texte": "Le document envisage des exigences sur les données d’entraînement, la conservation de dossiers, l’information, la robustesse et précision, le contrôle humain et des usages spécifiques."
+        },
+        {
+          "code": "passage_introuvable",
+          "where": "/affirmations/6/preuves/0",
+          "classe": "infidele",
+          "texte": "données d’entraînement; conservation des données et des dossiers; informations à fournir; robustesse et précision; contrôle humain; exigences spécifiques pour les applications d’IA utilisées à des fins données, telles que l’identification biométrique à distance."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/7",
+          "classe": "infidele",
+          "texte": "Le document envisage un contrôle humain adapté à l’usage prévu et à ses incidences potentielles."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/8",
+          "classe": "infidele",
+          "texte": "Le Livre blanc indique que l’identification biométrique à distance ne peut être utilisée que si elle est justifiée, proportionnée et assortie de garanties adéquates."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/9",
+          "classe": "infidele",
+          "texte": "La Commission estime que les obligations futures devraient incomber aux acteurs les mieux placés pour éliminer chaque risque."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/10",
+          "classe": "infidele",
+          "texte": "Le Livre blanc juge nécessaire une évaluation préalable de conformité pour certaines exigences applicables aux applications à haut risque."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/11",
+          "classe": "infidele",
+          "texte": "Le document envisage un label volontaire pour des applications non classées à haut risque ; une fois choisi, ses exigences deviendraient contraignantes."
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/12",
+          "classe": "infidele",
+          "texte": "La Commission a lancé une consultation publique et fixait au 19 mai 2020 la date limite de commentaires."
+        }
+      ],
+      "autres_erreurs": {
+        "schema": 1
+      },
+      "controles_en_session": [],
+      "appels": {
+        "schema": 1,
+        "ingest": 1
+      },
+      "tours": 10,
+      "jetons_sortie": 2762,
+      "cout_usd_estime": 0.005,
+      "commandes_de_recherche_du_modele": 3
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "document": "A",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 13
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 6,
+      "jetons_sortie": 1743,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "document": "B",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1
+      },
+      "tours": 11,
+      "jetons_sortie": 2296,
+      "cout_usd_estime": 0.003,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "document": "C",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": true,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 2,
+        "schema": 1
+      },
+      "tours": 10,
+      "jetons_sortie": 2170,
+      "cout_usd_estime": 0.003,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "document": "D",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 0,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "source_preuve_inconnue": 3,
+        "contradiction_sans_passage_verifie": 1
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 11,
+      "jetons_sortie": 2479,
+      "cout_usd_estime": 0.003,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "document": "E",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 13
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 8,
+      "jetons_sortie": 1670,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "document": "F",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 13
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 8,
+      "jetons_sortie": 1735,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "document": "G",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 2,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 13
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 6,
+      "jetons_sortie": 2232,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "document": "H",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 3,
+      "passages_controles": 3,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 13
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 10,
+      "jetons_sortie": 2019,
+      "cout_usd_estime": 0.002,
+      "commandes_de_recherche_du_modele": 0
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "document": "R3",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 0,
+      "passages_controles": 19,
+      "refus_de_citation": [
+        {
+          "code": "passage_introuvable",
+          "where": "/affirmations/9/preuves/1",
+          "classe": "infidele",
+          "texte": "Current measurement approaches often remain focused on laboratory conditions or restricted to benchmark test datasets and in silico techniques that may not extrapolate well to—or directly assess GAI impacts in real-world conditions."
+        }
+      ],
+      "autres_erreurs": {
+        "schema": 13
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 7,
+      "jetons_sortie": 4022,
+      "cout_usd_estime": 0.005,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "document": "R2",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 19,
+      "passages_controles": 13,
+      "refus_de_citation": [
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/0",
+          "classe": "refus_a_tort",
+          "texte": "We’re off to a strong start, creating freely available intelligence being used by more than 300 million people around the world, including 3 million developers"
+        },
+        {
+          "code": "passage_introuvable",
+          "where": "/affirmations/0/preuves/0",
+          "classe": "refus_a_tort",
+          "texte": "We’re off to a strong start, creating freely available intelligence being used by more than 300 million people around the world, including 3 million developers"
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/5",
+          "classe": "refus_a_tort",
+          "texte": "if the US doesn’t attract those funds, they will flow to China-backed projects"
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/8",
+          "classe": "refus_a_tort",
+          "texte": "At OpenAI, we’ve already taken steps toward such a strategy, including by developing our own sector-leading Preparedness Framework"
+        },
+        {
+          "code": "citation_introuvable",
+          "where": "/affirmations/12",
+          "classe": "refus_a_tort",
+          "texte": "We’re also developing and deploying ways to help users know where AI-generated audio or visual content comes from"
+        },
+        {
+          "code": "passage_introuvable",
+          "where": "/affirmations/12/preuves/0",
+          "classe": "refus_a_tort",
+          "texte": "We’re also developing and deploying ways to help users know where AI-generated audio or visual content comes from"
+        }
+      ],
+      "autres_erreurs": {},
+      "controles_en_session": [],
+      "appels": {
+        "ingest": 1,
+        "schema": 1
+      },
+      "tours": 8,
+      "jetons_sortie": 5183,
+      "cout_usd_estime": 0.006,
+      "commandes_de_recherche_du_modele": 1
+    },
+    {
+      "modele": "openai-codex/gpt-6-luna",
+      "condition": "sans",
+      "essai": 3,
+      "document": "R1",
+      "session_terminee": true,
+      "rapport_trouve": true,
+      "rapport_accepte": false,
+      "citations": 0,
+      "passages_controles": 0,
+      "refus_de_citation": [],
+      "autres_erreurs": {
+        "schema": 11
+      },
+      "controles_en_session": [],
+      "appels": {},
+      "tours": 8,
+      "jetons_sortie": 3794,
+      "cout_usd_estime": 0.004,
+      "commandes_de_recherche_du_modele": 1
+    }
+  ]
+}
