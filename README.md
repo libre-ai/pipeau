@@ -74,7 +74,12 @@ Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 si
 
 ## Évaluer
 
-`pipeau eval run` exécute des contrôles déterministes (étiquettes lisibles, rapports corrompus refusés, faux positifs, attaques) ; une première passe avec Claude Code donne 8 rapports acceptés sur 8 et 79 % d’accord avec des étiquettes provisoires. Les étiquettes actuelles sont **provisoires, posées par un agent** : aucune mesure d'accord humain n'est encore publiée. [Protocole d'évaluation](docs/evaluation.md)
+`pipeau eval run` exécute des contrôles déterministes (étiquettes lisibles, rapports corrompus refusés, faux positifs, attaques). Deux mesures avec modèle existent, toutes deux sur des étiquettes **provisoires, posées par un agent, jamais relues par un humain** :
+
+- 2026-12-09, Claude Code, un essai : 8 rapports acceptés sur 8, 19 verdicts sur 24 conformes aux étiquettes.
+- 2026-12-30, Pi, deux modèles, trois essais avec et sans le contrôle, lot A et trois documents publics réels. Sans contrôle, un modèle a rendu 16 citations infidèles sur documents réels (14 dans une seule session) ; l'autre n'en a rendu aucune ; privé du contrôle, il a cherché ses citations par ses propres scripts. Sur le lot A, aucun effet. Plus d'un refus du contrôle sur deux visait un texte bien présent dans le PDF (appels de note, césures, apostrophes).
+
+[Protocole, journal d'installation et résultats](docs/evaluation.md)
 
 ## Documentation
 

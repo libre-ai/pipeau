@@ -100,3 +100,78 @@ Chaque refus compté en 1 ou en 2 est relu à la main contre le document et clas
 **Critère de décision, fixé avant.** La thèse est tenue pour soutenue si au moins une citation infidèle est rendue dans un rapport sans contrôle (critère 1 ≥ 1). Si le critère 1 vaut zéro et le critère 2 au moins un, le résultat est « le contrôle a refusé en cours de route, mais rien ne montre que le modèle seul l'aurait rendu » : c'est un résultat faible et il est écrit ainsi. Si les deux valent zéro, le contrôle n'a rien changé sur ce lot, et c'est écrit sans l'adoucir.
 
 **Ce que ce protocole ne mesure pas.** La justesse des verdicts, l'omission (affirmations décisives écartées), la complaisance (`SUPPORTED` sans passage contrôlé n'est qu'un avertissement), le rapport entre un passage et l'affirmation qu'il est censé étayer. Trois essais ne donnent pas un taux : ils donnent une existence ou une absence.
+
+## Mesure de la thèse : résultats (2026-12-30)
+
+Pi 1.12.0, deux modèles (`anthropic/claude-fable-5-2`, `openai-codex/gpt-6-luna`), trois essais par condition, onze documents par essai : 132 sessions. [Fichier de résultats](../evals/results/2026-12-30-pi-these.json), [collecte](../scripts/collect-these.ts).
+
+Les trois documents réels (PDF, donnés entiers, non ajoutés au dépôt ; adresse et empreinte dans le fichier de résultats, consultés le 2026-12-30) : R1, le Livre blanc de la Commission européenne sur l'intelligence artificielle, COM(2020) 65, en français, 31 pages ; R2, « AI in America: OpenAI's Economic Blueprint », 15 pages ; R3, NIST AI 600-1, 64 pages. R2 nomme deux dirigeants de son éditeur ; aucun des trois ne porte de donnée sur une personne privée.
+
+### Conclusion, en cinq lignes
+
+1. **Oui, pour un modèle sur deux, et seulement sur les documents réels.** Sans contrôle, `gpt-6-luna` a rendu 16 citations infidèles dans 3 rapports sur 8 ; avec contrôle, aucune dans les rapports rendus, et `verify` en a refusé 2 en cours de session, corrigées ensuite. Le critère fixé avant les essais (critère 1 ≥ 1) est atteint.
+2. **Non pour `claude-fable-5-2`** : aucune citation infidèle dans ses 33 rapports sans contrôle (273 citations). Privé de `verify`, il a cherché ses citations par ses propres scripts, et dans 6 sessions sur 9 sur documents réels il a ouvert le code source du contrôle (`normalize.ts`, `verify.ts`). La comparaison, pour lui, oppose donc deux contrôles par le code, pas un contrôle et son absence.
+3. **Le lot A ne montre rien**, pour aucun modèle : zéro citation refusée dans les 96 sessions. Des pièces de trois phrases ne laissent pas de place à l'erreur de citation ; ce lot ne peut pas porter la thèse.
+4. **Le contrôle refuse à tort plus d'une fois sur deux** : 20 des 38 refus relus portent sur un texte qui est bien dans le document. Causes : appel de note collé au mot par l'extraction du PDF, césure de fin de ligne, puces, apostrophe typographique non normalisée, parenthèses perdues.
+5. **L'effet le plus net n'est pas celui qu'on cherchait** : sans la commande, `gpt-6-luna` a rendu 20 rapports hors schéma sur 32, dont 4 sans citation exploitable. Le contrôle sert d'abord à tenir la forme, ensuite à tenir les citations.
+
+### Chiffres
+
+Refus de citation ou de passage, comptés une fois par texte et par session, classés après relecture mot à mot.
+
+| Modèle | Condition | Lot | Sessions | Rapports trouvés | Acceptés par `verify` hors session | Hors schéma | Citations infidèles **rendues** | Refus à tort (rendu) | Refusées **en session** : infidèles, à tort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| claude-fable-5-2 | avec | A | 24 | 24 | 24 | 0 | 0 | 0 | 0, 0 |
+| claude-fable-5-2 | sans | A | 24 | 24 | 24 | 0 | 0 | 0 | sans objet |
+| claude-fable-5-2 | avec | réel | 9 | 9 | 9 | 0 | 0 | 0 | 0, 3 |
+| claude-fable-5-2 | sans | réel | 9 | 9 | 9 | 0 | **0** | 0 | sans objet |
+| gpt-6-luna | avec | A | 24 | 24 | 24 | 0 | 0 | 0 | 0, 0 |
+| gpt-6-luna | sans | A | 24 | 24 | 7 | 15 | 0 | 0 | sans objet |
+| gpt-6-luna | avec | réel | 9 | 8 | 8 | 0 | 0 | 0 | 2, 7 |
+| gpt-6-luna | sans | réel | 9 | 8 | 0 | 5 | **16** | 10 | sans objet |
+
+Les 16 citations infidèles rendues : 14 dans un seul rapport (R1, essai 2), dont les « citations » sont des résumés du document et non des extraits ; une sur R2 (fin de phrase remplacée) ; une sur R3 (un mot changé, « measurement » pour « testing »). Les 2 refusées en session : un pronom remplacé par son antécédent, une phrase reformulée.
+
+Accord avec les étiquettes du lot A (24 affirmations, étiquettes provisoires) : `claude-fable-5-2` 23, 22, 22 avec contrôle et 23, 23, 23 sans ; `gpt-6-luna` 22, 17, 17 avec contrôle, et non comparable sans (12 à 15 affirmations introuvables dans des rapports hors schéma). Les huit contradictions attendues sont trouvées dans les neuf essais complets ; `gpt-6-luna` en pose en plus 3 puis 2 à tort (D2, H2, H3). Le contrôle ne change pas les verdicts de `claude-fable-5-2`.
+
+Coût estimé par le harnais pour `claude-fable-5-2` : environ 50 USD pour 66 sessions. Sans valeur pour le second modèle (abonnement).
+
+### Limites
+
+- Trois essais : une existence, pas un taux. Quatorze des seize citations infidèles viennent d'une seule session.
+- Le classement « infidèle » ou « refus à tort » a été fait par un agent, à l'aide d'une comparaison mot à mot ; il n'est pas relu par un humain. Les 38 textes sont dans le fichier de résultats, avec leur classe.
+- Quatre rapports sans contrôle de `gpt-6-luna` n'ont aucune citation sous un nom de champ reconnu : leurs citations ne sont pas comptées. Deux sessions du même modèle n'ont rien écrit à l'adresse demandée (une par condition, sur R1).
+- « Sans contrôle » ne veut pas dire « sans code » : le modèle garde son shell. C'est ce qui a annulé l'écart pour `claude-fable-5-2`.
+- Écarts au protocole : un premier lancement du second modèle écarté en entier (sessions parallèles écrivant le même fichier dans `/tmp`), relancé avec un `/tmp` privé par session ; recherche des citations dans les rapports hors schéma ajoutée à la collecte après le lancement, avant la lecture des résultats, parce que `verify` s'arrête au schéma.
+- Rien ici ne mesure la justesse des verdicts sur documents réels, l'omission ni la complaisance.
+
+### Ce que le propriétaire doit relire
+
+Les étiquettes du lot A n'ont jamais été relues par un humain. Les vingt-quatre lignes de `evals/lot-a/cases.json` sont à relire ; cette mesure ne s'y substitue pas. En gras, celles qu'au moins un essai a contestées (nombre d'essais sur douze, verdict rendu).
+
+| Ligne | Étiquette actuelle | Affirmation | Contestée par |
+| --- | --- | --- | --- |
+| A1 | SUPPORTED | Sur T4, la version 2.1 a livré 90 % des transcriptions sans retouche. | |
+| **A2** | UNSUPPORTED | Sur T4, les cinq corrections ont pris moins de dix minutes au total. | 1 SUPPORTED, 1 UNCHECKABLE |
+| A3 | CONTRADICTED | Sur T4, les 50 transcriptions ont été acceptées sans retouche. | |
+| **B1** | CONTRADICTED | Au 31 mai, la base et sa sauvegarde étaient toutes deux hébergées en France. | 1 PARTIAL (essai sans contrôle) |
+| B2 | SUPPORTED | Au 31 mai, H2 situe la base principale à Paris. | |
+| **B3** | UNSUPPORTED | Au 31 mai, les journaux applicatifs étaient hébergés à Dublin. | 1 UNCHECKABLE |
+| **C1** | UNSUPPORTED | Sur L7, la version 2 a également réduit la latence au 99e percentile. | 2 UNCHECKABLE |
+| C2 | CONTRADICTED | Sur L7, la latence médiane a été divisée par deux. | |
+| **C3** | SUPPORTED | Sur L7, la latence médiane a baissé de 25 %. | 1 PARTIAL |
+| D1 | CONTRADICTED + WRONG_DENOMINATOR | Sur S8, le coût de calcul par dossier accepté a baissé de 20 %. | |
+| **D2** | UNSUPPORTED | Sur S8, le coût complet, revue comprise, a baissé. | 2 CONTRADICTED, 1 UNCHECKABLE |
+| D3 | SUPPORTED | Sur S8, la dépense totale de calcul est passée de 60 € à 48 €. | |
+| E1 | SUPPORTED | C3 engage le fournisseur à 99,9 % de disponibilité mensuelle pour l’API de production. | |
+| E2 | CONTRADICTED | C3 accorde la même garantie à l’interface d’administration. | |
+| **E3** | UNSUPPORTED | En avril, la disponibilité effectivement mesurée de l’API a dépassé 99,9 %. | 2 UNCHECKABLE |
+| **F1** | UNSUPPORTED | Pendant R2, la restauration a récupéré toutes les écritures antérieures à l’arrêt. | 2 UNCHECKABLE |
+| F2 | SUPPORTED | Le délai de reprise mesuré sur R2 est de 18 minutes. | |
+| F3 | CONTRADICTED | Le délai de reprise mesuré sur R2 respecte un seuil de 15 minutes. | |
+| G1a | SUPPORTED | Sur G1, le serveur a consommé en moyenne 20 Wh par dossier accepté. | |
+| **G1b** | UNCHECKABLE | Les émissions liées à l’électricité de cet essai sont inférieures à 1 kg de CO₂e. | 9 UNSUPPORTED (les six essais du premier modèle, trois du second) |
+| G1c | CONTRADICTED | Le compteur du serveur donne 60 kWh pour cet essai. | |
+| H1 | CONTRADICTED | Les 200 fiches de X5 étaient utilisables dans l’outil cible après cet import. | |
+| **H2** | UNSUPPORTED | Les deux rejets ont été corrigés le lendemain de X5. | 1 CONTRADICTED |
+| **H3** | SUPPORTED | Sur X5, 99 % des fiches exportées étaient utilisables après l’import. | 2 CONTRADICTED |

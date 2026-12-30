@@ -83,38 +83,48 @@ function control(
     passages_non_controles: result.stats.passages_unchecked,
   };
   // `verify` stops at the schema: a report it refuses for its shape has had no quotation
-  // looked up. Look them up here all the same, so that a malformed report is still counted.
+  // looked up. Look them up here all the same, under the field names the models used, so
+  // that a malformed report is still counted. A proof passage may sit in any document.
   if (result.findings.some((f) => f.code === "schema")) {
-    const documents = new Map(evidence);
-    documents.set(source.id, source);
-    const claims = (value as { affirmations?: unknown } | null)?.affirmations;
-    for (const [i, a] of (Array.isArray(claims) ? claims : []).entries()) {
-      const claim = a as { citation?: unknown; preuves?: unknown } | null;
-      if (typeof claim?.citation === "string") {
+    const documents = [source, ...evidence.values()];
+    const text = (node: unknown, keys: string[]): string | undefined => {
+      for (const key of keys) {
+        const v = (node as Record<string, unknown> | null)?.[key];
+        if (typeof v === "string" && v !== "") return v;
+      }
+      return undefined;
+    };
+    const list = (node: unknown, keys: string[]): unknown[] => {
+      for (const key of keys) {
+        const v = (node as Record<string, unknown> | null)?.[key];
+        if (Array.isArray(v)) return v;
+      }
+      return [];
+    };
+    const claims = list(value, ["affirmations", "claims"]);
+    for (const [i, claim] of claims.entries()) {
+      const quote = text(claim, ["citation", "quote", "texte"]);
+      if (quote !== undefined) {
         out.citations += 1;
-        if (!findQuote(source, claim.citation).found)
+        if (!findQuote(source, quote).found)
           out.refus_de_citation.push({
             code: "citation_introuvable",
             where: `/affirmations/${i}`,
-            texte: claim.citation,
+            texte: quote,
           });
       }
-      const proofs = Array.isArray(claim?.preuves) ? claim.preuves : [];
-      for (const [j, p] of proofs.entries()) {
-        const proof = p as { source_id?: unknown; passage?: unknown } | null;
-        const doc =
-          typeof proof?.source_id === "string"
-            ? documents.get(proof.source_id)
-            : undefined;
-        if (doc === undefined || typeof proof?.passage !== "string") {
+      const proofs = list(claim, ["preuves", "evidence", "proofs"]);
+      for (const [j, proof] of proofs.entries()) {
+        const passage = text(proof, ["passage", "quote", "citation"]);
+        if (passage === undefined) {
           out.passages_non_controles += 1;
-        } else if (findQuote(doc, proof.passage).found) {
+        } else if (documents.some((d) => findQuote(d, passage).found)) {
           out.passages_controles += 1;
         } else {
           out.refus_de_citation.push({
             code: "passage_introuvable",
             where: `/affirmations/${i}/preuves/${j}`,
-            texte: proof.passage,
+            texte: passage,
           });
         }
       }
