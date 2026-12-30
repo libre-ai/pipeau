@@ -10,6 +10,6 @@ permissions:
   contents: read
 jobs:
   licensing:
-    uses: libre-ai/project-governance/.github/workflows/reusable-licensing.yml@9e4057134888ab08408b68e9f4efa887c6589ce9
+    uses: libre-ai/project-governance/.github/workflows/reusable-licensing.yml@06db837ef128d3f503b5c32ff1bffe105f2032f6
     with:
-      tooling_ref: 9e4057134888ab08408b68e9f4efa887c6589ce9
+      tooling_ref: 06db837ef128d3f503b5c32ff1bffe105f2032f6
