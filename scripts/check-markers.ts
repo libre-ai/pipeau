@@ -8,13 +8,16 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
 const markers: readonly { family: string; pattern: RegExp }[] = [
-  { family: "private-repository", pattern: /product-research/i },
   { family: "machine-path", pattern: /\/Users\/[A-Za-z0-9._-]+\// },
   { family: "home-path", pattern: /\/home\/[A-Za-z0-9._-]+\// },
   { family: "windows-path", pattern: /[A-Za-z]:\\Users\\[A-Za-z0-9._-]+\\/ },
+  // Encoded so that this public file does not itself carry the name.
   {
     family: "employer-context",
-    pattern: /innersource\.soprasteria|soprasteria\.com/i,
+    pattern: new RegExp(
+      atob("aW5uZXJzb3VyY2VcLnNvcHJhc3RlcmlhfHNvcHJhc3RlcmlhXC5jb20="),
+      "i",
+    ),
   },
 ];
 

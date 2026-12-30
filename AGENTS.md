@@ -1,11 +1,9 @@
 # Pipeau — règles canoniques pour les agents
 
-## Authority
+## Objet
 
-Brique transverse de la constellation Libre IA : passer au crible les promesses d'une
-présentation, d'une page, d'un document ou d'une vidéo (transcript), en contrôlant mécaniquement
-ce que le modèle avance. La [doctrine commune](https://raw.githubusercontent.com/libre-ai/project-governance/migrate/recover-code/docs/README.md) s’applique.
-Plan de référence : `docs/plan-pipeau.md`.
+Passer au crible les affirmations d'une présentation, d'une page, d'un document ou d'une vidéo
+(transcript), en contrôlant mécaniquement les citations que le modèle avance.
 
 ## Boundaries
 

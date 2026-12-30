@@ -70,7 +70,7 @@ Ce qui reste : le lecteur peut rejouer `pipeau verify` sur le rapport et la sour
 
 ## Domaines et contextes
 
-Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 signaux propres aux promesses d'IA (agents, données, performances, sécurité, souveraineté, ouverture, exploitation, économie, environnement) avec leurs questions et tests proposés. Le profil `libre-ia` ajoute les règles de publication de Libre IA et le rattachement à un dossier [pi-evidence](https://github.com/libre-ai/pi-evidence), sur approbation explicite. Écrire un autre pack ou profil : [docs/packs.md](docs/packs.md).
+Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 signaux propres aux promesses d'IA (agents, données, performances, sécurité, souveraineté, ouverture, exploitation, économie, environnement) avec leurs questions et tests proposés. Le profil `libre-ia` ajoute les règles de publication de Libre IA. Écrire un autre pack ou profil : [docs/packs.md](docs/packs.md).
 
 ## Évaluer
 
@@ -81,24 +81,16 @@ Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 si
 
 [Protocole, journal d'installation et résultats](docs/evaluation.md)
 
+## Critère d'arrêt
+
+**Pipeau est gardé sous condition : le [contrôle de citation a quatre défauts](https://github.com/libre-ai/pipeau/issues/10) à corriger ([#6](https://github.com/libre-ai/pipeau/issues/6), [#7](https://github.com/libre-ai/pipeau/issues/7), [#8](https://github.com/libre-ai/pipeau/issues/8), [#9](https://github.com/libre-ai/pipeau/issues/9)).**  
+Refus à tort mesurés : 20 sur les 38 refus relus ([évaluation](docs/evaluation.md#mesure-de-la-thèse--résultats-2026-12-30)).
+Si la correction de ces quatre défauts ne réduit pas ce nombre, le dépôt est supprimé.
+
 ## Documentation
 
-[Plan et décisions](docs/plan-pipeau.md) · [Catalogue des promesses IA](docs/collection.md) · [Guide des questions](docs/decoder.md) · [Positionnement](docs/positionnement.md) · [Protocole du pilote historique](docs/pilote.md) · [Archive](docs/archive)
+[Catalogue des promesses IA](docs/collection.md) · [Guide des questions](docs/decoder.md)
 
 ## Contribuer
 
 Proposez un cas ou contestez un verdict avec la phrase, la source partageable, le passage décisif et la correction proposée ; un exemple fictif étiqueté convient. Gardez les contrats non publics dans votre environnement. `bun run check` doit passer. Le code, la méthode et les schémas sont sous Apache-2.0, les textes éditoriaux sous CC BY 4.0 ([licences](LICENSES)).
-
-## État du projet
-
-<!-- libre-ai:project-status:begin -->
-<!-- Section générée depuis project.v1.yaml — ne pas éditer à la main. -->
-
-- Situation actuelle : Version 0.5.0, not published on any registry (no npm package, no release); it runs from a clone with Bun, or as the Claude Code plugin pipeau@libre-ai installed from this repository. The deterministic core, CLI, skill and adapters exist; evaluation lots are seeded with agent-annotated labels that still need human review.
-- Maturité : usable
-- Exposition : spec-published
-- Confiance : low
-- Preuves vérifiées le : 2026-12-09
-- Avancement : Avancement non calculable — périmètre à clarifier
-
-<!-- libre-ai:project-status:end -->

@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 name: Context hygiene
 
-# Fleet invariant: blocks private identifiers and machine-local paths from
-# entering the public tree (reusable governed workflow, pinned by commit).
+# Blocks private identifiers and machine-local paths from entering the public
+# tree (reusable workflow, pinned by commit).
 on:
   push:
     branches: [main]

@@ -29,7 +29,7 @@ Les étiquettes de `evals/lot-*/cases.json` sont **provisoires, posées par un a
 3. on remplace les étiquettes, on passe `statut` à `double-annotation-humaine` ;
 4. on ajoute un lot de promesses réelles, rendues publiques avec accord, annoté de la même façon.
 
-Critère d'utilité à trente jours (inchangé) : trois équipes indépendantes documentent chacune une décision réelle changée ou confirmée par une preuve retrouvée, sur au moins deux domaines. [Pilote historique](pilote.md).
+Critère d'utilité à trente jours (inchangé) : trois équipes indépendantes documentent chacune une décision réelle changée ou confirmée par une preuve retrouvée, sur au moins deux domaines.
 
 ## Première mesure avec un modèle (2026-12-09)
 

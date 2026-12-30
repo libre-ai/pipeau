@@ -1,4 +1,4 @@
-# AI Bullshit Decoder · Catalogue d’investigation
+# Pipeau · Catalogue d’investigation
 
 Choisissez la famille de l’affirmation, posez la question indiquée et cherchez la pièce attendue sur la version examinée. Les identifiants permettent de retrouver les entrées dans le [référentiel JSON](../packs/ia/catalogue.json).
 

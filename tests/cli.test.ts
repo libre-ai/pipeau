@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { beforeAll, describe, expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Report, SourceDoc } from "../src/core/types.ts";
@@ -22,6 +22,34 @@ const NOTE = [
   "",
   "| Alerte | 99 | 999 |",
 ].join("\n");
+
+// No shipped profile declares a command: the attachment mechanism is tested on this one.
+const PROFILE = {
+  schema: "pipeau.profile.v1",
+  id: "essai",
+  version: "1.0.0",
+  titre: "Profil d'essai",
+  regles_publication: [],
+  rattachements: [
+    {
+      id: "joindre",
+      titre: "Joindre le rapport à un dossier",
+      commande: [
+        "outil",
+        "attach",
+        "{dossier}",
+        "--kind",
+        "report",
+        "--file",
+        "{rapport}",
+        "--json",
+      ],
+      approbation: "explicite",
+    },
+  ],
+};
+mkdirSync(p("profils/essai"), { recursive: true });
+writeFileSync(p("profils/essai/profile.json"), JSON.stringify(PROFILE));
 
 beforeAll(() => {
   writeFileSync(p("note.md"), NOTE);
@@ -380,32 +408,26 @@ describe("packs, profiles, schema, doctor", () => {
     expect((await cli("profile", "list")).out).toContain("libre-ia");
     const info = JSON.parse((await cli("profile", "info", "libre-ia")).out);
     expect(info.regles_publication.length).toBeGreaterThan(3);
-    expect(info.rattachements[0].approbation).toBe("explicite");
+    expect(info.rattachements).toEqual([]);
     expect((await cli("profile", "info")).code).toBe(2);
     expect((await cli("profile", "x")).code).toBe(2);
   });
   test("a profile command never runs without approval", async () => {
-    const r = await cli(
-      "profile",
-      "attach",
-      "libre-ia",
-      "pi-evidence-attach",
+    const attach = (...rest: string[]) =>
+      cli("profile", "attach", ...rest, "--profile-dir", p("profils"));
+    const r = await attach(
+      "essai",
+      "joindre",
       "--report",
       p("report.json"),
       "--dossier",
       "D-1",
     );
     expect(r.code).toBe(1);
-    expect(r.err).toContain(
-      "évidence".normalize("NFD").replace(/\p{M}/gu, "") &&
-        "approbation explicite",
-    );
-    expect(r.err).toContain("evidence attach D-1 --kind report --file");
-    expect((await cli("profile", "attach", "libre-ia")).code).toBe(2);
-    expect(
-      (await cli("profile", "attach", "libre-ia", "absent", "--dossier", "D"))
-        .code,
-    ).toBe(2);
+    expect(r.err).toContain("approbation explicite");
+    expect(r.err).toContain("outil attach D-1 --kind report --file");
+    expect((await attach("essai")).code).toBe(2);
+    expect((await attach("essai", "absent", "--dossier", "D")).code).toBe(2);
   });
   test("schema prints the JSON Schema, doctor describes the environment", async () => {
     expect(JSON.parse((await cli("schema", "report")).out).title).toContain(
@@ -420,7 +442,7 @@ describe("packs, profiles, schema, doctor", () => {
 });
 
 describe("attachment safety", () => {
-  const profile = loadProfile("libre-ia");
+  const profile = loadProfile("essai", { profileDirs: [p("profils")] });
   const attach = profile
     .rattachements[0] as (typeof profile.rattachements)[number];
   test("placeholders are replaced only as whole arguments, absolute paths resolved", () => {
@@ -428,7 +450,7 @@ describe("attachment safety", () => {
       rapport: "rapport.json",
       dossier: "D-42",
     });
-    expect(cmd.slice(0, 3)).toEqual(["evidence", "attach", "D-42"]);
+    expect(cmd.slice(0, 3)).toEqual(["outil", "attach", "D-42"]);
     expect(cmd.at(-2)).toMatch(/rapport\.json$/);
     expect(cmd.at(-2)).not.toBe("rapport.json");
   });

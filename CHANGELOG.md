@@ -1,5 +1,9 @@
 # Changelog
 
+## Non publié
+
+- Le profil `libre-ia` ne déclare plus de rattachement : la commande `evidence` qu'il appelait n'est plus disponible. `pipeau profile attach` reste pour les profils qui en déclarent.
+
 ## 0.5.0 — 2026-12-09
 
 - Renommé **Pipeau** (dépôt `libre-ai/pipeau`, paquet npm `pipeau`, marketplace `libre-ai`). Positionnement : détecteur de pipeau IA, [vision](docs/vision.md).

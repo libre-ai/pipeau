@@ -15,8 +15,7 @@ agents, les commandes et les adaptateurs générés.
 
 ## `CC-BY-4.0`
 
-Les textes éditoriaux (`docs/`, `README.md`) et les exemples et visuels (`examples/`,
-`docs/archive/visuels/`).
+Les textes éditoriaux (`docs/`, `README.md`) et les exemples (`examples/`).
 
 ## `LicenseRef-Libre-AI-Brand-1.0`
 
