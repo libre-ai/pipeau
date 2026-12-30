@@ -9,6 +9,7 @@
 #   documents-dir  optional; holds R1.pdf, R2.pdf… (real public documents, not kept in the repository)
 # Environment: PI_CODING_AGENT_DIR must point at a throwaway directory that can authenticate.
 #              JOBS (default 4) sessions run at the same time.
+#              ISOLATE_TMP=1 requires bubblewrap and a work directory under /tmp.
 set -e
 work=${1:?work directory required}
 model=${2:?provider/model required}
@@ -41,13 +42,20 @@ if [ "$condition" = sans ]; then
   done
 fi
 
+# ISOLATE_TMP=1 gives every session its own empty /tmp (bubblewrap): a model that writes
+# /tmp/source.json would otherwise overwrite the file of the session running next to it.
+isolate=""
+if [ "${ISOLATE_TMP:-0}" = 1 ]; then
+  isolate="bwrap --dev-bind / / --tmpfs /tmp --bind $work $work --bind $PI_CODING_AGENT_DIR $PI_CODING_AGENT_DIR"
+fi
+
 one() {
   id=$1
   [ -f "$dir/$id.run.jsonl" ] && [ -f "$dir/$id.report.json" ] && return 0
   cd "$dir/$id"
   PATH="$root/evals/these/bin:$PATH" PIPEAU_ROOT="$root" PIPEAU_CONDITION="$condition" \
     PIPEAU_LOG="$dir/_log/$id" \
-    timeout 1500 pi -p --no-session --mode json --no-extensions --no-skills --no-context-files \
+    $isolate timeout 1500 pi -p --no-session --mode json --no-extensions --no-skills --no-context-files \
     --no-mcp --skill "$work/skills/audit" --model "$model" "$(cat "$dir/$id/prompt.txt")" \
     < /dev/null > "$dir/$id.run.jsonl" 2> "$dir/$id.err" || echo "$id: exit $?" >> "$dir/failures.txt"
 }

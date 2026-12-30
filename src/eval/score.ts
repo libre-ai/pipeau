@@ -46,6 +46,16 @@ export interface Score {
   details: { id: string; gold: string; rendu: string | null }[];
 }
 
+/** The claims of a report that may have failed the schema: only items that carry a quotation. */
+function claimsOf(report: Report | undefined): Report["affirmations"] {
+  const list: unknown = report?.affirmations;
+  if (!Array.isArray(list)) return [];
+  return list.filter(
+    (a): a is Report["affirmations"][number] =>
+      typeof (a as { citation?: unknown } | null)?.citation === "string",
+  );
+}
+
 /** Compares the reports a harness produced with the labels of lot A. */
 export function scoreLotA(dir: string, lot: LotA = loadLot<LotA>("a")): Score {
   const s: Score = {
@@ -83,10 +93,8 @@ export function scoreLotA(dir: string, lot: LotA = loadLot<LotA>("a")): Score {
       // The auditor numbers its own claims: match on the quoted sentence first.
       const wanted = normalizeText(g.texte);
       const got =
-        report?.affirmations.find(
-          (a) => normalizeText(a.citation) === wanted,
-        ) ??
-        report?.affirmations.find(
+        claimsOf(report).find((a) => normalizeText(a.citation) === wanted) ??
+        claimsOf(report).find(
           (a) => a.id === g.id || normalizeText(a.citation).includes(wanted),
         );
       s.details.push({
