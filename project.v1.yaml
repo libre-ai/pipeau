@@ -25,7 +25,7 @@ non_goals:
 - Publishing on a person's behalf
 dependencies:
 - 'on': libre-ai/project-governance
-  why: Skills doctrine and reusable workflows.
+  why: Reusable licensing and context-hygiene workflows.
   pinned: github:libre-ai/project-governance#06db837ef128d3f503b5c32ff1bffe105f2032f6
 maturity: usable
 confidence: low
