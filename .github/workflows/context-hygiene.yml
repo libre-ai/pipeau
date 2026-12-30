@@ -15,4 +15,4 @@ permissions:
 
 jobs:
   context-hygiene:
-    uses: libre-ai/project-governance/.github/workflows/reusable-context-hygiene.yml@4620cd649d82a8ef70b8fbbf6a9d997078d58f7d
+    uses: libre-ai/project-governance/.github/workflows/reusable-context-hygiene.yml@06db837ef128d3f503b5c32ff1bffe105f2032f6
