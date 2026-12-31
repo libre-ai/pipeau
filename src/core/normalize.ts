@@ -165,7 +165,10 @@ function withoutNotes(segment: Segment): string {
   return text;
 }
 
-/** Canonical form used to compare a quotation with its source: see `fold`, and lower case. */
+/**
+ * A case-blind form, for matching words (tolerance, scoring). A quotation is not checked
+ * against it: capitals are content (« mW », « MW »), see `findQuote`.
+ */
 export function normalizeText(input: string): string {
   return fold(input, "drop").toLowerCase().replaceAll(DASH, "-");
 }
@@ -187,16 +190,35 @@ export function quoteFragments(quote: string): string[] {
     .filter((f) => f.length > 0);
 }
 
-/** The readings of each fragment: a quotation copied with its line breaks has two. */
+/**
+ * A quotation often starts mid-sentence, or capitalises the word it starts on: the case of
+ * its first letter may differ, unless the next one is a capital (« MW », « US »).
+ */
+function otherInitial(needle: string): string | undefined {
+  const start = /^[^\p{L}\p{N}]*(?=\p{L})/u.exec(needle)?.[0].length;
+  if (start === undefined) return undefined;
+  const letter = needle[start] as string;
+  if (/\p{Lu}/u.test(needle[start + 1] ?? "")) return undefined;
+  const other =
+    letter === letter.toLowerCase()
+      ? letter.toUpperCase()
+      : letter.toLowerCase();
+  if (other === letter || other.length !== 1) return undefined;
+  return needle.slice(0, start) + other + needle.slice(start + 1);
+}
+
+/**
+ * The readings of each fragment: a quotation copied with its line breaks has two, and each
+ * may start with either case. Fragments are what a cut separates, so each has its own start.
+ */
 function needles(quote: string): string[][] {
   return quote
     .split(ELISION)
-    .map((f) => [
-      ...new Set([
-        fold(f, "drop").toLowerCase(),
-        fold(f, "keep").toLowerCase(),
-      ]),
-    ])
+    .map((f) => {
+      const readings = [fold(f, "drop"), fold(f, "keep")];
+      const flipped = readings.map(otherInitial).filter((r) => r !== undefined);
+      return [...new Set([...readings, ...flipped])];
+    })
     .filter((readings) => readings[0] !== "");
 }
 
@@ -241,8 +263,6 @@ const NO_MATCH: QuoteMatch = {
 
 interface Joined {
   text: string;
-  /** `text` with its capitals, position for position: what a reader is shown. */
-  display: string;
   /** Positions of `text` that a quotation may leave out. */
   optional: Set<number>;
   /** Start offset of each segment inside `text`, with its id. */
@@ -252,26 +272,20 @@ interface Joined {
 function join(doc: SourceDoc): Joined {
   const starts: Joined["starts"] = [];
   let text = "";
-  let display = "";
   const optional = new Set<number>();
   const words = vocabulary(doc.segments);
   for (const seg of doc.segments) {
-    const cased = fold(withoutNotes(seg), "either", words);
-    if (cased === "") continue;
-    const marked = cased.toLowerCase();
-    // A few capitals change length when lowered; show the lowered text then.
-    const shown = cased.length === marked.length ? cased : marked;
+    const marked = fold(withoutNotes(seg), "either", words);
+    if (marked === "") continue;
     const from = text.length;
     for (const [i, part] of marked.split(OPTIONAL).entries()) {
       if (i > 0) optional.add(text.length);
       text += part;
     }
-    display += shown.replaceAll(OPTIONAL, "");
     starts.push({ id: seg.id, from, to: text.length });
     text += " ";
-    display += " ";
   }
-  return { text, display, optional, starts };
+  return { text, optional, starts };
 }
 
 function segmentsAt(j: Joined, from: number, to: number): string[] {
@@ -287,7 +301,7 @@ const joins = (text: string, at: number) =>
 
 /** `at` is the apostrophe of « doesn't »: cutting there would drop the negation. */
 const contracts = (text: string, at: number) =>
-  text[at] === "'" && text[at + 1] === "t" && !isWord(text[at + 2]);
+  text[at] === "'" && /[tT]/.test(text[at + 1] ?? "") && !isWord(text[at + 2]);
 
 /** What precedes `from` belongs to the word or the number that starts there. */
 function cutsStart(text: string, from: number): boolean {
@@ -297,7 +311,7 @@ function cutsStart(text: string, from: number): boolean {
   // « n'envoie » is one word: without its « n' » it says the opposite.
   if (
     text[from - 1] === "'" &&
-    text[from - 2] === "n" &&
+    /[nN]/.test(text[from - 2] ?? "") &&
     !isWord(text[from - 3])
   )
     return true;
@@ -319,7 +333,7 @@ function cutsEnd(j: Joined, to: number): boolean {
     return true;
   if (!isWord(text[to - 1])) return false;
   // « doesn » without its « 't ».
-  if (text[to - 1] === "n" && contracts(text, to)) return true;
+  if (/[nN]/.test(text[to - 1] ?? "") && contracts(text, to)) return true;
   // A footnote mark, seen as such before the text was folded, ends a word.
   if (isWord(text[to]) && !j.optional.has(to)) return true;
   if (!/^\d/.test(text.slice(to - 1, to))) return false;
@@ -458,7 +472,7 @@ function occurrencesOf(j: Joined, fragments: string[][]): number {
 
 /** The text of [from, to) as a reader is shown it. */
 function shown(j: Joined, from: number, to: number): string {
-  return j.display
+  return j.text
     .slice(from, to)
     .replaceAll(DASH, "—")
     .replaceAll(GLYPH, "□")
@@ -527,7 +541,7 @@ function closest(j: Joined, quote: string, threshold: number): QuoteMatch {
   const q = tokens(quote);
   if (q.length < 3) return NO_MATCH;
   const words = [...j.text.matchAll(/[\p{L}\p{N}%]+/gu)];
-  const flat = words.map((w) => w[0]);
+  const flat = words.map((w) => w[0].toLowerCase());
   const window = Math.ceil(q.length * 1.25);
   const wanted = new Set(q);
   let best: [number, number][] = [];

@@ -469,3 +469,30 @@ describe("findQuote: what normalisation erases is layout or typography, never co
     expect(found(cut, "The dataset is public")).toBe(true);
   });
 });
+
+describe("findQuote: case is content, except the first letter of a quotation", () => {
+  test("a unit does not change with its capitals (the reviewer's case)", () => {
+    const pump = "The pump outputs 4 mW under load.";
+    expect(found(pump, "The pump outputs 4 MW under load")).toBe(false);
+    expect(found(pump, "The pump outputs 4 mW under load")).toBe(true);
+    expect(found(pump, "4 MW under load")).toBe(false);
+    expect(found("Les mW suffisent ici.", "MW suffisent ici")).toBe(false);
+    expect(found("La sortie est en MW ici.", "mW ici")).toBe(false);
+    expect(found("They join us in the US today.", "us in the us today")).toBe(
+      false,
+    );
+  });
+  test("a quotation may start mid-sentence, or capitalise what it starts on", () => {
+    const text =
+      "The policy applies to staff. Le service chiffre les fichiers.";
+    expect(found(text, "the policy applies to staff")).toBe(true);
+    expect(found(text, "Policy applies to staff")).toBe(true);
+    expect(found(text, "policy Applies to staff")).toBe(false);
+    expect(found(text, "The Policy applies to staff")).toBe(false);
+  });
+  test("so may each fragment after a cut", () => {
+    const text = "Le service, hébergé à Lyon, chiffre les fichiers du client.";
+    expect(found(text, "le service […] Chiffre les fichiers")).toBe(true);
+    expect(found(text, "le service […] chiffre Les fichiers")).toBe(false);
+  });
+});

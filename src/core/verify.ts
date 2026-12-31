@@ -89,6 +89,8 @@ function finish(
 function nearness(match: QuoteMatch): string {
   const words = (w: string[] | undefined) =>
     w?.length ? w.join(", ") : "aucun";
+  if (!match.closest?.extra.length && !match.closest?.missing.length)
+    return `Passage le plus proche (${match.segments.join(", ")}) : « ${match.closest?.passage} » ; mêmes mots : l'écart est dans la casse ou la ponctuation.`;
   return `Passage le plus proche (${match.segments.join(", ")}, similarité ${match.score.toFixed(2)}) : « ${match.closest?.passage} » ; mots de la source omis : ${words(match.closest?.extra)} ; mots absents de la source : ${words(match.closest?.missing)}.`;
 }
 
