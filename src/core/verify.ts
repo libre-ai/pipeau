@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Libre AI contributors
 // SPDX-License-Identifier: Apache-2.0
 
-import { type FindOptions, findQuote } from "./normalize.ts";
+import { type FindOptions, findQuote, type QuoteMatch } from "./normalize.ts";
 import { isSchemaId, type SchemaId, validateSchema } from "./schemas.ts";
 import type {
   Claims,
+  EtatAffirmation,
   Finding,
   Report,
   SourceDoc,
@@ -21,23 +22,128 @@ function emptyStats(): VerifyResult["stats"] {
   return {
     items: 0,
     citations_ok: 0,
+    citations_coupe: 0,
+    citations_faibles: 0,
+    citations_incertaines: 0,
     citations_missing: 0,
     passages_ok: 0,
+    passages_coupe: 0,
+    passages_faibles: 0,
+    passages_incertains: 0,
     passages_missing: 0,
     passages_unchecked: 0,
   };
+}
+
+/** How one quotation was found: only the first kind counts as verified. */
+type Found = "verifiee" | "coupee" | "incertaine" | "faible" | "absente";
+
+function kindOf(m: QuoteMatch): Found {
+  if (!m.found) return "absente";
+  if (m.omitted) return "coupee";
+  if (m.doubts.length > 0) return "incertaine";
+  return m.weak ? "faible" : "verifiee";
+}
+
+/** What the control knows of one affirmation, before its errors are looked at. */
+interface Seen {
+  id: string;
+  where: string;
+  citation: Found;
+  passages: Found[];
+}
+
+/** An affirmation is verified when its quotation is, and some passage is if it has any. */
+function etatOf(a: Seen, findings: Finding[]): EtatAffirmation {
+  const refused = findings.some(
+    (f) =>
+      f.severity === "error" &&
+      (f.where === a.where || f.where.startsWith(`${a.where}/`)),
+  );
+  if (refused) return "refusee";
+  const passages = a.passages.length === 0 || a.passages.includes("verifiee");
+  return a.citation === "verifiee" && passages ? "verifiee" : "a_lire";
 }
 
 function finish(
   schema: string,
   findings: Finding[],
   stats: VerifyResult["stats"],
+  seen: Seen[] = [],
 ): VerifyResult {
+  const ok = !findings.some((f) => f.severity === "error");
+  const affirmations = seen.map((a) => ({
+    id: a.id,
+    where: a.where,
+    etat: etatOf(a, findings),
+  }));
   return {
-    ok: !findings.some((f) => f.severity === "error"),
+    ok,
+    statut: !ok
+      ? "rejete"
+      : affirmations.some((a) => a.etat === "a_lire")
+        ? "a_lire"
+        : "accepte",
+    affirmations,
     schema,
     findings,
     stats,
+  };
+}
+
+/** What separates an approximate quotation from its source, for whoever has to copy it. */
+function nearness(match: QuoteMatch): string {
+  const words = (w: string[] | undefined) =>
+    w?.length ? w.join(", ") : "aucun";
+  if (!match.closest?.extra.length && !match.closest?.missing.length)
+    return `Passage le plus proche (${match.segments.join(", ")}) : « ${match.closest?.passage} » ; mêmes mots : l'écart est dans la casse ou la ponctuation.`;
+  return `Passage le plus proche (${match.segments.join(", ")}, similarité ${match.score.toFixed(2)}) : « ${match.closest?.passage} » ; mots de la source omis : ${words(match.closest?.extra)} ; mots absents de la source : ${words(match.closest?.missing)}.`;
+}
+
+/** A cut quotation passes, but the reader is told what stood between its fragments. */
+function cutFinding(
+  kind: "citation" | "passage",
+  where: string,
+  omis: string[],
+): Finding {
+  return {
+    severity: "warning",
+    code: `${kind}_avec_coupe`,
+    where,
+    message: `Avec coupe, à lire : texte omis : ${omis.map((t) => `« ${t} »`).join(" ; ")}.`,
+    omis,
+  };
+}
+
+function doubtFinding(
+  kind: "citation" | "passage",
+  where: string,
+  raisons: string[],
+): Finding {
+  return {
+    severity: "warning",
+    code: `${kind}_a_trancher`,
+    where,
+    message: `À lire, le contrôle ne tranche pas : ${raisons.join(" ; ")}.`,
+    raisons,
+  };
+}
+
+/** Exact, but short or repeated: it may prove nothing. */
+function weakFinding(
+  kind: "citation" | "passage",
+  where: string,
+  { occurrences }: QuoteMatch,
+): Finding {
+  return {
+    severity: "warning",
+    code:
+      kind === "citation"
+        ? "citation_peu_discriminante"
+        : "passage_peu_discriminant",
+    where,
+    message: `Retrouvé, mais peu discriminant (court ou répété) : ${occurrences} occurrence(s) dans la source.`,
+    occurrences,
   };
 }
 
@@ -50,7 +156,7 @@ function checkCitation(
   options: VerifyOptions,
   findings: Finding[],
   stats: VerifyResult["stats"],
-): void {
+): Found {
   const segment = source.segments.find((s) => s.id === segmentId);
   if (!segment) {
     findings.push({
@@ -60,28 +166,39 @@ function checkCitation(
       message: `Le segment ${segmentId} n'existe pas dans la source.`,
     });
     stats.citations_missing += 1;
-    return;
+    return "absente";
   }
   const match = findQuote(source, quote, options.find);
+  if (match.approximate) {
+    findings.push({
+      severity: "error",
+      code: "citation_approchee",
+      where,
+      message: `Citation approchée, non vérifiée. ${nearness(match)}`,
+    });
+    stats.citations_missing += 1;
+    return "absente";
+  }
   if (!match.found) {
     findings.push({
       severity: "error",
       code: "citation_introuvable",
       where,
-      message: `Citation absente de la source : « ${quote.slice(0, 120)} »`,
+      message: `Citation absente de la source, ou trop courte : « ${quote.slice(0, 120)} »`,
     });
     stats.citations_missing += 1;
-    return;
+    return "absente";
   }
-  stats.citations_ok += 1;
-  if (match.approximate) {
-    findings.push({
-      severity: "warning",
-      code: "citation_approximative",
-      where,
-      message: `Correspondance par jetons, similarité ${match.score.toFixed(2)}.`,
-    });
-  }
+  const kind = kindOf(match);
+  if (kind === "coupee") stats.citations_coupe += 1;
+  else if (kind === "incertaine") stats.citations_incertaines += 1;
+  else if (kind === "faible") stats.citations_faibles += 1;
+  else stats.citations_ok += 1;
+  if (match.omitted)
+    findings.push(cutFinding("citation", where, match.omitted));
+  if (match.weak) findings.push(weakFinding("citation", where, match));
+  if (match.doubts.length > 0)
+    findings.push(doubtFinding("citation", where, match.doubts));
   if (!match.segments.includes(segmentId)) {
     findings.push({
       severity: "warning",
@@ -106,6 +223,7 @@ function checkCitation(
       message: `Le segment ${segmentId} n'est pas visible d'un lecteur.`,
     });
   }
+  return kind;
 }
 
 /** Verify a list of retained claims against the source they quote. */
@@ -126,6 +244,7 @@ export function verifyClaims(
     });
   }
   const seen = new Set<string>();
+  const judged: Seen[] = [];
   for (const [i, claim] of claims.claims.entries()) {
     stats.items += 1;
     if (seen.has(claim.id)) {
@@ -137,17 +256,19 @@ export function verifyClaims(
       });
     }
     seen.add(claim.id);
-    checkCitation(
+    const where = `/claims/${i}`;
+    const citation = checkCitation(
       source,
       claim.citation,
       claim.segment_id,
-      `/claims/${i}`,
+      where,
       options,
       findings,
       stats,
     );
+    judged.push({ id: claim.id, where, citation, passages: [] });
   }
-  return finish("pipeau.claims.v1", findings, stats);
+  return finish("pipeau.claims.v1", findings, stats, judged);
 }
 
 const ACCUSATION_SOUTIENS = new Set(["CONTRADICTED"]);
@@ -174,6 +295,7 @@ export function verifyReport(
   documents.set(source.id, source);
 
   const seen = new Set<string>();
+  const judged: Seen[] = [];
   for (const [i, a] of report.affirmations.entries()) {
     const where = `/affirmations/${i}`;
     stats.items += 1;
@@ -186,7 +308,7 @@ export function verifyReport(
       });
     }
     seen.add(a.id);
-    checkCitation(
+    const citation = checkCitation(
       source,
       a.citation,
       a.segment_id,
@@ -195,8 +317,11 @@ export function verifyReport(
       findings,
       stats,
     );
+    const passages: Found[] = [];
+    judged.push({ id: a.id, where, citation, passages });
 
-    let verifiedPassages = 0;
+    // Retrieved, cut and weak ones included: what the verdict rules ask for.
+    let retrievedPassages = 0;
     const duplicates = new Set<string>();
     for (const [j, p] of a.preuves.entries()) {
       const pw = `${where}/preuves/${j}`;
@@ -233,18 +358,38 @@ export function verifyReport(
         continue;
       }
       const match = findQuote(doc, p.passage, options.find);
+      if (match.approximate) {
+        stats.passages_missing += 1;
+        findings.push({
+          severity: "error",
+          code: "passage_approche",
+          where: pw,
+          message: `Passage approché dans ${p.source_id}, non vérifié. ${nearness(match)}`,
+        });
+        continue;
+      }
       if (!match.found) {
         stats.passages_missing += 1;
         findings.push({
           severity: "error",
           code: "passage_introuvable",
           where: pw,
-          message: `Passage absent de ${p.source_id} : « ${p.passage.slice(0, 120)} »`,
+          message: `Passage absent de ${p.source_id}, ou trop court : « ${p.passage.slice(0, 120)} »`,
         });
         continue;
       }
-      stats.passages_ok += 1;
-      verifiedPassages += 1;
+      const kind = kindOf(match);
+      passages.push(kind);
+      if (kind === "coupee") stats.passages_coupe += 1;
+      else if (kind === "incertaine") stats.passages_incertains += 1;
+      else if (kind === "faible") stats.passages_faibles += 1;
+      else stats.passages_ok += 1;
+      if (match.omitted)
+        findings.push(cutFinding("passage", pw, match.omitted));
+      if (match.weak) findings.push(weakFinding("passage", pw, match));
+      if (match.doubts.length > 0)
+        findings.push(doubtFinding("passage", pw, match.doubts));
+      retrievedPassages += 1;
     }
 
     const accusation =
@@ -261,7 +406,7 @@ export function verifyReport(
         });
       }
     }
-    if (a.soutien === "CONTRADICTED" && verifiedPassages === 0) {
+    if (a.soutien === "CONTRADICTED" && retrievedPassages === 0) {
       findings.push({
         severity: "error",
         code: "contradiction_sans_passage_verifie",
@@ -270,7 +415,7 @@ export function verifyReport(
           "Une contradiction exige au moins un passage retrouvé mécaniquement (source_id valide).",
       });
     }
-    if (a.soutien === "SUPPORTED" && verifiedPassages === 0) {
+    if (a.soutien === "SUPPORTED" && retrievedPassages === 0) {
       findings.push({
         severity: "warning",
         code: "support_non_controle",
@@ -279,7 +424,7 @@ export function verifyReport(
       });
     }
   }
-  return finish("pipeau.report.v2", findings, stats);
+  return finish("pipeau.report.v2", findings, stats, judged);
 }
 
 /** Dispatch on the `schema` field of an arbitrary JSON value. */

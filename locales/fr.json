@@ -45,6 +45,11 @@
     "images": "image(s) non lue(s)",
     "mode_questions": "Mode questions seules : aucune recherche de pièce n'a pu être menée.",
     "masque": "[masqué]",
+    "coupe": "avec coupe",
+    "omis": "Texte omis",
+    "faible": "peu discriminante",
+    "a_lire": "à lire",
+    "non_verifiee": "À lire avant de reprendre cette affirmation : elle repose sur une citation ou des passages coupés, peu discriminants ou à trancher, et le contrôle ne la tient pas pour vérifiée.",
     "pied": "Ce rapport qualifie des affirmations sur pièces. Il n'attribue aucune intention et ne décide ni d'un achat, ni d'un déploiement, ni d'une publication."
   }
 }

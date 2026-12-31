@@ -36,6 +36,11 @@ export interface Segment {
   provenance: Provenance;
   /** Text that a reader would not see (hidden, zero size, white on white, metadata). */
   masque?: boolean;
+  /**
+   * Footnote marks, as [start, length] in `text`: digits the page layout shows small and
+   * raised after a word. A quotation may leave them out.
+   */
+  appels?: [number, number][];
 }
 
 export type SourceKind =
@@ -193,18 +198,40 @@ export interface Finding {
   code: string;
   where: string;
   message: string;
+  /** For a cut quotation: the source text left out between its fragments. */
+  omis?: string[];
+  /** For a weakly discriminating quotation: how many times it reads in the source. */
+  occurrences?: number;
+  /** For a quotation the control cannot decide: why. */
+  raisons?: string[];
 }
 
 export interface VerifyResult {
   ok: boolean;
   schema: string;
   findings: Finding[];
+  /**
+   * `a_lire`: nothing is refused, but some affirmation rests on a cut or weakly
+   * discriminating quotation, so the report is not accepted as it stands.
+   */
+  statut: "accepte" | "a_lire" | "rejete";
+  affirmations: { id: string; where: string; etat: EtatAffirmation }[];
   stats: {
     items: number;
+    /** Verified: continuous and discriminating quotations only. */
     citations_ok: number;
+    citations_coupe: number;
+    citations_faibles: number;
+    /** Found, but the control cannot decide a spelling or a case. */
+    citations_incertaines: number;
     citations_missing: number;
     passages_ok: number;
+    passages_coupe: number;
+    passages_faibles: number;
+    passages_incertains: number;
     passages_missing: number;
     passages_unchecked: number;
   };
 }
+
+export type EtatAffirmation = "verifiee" | "a_lire" | "refusee";

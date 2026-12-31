@@ -102,7 +102,7 @@ export function ingestYoutube(
       return doc;
     }
     doc.avertissements.push(
-      "Sous-titres automatiques : des erreurs de reconnaissance sont possibles ; utiliser --tolerance asr pour contrôler les citations.",
+      "Sous-titres automatiques : des erreurs de reconnaissance sont possibles ; une citation doit les reprendre tels quels ; --tolerance asr montre le passage le plus proche.",
     );
     return doc;
   } finally {

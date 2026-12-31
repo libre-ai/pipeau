@@ -9,12 +9,12 @@ Toute source devient un **SourceDoc** (`pipeau.sourcedoc.v1`) : des segments por
 | PDF | texte par page | métadonnées ; pages sans texte (non lues) |
 | PPTX | diapositives dans l'ordre, titres, notes, tableaux, graphiques (série, axe) | formes masquées, police minuscule, images sans texte (non lues) |
 | DOCX | titres, tableaux, notes de bas de page, commentaires | texte supprimé ou masqué |
-| Transcript | VTT, SRT, JSON (Whisper, json3), texte horodaté | tolérance ASR (`--tolerance asr`) pour les citations |
+| Transcript | VTT, SRT, JSON (Whisper, json3), texte horodaté | `--tolerance asr` montre le passage proche d'une citation |
 | YouTube | sous-titres via `yt-dlp` (aucun média téléchargé) | sous-titres automatiques |
 
 ## Vidéo : le transcript d'abord
 
-Première version : un transcript fourni ou récupéré. Sans transcript, Pipeau le dit et demande le fichier. Les citations d'un transcript automatique se contrôlent avec `--tolerance asr` (comparaison par mots, seuil 0,88) et le rapport le consigne. Lire les diapositives d'une vidéo, transcrire avec Whisper ou analyser l'image viennent plus tard.
+Première version : un transcript fourni ou récupéré. Sans transcript, Pipeau le dit et demande le fichier. Une citation d'un transcript automatique reprend les sous-titres tels quels, erreurs de reconnaissance comprises. `--tolerance asr` (comparaison par mots, seuil 0,88) montre le passage le plus proche et l'écart ; il ne vérifie rien. Lire les diapositives d'une vidéo, transcrire avec Whisper ou analyser l'image viennent plus tard.
 
 ## Images
 

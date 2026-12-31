@@ -10,7 +10,7 @@ import reportSchema from "../../schemas/report.v2.schema.json";
 import sourcedocSchema from "../../schemas/sourcedoc.v1.schema.json";
 import { isLegacyReport, migrateLegacy } from "../core/migrate.ts";
 import { findQuote } from "../core/normalize.ts";
-import { renderHtml, renderMarkdown } from "../core/render.ts";
+import { countLines, renderHtml, renderMarkdown } from "../core/render.ts";
 import type { Report, SourceDoc } from "../core/types.ts";
 import { verifyAny, verifyReport } from "../core/verify.ts";
 import { type IngestOptions, ingest } from "../ingest/index.ts";
@@ -70,7 +70,7 @@ Usage : pipeau <commande> [options]
 
   ingest <source>              Chemin ou URL vers un SourceDoc JSON (-o fichier ; --origin adresse ; --as type)
   scan <sourcedoc>             Signaux de vocabulaire, nombres, graphiques, instructions apparentes (--pack ia)
-  find <sourcedoc> <texte>     Retrouver un texte dans la source (--tolerance asr|0.85)
+  find <sourcedoc> <texte>     Retrouver un texte ; --tolerance asr|0.85 montre le plus proche
   calc <expression>            Calculer sans interpréteur : pipeau calc "99/(99+999)"
   citations <sourcedoc>        Références citées ; --online pour vérifier qu'elles existent
   verify <fichier.json>        Contrôler affirmations ou rapport (--source sourcedoc ; --evidence autre.json)
@@ -146,6 +146,8 @@ function packsFor(
   }
   return out;
 }
+
+const STATUT = { accepte: "ACCEPTÉ", a_lire: "À LIRE", rejete: "REJETÉ" };
 
 function toleranceOf(
   value: string | undefined,
@@ -236,8 +238,21 @@ export async function run(argv: string[], io: IO): Promise<number> {
           io,
           {
             trouve: match.found,
+            approche: match.approximate,
             similarite: match.score,
-            approximatif: match.approximate,
+            ...(match.closest
+              ? {
+                  passage_proche: match.closest.passage,
+                  ecart: {
+                    omis_de_la_source: match.closest.extra,
+                    absent_de_la_source: match.closest.missing,
+                  },
+                }
+              : {}),
+            ...(match.omitted ? { avec_coupe: true, omis: match.omitted } : {}),
+            occurrences: match.occurrences,
+            peu_discriminante: match.weak,
+            a_trancher: match.doubts,
             a_cheval: match.crossSegment,
             segments: located,
           },
@@ -297,14 +312,20 @@ export async function run(argv: string[], io: IO): Promise<number> {
         } else {
           const s = result.stats;
           io.out(
-            `${result.ok ? "ACCEPTÉ" : "REJETÉ"} (${result.schema}) : ${s.citations_ok}/${s.citations_ok + s.citations_missing} citations retrouvées, ${s.passages_ok} passage(s) contrôlé(s), ${s.passages_missing} introuvable(s), ${s.passages_unchecked} non contrôlé(s).\n`,
+            `${STATUT[result.statut]} (${result.schema})\n${countLines(s).join("\n")}\n`,
           );
+          for (const a of result.affirmations.filter(
+            (x) => x.etat === "a_lire",
+          ))
+            io.out(
+              `à lire ${a.where} (${a.id}) : repose sur une citation ou des passages coupés, peu discriminants ou à trancher, non tenus pour vérifiés.\n`,
+            );
           for (const f of result.findings)
             io.out(
               `${f.severity === "error" ? "erreur" : "avertissement"} [${f.code}] ${f.where} : ${f.message}\n`,
             );
         }
-        return result.ok ? 0 : 1;
+        return { accepte: 0, rejete: 1, a_lire: 3 }[result.statut];
       }
       case "render": {
         const file = rest[0];

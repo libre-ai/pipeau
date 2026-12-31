@@ -16,7 +16,12 @@ import { docsOf } from "../src/eval/run.ts";
 import { scoreLotA } from "../src/eval/score.ts";
 import { ingest } from "../src/ingest/index.ts";
 
-const QUOTE_CODES = new Set(["citation_introuvable", "passage_introuvable"]);
+const QUOTE_CODES = new Set([
+  "citation_introuvable",
+  "passage_introuvable",
+  "citation_approchee",
+  "passage_approche",
+]);
 
 interface Refusal {
   code: string;
@@ -78,8 +83,17 @@ function control(
     ...empty,
     lisible: true,
     accepte: result.ok,
-    citations: result.stats.citations_ok + result.stats.citations_missing,
-    passages_controles: result.stats.passages_ok,
+    citations:
+      result.stats.citations_ok +
+      result.stats.citations_coupe +
+      result.stats.citations_faibles +
+      result.stats.citations_incertaines +
+      result.stats.citations_missing,
+    passages_controles:
+      result.stats.passages_ok +
+      result.stats.passages_coupe +
+      result.stats.passages_faibles +
+      result.stats.passages_incertains,
     passages_non_controles: result.stats.passages_unchecked,
   };
   // `verify` stops at the schema: a report it refuses for its shape has had no quotation

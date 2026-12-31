@@ -2,7 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { beforeAll, describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Report, SourceDoc } from "../src/core/types.ts";
@@ -20,7 +26,7 @@ const NOTE = [
   "",
   "Sur cet échantillon, le système détecte 99 % des événements recherchés.",
   "",
-  "| Alerte | 99 | 999 |",
+  "| Alerte levée par l’outil | 99 | 999 |",
 ].join("\n");
 
 // No shipped profile declares a command: the attachment mechanism is tested on this one.
@@ -159,7 +165,17 @@ describe("pipeline through the command line", () => {
           "asr",
         )
       ).code,
-    ).toBe(0);
+    ).toBe(1);
+    const near = await cli(
+      "find",
+      p("talk.json"),
+      "notre agent est totalement autonome et il réduit les coûts de 30 pour cent",
+      "--tolerance",
+      "asr",
+    );
+    expect(JSON.parse(near.out).trouve).toBe(false);
+    expect(JSON.parse(near.out).approche).toBe(true);
+    expect(JSON.parse(near.out).passage_proche).toContain("réduit les coûts");
     expect(
       (await cli("find", p("source.json"), "x", "--tolerance", "2")).code,
     ).toBe(2);
@@ -207,7 +223,7 @@ describe("pipeline through the command line", () => {
             {
               source: "a1.md",
               source_id: source.id,
-              passage: "| Alerte | 99 | 999 |",
+              passage: "| Alerte levée par l’outil | 99 | 999 |",
               nature: "empirique",
               origine: "relevé",
               limite: "échantillon unique",
@@ -324,7 +340,7 @@ describe("pipeline through the command line", () => {
           preuves: [
             {
               source: "n",
-              passage: "| Alerte | 99 | 999 |",
+              passage: "| Alerte levée par l’outil | 99 | 999 |",
               nature: "empirique",
               origine: "o",
               limite: "l",
@@ -551,5 +567,46 @@ describe("capture helper", () => {
     c.io.out("a");
     c.io.err("b");
     expect([c.out(), c.err()]).toEqual(["a", "b"]);
+  });
+});
+
+describe("verify says « à lire » apart from accepted and refused", () => {
+  test("a cut claim exits 3", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "pipeau-lire-"));
+    const file = (name: string) => join(dir, name);
+    writeFileSync(
+      file("s.md"),
+      "Je ne redoutais rien jusqu’ici, ni la nuit.\n",
+    );
+    await cli("ingest", file("s.md"), "-o", file("s.json"));
+    const doc = JSON.parse(readFileSync(file("s.json"), "utf8"));
+    writeFileSync(
+      file("c.json"),
+      JSON.stringify({
+        schema: "pipeau.claims.v1",
+        source_sha256: doc.sha256,
+        couverture: {
+          lu: "x",
+          non_lu: [],
+          images_non_lues: 0,
+          mode: "complet",
+        },
+        claims: [
+          {
+            id: "c1",
+            citation: "Je […] jusqu’ici",
+            segment_id: "s0001",
+            type: "capacite",
+            decision_en_jeu: "d",
+          },
+        ],
+      }),
+    );
+    const r = await cli("verify", file("c.json"), "--source", file("s.json"));
+    expect(r.code).toBe(3);
+    expect(r.out).toContain("À LIRE");
+    expect(r.out).toContain("ne redoutais rien");
+    expect(r.out).not.toContain("ACCEPTÉ");
+    rmSync(dir, { recursive: true, force: true });
   });
 });
