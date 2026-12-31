@@ -140,3 +140,32 @@ describe("findQuote: word and number boundaries (#6)", () => {
     ).toBe(true);
   });
 });
+
+describe("findQuote: hyphen at a line end (#7)", () => {
+  test("a compound keeps its hyphen", () => {
+    const text = "La validation reste un contre-\nexemple utile.";
+    expect(found(text, "un contre-exemple utile")).toBe(true);
+    expect(found(text, "un contreexemple utile")).toBe(false);
+    expect(
+      found("La période 2020-\n2021 est close.", "La période 2020-2021"),
+    ).toBe(true);
+    expect(
+      found("La période 2020-\n2021 est close.", "La période 20202021"),
+    ).toBe(false);
+  });
+  test("a word cut at the line end is still found", () => {
+    const text = "La charte de confiden-\ntialité est publiée.";
+    expect(found(text, "La charte de confidentialité")).toBe(true);
+    expect(found(text, "La charte de confiden-\ntialité")).toBe(true);
+    expect(found("They co-\noperate with us.", "They cooperate with us")).toBe(
+      true,
+    );
+  });
+  test("when the line end does not say which it is, both spellings are found", () => {
+    const text =
+      "It suggests that state-of-\nthe-art models help in real-\nworld settings, non-\nsystematically.";
+    expect(found(text, "that state-of-the-art models help")).toBe(true);
+    expect(found(text, "help in real-world settings")).toBe(true);
+    expect(found(text, "settings, non-systematically")).toBe(true);
+  });
+});

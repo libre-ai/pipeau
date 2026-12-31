@@ -8,16 +8,50 @@ const DQUOTES = /[“”„‟«»″]/g;
 const DASHES = /[‐‑‒–—―−]/g;
 const INVISIBLE = /­|​|‌|‍|⁠|﻿/g;
 
+/** Marks, in a text being folded, that the next character may be left out of a quotation. */
+const OPTIONAL = "\u0001";
+
+/** A hyphen that ends a line: the letter before it, the letter or digit after it. */
+const LINE_HYPHEN = /([\p{L}\p{N}])[-‐‑][ \t]*\r?\n\s*(?=([\p{L}\p{N}]))/gu;
+
 /**
- * Canonical form used to compare a quotation with its source: compatibility
- * normalisation, typographic quotes and dashes folded to ASCII, hyphenation at
- * a line end rejoined, invisible characters dropped, case and spacing folded.
+ * Whether the hyphen that ends a line belongs to the word: a number, a capital after a
+ * small letter (« Provence-Alpes »), or the same vowel on both sides of a long first part
+ * (« contre-exemple »), which is not where a word is cut.
  */
-export function normalizeText(input: string): string {
+function keptHyphen(before: string, after: string, head: string): boolean {
+  if (/\p{N}/u.test(before + after)) return true;
+  if (/\p{Ll}/u.test(before) && /\p{Lu}/u.test(after)) return true;
+  const vowel = before.toLowerCase();
+  return (
+    "aeiou".includes(vowel) &&
+    vowel === after.toLowerCase() &&
+    /\p{L}{4}$/u.test(head)
+  );
+}
+
+/**
+ * How to read a hyphen that ends a line and may be either a cut or part of the word:
+ * drop it, keep it, or (in a source) let a quotation do one or the other.
+ */
+type LineHyphen = "drop" | "keep" | "either";
+const CUT: Record<LineHyphen, string> = {
+  drop: "",
+  keep: "-",
+  either: `${OPTIONAL}-`,
+};
+
+function fold(input: string, hyphen: LineHyphen): string {
   return input
     .normalize("NFKC")
     .replace(INVISIBLE, "")
-    .replace(/-\s*\r?\n\s*/g, "")
+    .replace(
+      LINE_HYPHEN,
+      (_, before: string, after: string, at: number, whole: string) => {
+        const head = whole.slice(Math.max(0, at - 3), at + 1);
+        return before + (keptHyphen(before, after, head) ? "-" : CUT[hyphen]);
+      },
+    )
     .replace(QUOTES, "'")
     .replace(DQUOTES, " ")
     .replace(/"/g, " ")
@@ -28,6 +62,15 @@ export function normalizeText(input: string): string {
     .trim();
 }
 
+/**
+ * Canonical form used to compare a quotation with its source: compatibility
+ * normalisation, typographic quotes and dashes folded to ASCII, hyphenation at
+ * a line end rejoined, invisible characters dropped, case and spacing folded.
+ */
+export function normalizeText(input: string): string {
+  return fold(input, "drop");
+}
+
 /** Word tokens of a normalised text, punctuation removed. */
 export function tokens(input: string): string[] {
   return normalizeText(input)
@@ -35,12 +78,22 @@ export function tokens(input: string): string[] {
     .filter((t) => t.length > 0);
 }
 
+const ELISION = /\[\s*(?:…|\.{3})\s*\]/;
+
 /** A quotation may elide passages with "[…]" or "[...]": each fragment must appear, in order. */
 export function quoteFragments(quote: string): string[] {
   return quote
-    .split(/\[\s*(?:…|\.{3})\s*\]/)
+    .split(ELISION)
     .map((f) => normalizeText(f))
     .filter((f) => f.length > 0);
+}
+
+/** The readings of each fragment: a quotation copied with its line breaks has two. */
+function needles(quote: string): string[][] {
+  return quote
+    .split(ELISION)
+    .map((f) => [...new Set([fold(f, "drop"), fold(f, "keep")])])
+    .filter((readings) => readings[0] !== "");
 }
 
 export interface QuoteMatch {
@@ -64,6 +117,8 @@ const NO_MATCH: QuoteMatch = {
 
 interface Joined {
   text: string;
+  /** Positions of `text` that a quotation may leave out. */
+  optional: Set<number>;
   /** Start offset of each segment inside `text`, with its id. */
   starts: { id: string; from: number; to: number }[];
 }
@@ -71,15 +126,19 @@ interface Joined {
 function join(doc: SourceDoc): Joined {
   const starts: Joined["starts"] = [];
   let text = "";
+  const optional = new Set<number>();
   for (const seg of doc.segments) {
-    const norm = normalizeText(seg.text);
-    if (norm === "") continue;
+    const marked = fold(seg.text, "either");
+    if (marked === "") continue;
     const from = text.length;
-    text += norm;
+    for (const [i, part] of marked.split(OPTIONAL).entries()) {
+      if (i > 0) optional.add(text.length);
+      text += part;
+    }
     starts.push({ id: seg.id, from, to: text.length });
     text += " ";
   }
-  return { text, starts };
+  return { text, optional, starts };
 }
 
 function segmentsAt(j: Joined, from: number, to: number): string[] {
@@ -120,12 +179,36 @@ function onBoundaries(text: string, from: number, to: number): boolean {
   return true;
 }
 
-/** Start of the first occurrence of `fragment` at or after `cursor` that lies on boundaries. */
-function locate(text: string, fragment: string, cursor: number): number {
-  let at = text.indexOf(fragment, cursor);
-  while (at >= 0 && !onBoundaries(text, at, at + fragment.length))
-    at = text.indexOf(fragment, at + 1);
+/** End of the match of `needle` that starts at `from`, or -1. */
+function matchAt(j: Joined, needle: string, from: number): number {
+  let at = from;
+  for (let n = 0; n < needle.length; at++) {
+    if (j.text[at] === needle[n]) n++;
+    else if (!j.optional.has(at)) return -1;
+  }
   return at;
+}
+
+/** First match of one of the readings, at or after `cursor`, that lies on boundaries. */
+function locate(
+  j: Joined,
+  readings: string[],
+  cursor: number,
+): { from: number; to: number } | undefined {
+  let best: { from: number; to: number } | undefined;
+  for (const needle of readings) {
+    const first = needle[0] as string;
+    let at = j.text.indexOf(first, cursor);
+    while (at >= 0 && (!best || at < best.from)) {
+      const to = matchAt(j, needle, at);
+      if (to >= 0 && onBoundaries(j.text, at, to)) {
+        best = { from: at, to };
+        break;
+      }
+      at = j.text.indexOf(first, at + 1);
+    }
+  }
+  return best;
 }
 
 /** Longest common subsequence length over token arrays. */
@@ -153,7 +236,7 @@ export function findQuote(
   quote: string,
   options: FindOptions = {},
 ): QuoteMatch {
-  const fragments = quoteFragments(quote);
+  const fragments = needles(quote);
   if (fragments.length === 0) return NO_MATCH;
   const joined = join(doc);
 
@@ -161,16 +244,16 @@ export function findQuote(
   const hit = new Set<string>();
   let crossSegment = false;
   let exact = true;
-  for (const fragment of fragments) {
-    const at = locate(joined.text, fragment, cursor);
-    if (at < 0) {
+  for (const readings of fragments) {
+    const match = locate(joined, readings, cursor);
+    if (!match) {
       exact = false;
       break;
     }
-    const segs = segmentsAt(joined, at, at + fragment.length);
+    const segs = segmentsAt(joined, match.from, match.to);
     for (const s of segs) hit.add(s);
     if (segs.length > 1) crossSegment = true;
-    cursor = at + fragment.length;
+    cursor = match.to;
   }
   if (exact) {
     return {
@@ -182,7 +265,11 @@ export function findQuote(
     };
   }
   if (!options.tolerance) return NO_MATCH;
-  return fuzzy(doc, fragments.join(" "), options.tolerance.threshold);
+  return fuzzy(
+    doc,
+    quoteFragments(quote).join(" "),
+    options.tolerance.threshold,
+  );
 }
 
 function fuzzy(doc: SourceDoc, quote: string, threshold: number): QuoteMatch {
