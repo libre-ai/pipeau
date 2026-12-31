@@ -188,10 +188,21 @@ describe("findQuote: a short quotation is found, and marked as proving little (#
   test("an exact quotation of one or two words is not refused", () => {
     expect(seen("the parties")).toEqual([true, 2, true]);
     expect(seen("AI systems")).toEqual([true, 2, true]);
-    expect(seen("Zéro hallucination")).toEqual([true, 1, true]);
     expect(seen("certified")).toEqual([true, 1, true]);
+    expect(seen("parties")).toEqual([true, 2, true]);
   });
-  test("five words that read once are not marked", () => {
+  test("under three words it stays marked, even when it reads once", () => {
+    expect(seen("Zéro hallucination")).toEqual([true, 1, true]);
+    expect(seen("certified by")).toEqual([true, 1, true]);
+  });
+  test("a lone sign is no word, a compound or an elision is one", () => {
+    const weak = (text: string, quote: string) =>
+      findQuote(source(text), quote).weak;
+    expect(weak("Un taux de 99 % ! annoncé.", "99 % !")).toBe(true);
+    expect(weak("L'outil détecte-t-il ?", "L'outil détecte-t-il ?")).toBe(true);
+  });
+  test("three words or more that read once are not marked (#15)", () => {
+    expect(seen("not certified by")).toEqual([true, 1, false]);
     expect(seen("are not certified by any")).toEqual([true, 1, false]);
     expect(seen("absent")).toEqual([false, 0, false]);
     expect(seen("…")).toEqual([false, 0, false]);
@@ -234,6 +245,27 @@ describe("findQuote: a cut quotation shows what it leaves out (#9)", () => {
         "Le service […] chiffre les fichiers",
       ),
     ).toEqual([", hébergé à Lyon,"]);
+  });
+  test("a cut that leaves out only layout is not a cut (#15)", () => {
+    const toc = "1. INTRODUCTION ................................ 5";
+    expect(cut(toc, "1. INTRODUCTION […] 5")).toBeUndefined();
+    expect(cut(toc, "1. INTRODUCTION […] .....")).toBeUndefined();
+    const text = "Le service chiffre les fichiers chez le client.";
+    expect(cut(text, "Le service chiffre […] les fichiers")).toBeUndefined();
+  });
+  test("punctuation, a number or a short run of dots left out is still shown (#15)", () => {
+    expect(
+      cut("Il vient.... peut-être demain.", "Il vient […] peut-être demain"),
+    ).toEqual(["...."]);
+    expect(
+      cut("Chapitre un ........ 12 ........ fin", "Chapitre un […] fin"),
+    ).toEqual(["........ 12 ........"]);
+    expect(cut("Vient-il ? Demain.", "Vient-il […] Demain")).toEqual(["?"]);
+    const m = findQuote(
+      source("Partie A ........ 3. Partie B ........ 9."),
+      "Partie A […] 3 […] 9",
+    );
+    expect(m.omitted).toEqual([". Partie B ........"]);
   });
   test("fragments stay in order and exact; a continuous quotation has nothing omitted", () => {
     const text = "Le service chiffre les fichiers chez le client.";

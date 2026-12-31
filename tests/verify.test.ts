@@ -729,8 +729,8 @@ describe("a cut quotation is never shown as continuous", () => {
       affirmations: { citation: string; preuves: { passage: string }[] }[];
     };
     const claim = short.affirmations[0] as (typeof short.affirmations)[number];
-    claim.citation = "trained personnel";
-    (claim.preuves[0] as { passage: string }).passage = "trained personnel";
+    claim.citation = "personnel";
+    (claim.preuves[0] as { passage: string }).passage = "personnel";
     const r = verifyReport(short as never, doc);
     expect(r.ok).toBe(true);
     expect(codes(r as never)).toContain("citation_peu_discriminante");
@@ -750,6 +750,56 @@ describe("a cut quotation is never shown as continuous", () => {
     expect(
       renderMarkdown(report, { verification, masquer: ["only"] }),
     ).not.toContain("only");
+  });
+});
+
+describe("two words that read once do not verify a claim (#15)", () => {
+  // The reviewer's case: the two quoted words drop the « not » that follows them.
+  const doc = ingestText(
+    "Such standards and guidelines shall not apply to national security systems.",
+    "nist.txt",
+    "text",
+    FIXED_NOW,
+  );
+  /** A report that rests on `quoted` to say the guidelines apply: the opposite of the source. */
+  const resting = (quoted: string) =>
+    verifyReport(
+      report(
+        [
+          affirmation({
+            citation: quoted,
+            segment_id: "s0001",
+            soutien: "SUPPORTED",
+            motif: "The guidelines apply to national security systems.",
+            preuves: [
+              {
+                source: "nist.txt",
+                source_id: doc.id,
+                passage: quoted,
+                nature: "documentaire",
+                origine: "standard",
+                limite: "one sentence",
+              },
+            ],
+          }),
+        ],
+        {
+          source: { sha256: doc.sha256, origine: "nist.txt", kind: "text" },
+        },
+      ),
+      doc,
+    );
+  test("« guidelines shall » is found, weak, and left to be read", () => {
+    const r = resting("guidelines shall");
+    expect(r.stats.citations_faibles).toBe(1);
+    expect(r.stats.passages_faibles).toBe(1);
+    expect(r.stats.citations_ok + r.stats.passages_ok).toBe(0);
+    expect(r.statut).toBe("a_lire");
+  });
+  test("three words read once are verified: presence, not entailment", () => {
+    const r = resting("and guidelines shall");
+    expect(r.stats.citations_ok).toBe(1);
+    expect(r.statut).toBe("accepte");
   });
 });
 
@@ -809,7 +859,7 @@ describe("a cut or weak quotation never counts as verified", () => {
     expect(cut.affirmations).toEqual([
       { id: "a1", where: "/affirmations/0", etat: "a_lire" },
     ]);
-    const weak = verifyReport(reportOf("la maison", long), doc);
+    const weak = verifyReport(reportOf("maison", long), doc);
     expect(weak.stats.citations_faibles).toBe(1);
     expect(weak.statut).toBe("a_lire");
   });

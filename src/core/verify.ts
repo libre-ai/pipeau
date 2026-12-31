@@ -129,7 +129,7 @@ function doubtFinding(
   };
 }
 
-/** Exact, but short or repeated: it may prove nothing. */
+/** Exact, but repeated or under three words: it may prove nothing. */
 function weakFinding(
   kind: "citation" | "passage",
   where: string,
@@ -142,7 +142,7 @@ function weakFinding(
         ? "citation_peu_discriminante"
         : "passage_peu_discriminant",
     where,
-    message: `Retrouvé, mais peu discriminant (court ou répété) : ${occurrences} occurrence(s) dans la source.`,
+    message: `Retrouvé, mais peu discriminant (répété, ou moins de trois mots) : ${occurrences} occurrence(s) dans la source.`,
     occurrences,
   };
 }

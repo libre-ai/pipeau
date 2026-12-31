@@ -55,7 +55,7 @@ Sans `pipeau` dans le PATH, remplacer `pipeau` par `bun <clone>/bin/pipeau.ts`. 
 
 Ce qu'il fait :
 
-- Il retrouve chaque citation du rapport dans la source, mot pour mot et à la casse près de la première lettre, en n'effaçant que la [typographie et la mise en page](docs/evaluation.md#ce-quune-comparaison-efface), sur des mots, des mots composés et des nombres entiers. Une citation absente : rapport refusé. Seule une citation continue et discriminante compte comme vérifiée : avec une coupe « […] » (texte omis affiché), courte ou répétée (occurrences affichées), ou que le contrôle ne peut pas trancher (raison affichée), l'affirmation est « à lire » et le rapport n'est pas accepté tel quel (code 3).
+- Il retrouve chaque citation du rapport dans la source, mot pour mot et à la casse près de la première lettre, en n'effaçant que la [typographie et la mise en page](docs/evaluation.md#ce-quune-comparaison-efface), sur des mots, des mots composés et des nombres entiers. Une citation absente : rapport refusé. Seule une citation continue et discriminante compte comme vérifiée : avec une coupe « […] » qui omet du texte (affiché), répétée ou de moins de trois mots (occurrences affichées), ou que le contrôle ne peut pas trancher (raison affichée), l'affirmation est « à lire » et le rapport n'est pas accepté tel quel (code 3). « Vérifiée » atteste que le texte cité est présent dans la source, pas que l'affirmation en découle.
 - Il retrouve chaque passage de preuve qui porte un `source_id` dans la pièce ingérée correspondante (`--evidence`). Un passage absent : rapport refusé.
 - Il refuse un `CONTRADICTED` sans au moins un passage ainsi retrouvé, et toute accusation (`CONTRADICTED` ou drapeau) posée sur un segment que le modèle a lu lui-même (image).
 - Il refuse un rapport qui porte sur une autre version de la source (empreinte SHA-256).
@@ -64,7 +64,7 @@ Ce qu'il ne fait pas :
 
 - **Il ne recalcule aucun nombre d'un rapport.** `pipeau calc` est une calculatrice que l'agent peut appeler ; le rapport n'a aucun champ de calcul. Un rapport qui écrit « 90 % » là où le calcul donne 9 % est accepté.
 - **Il ne s'exécute que si l'agent le lance.** Rien ne lie un rapport rendu à une vérification ; `pipeau render` ne contrôle que si on lui passe `--source`, et `--force` passe outre.
-- Il ne lie pas le passage à l'affirmation : une citation d'un mot, ou un passage qui est le titre de la pièce, suffit. Le contrôle porte sur l'existence, pas sur la pertinence.
+- Il ne lie pas le passage à l'affirmation : trois mots lus une seule fois suffisent, par exemple le titre de la pièce. Le contrôle porte sur l'existence, pas sur la pertinence.
 - Un drapeau seul n'exige aucun passage contrôlé. Un `SUPPORTED` sans passage contrôlé ne produit qu'un avertissement : l'indulgence passe, seule l'accusation coûte.
 - Il ne dit rien du choix des affirmations, du verdict, ni de la vérité de la pièce. Un rapport accepté atteste que ce qui est cité existe, pas que le rapport a raison.
 
@@ -83,12 +83,11 @@ Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 si
 
 [Protocole, journal d'installation et résultats](docs/evaluation.md)
 
-## Critère d'arrêt
+## Ce qui a été mesuré
 
-Pipeau est gardé si, sur le [lot de référence](docs/evaluation.md#mesure-de-la-thèse--résultats-2026-12-30) (38 refus relus), après corrections, les refus à tort sont au plus 5 sur 38  
-et aucune citation infidèle du lot n'est acceptée ; sinon le dépôt est supprimé ([#10](https://github.com/libre-ai/pipeau/issues/10)).  
-Mesure après correction : [4 et 0](docs/evaluation.md#après-correction-du-contrôle-de-citation-2026-12-30), rejouée par le projet sur ses propres étiquettes.  
-Les étiquettes du lot, posées par un agent, doivent d'abord être relues par le propriétaire ([#13](https://github.com/libre-ai/pipeau/issues/13)).
+Par le projet, sans modèle : les 38 refus d'un [lot](docs/evaluation.md#après-correction-du-contrôle-de-citation-2026-12-30) sur trois PDF publics ; 4 refus à tort sur 20 restent, 0 citation infidèle acceptée sur 18.  
+Puis par un relecteur indépendant (un agent) : [70 citations qu'il a construites](docs/evaluation.md#relecture-indépendante--soixante-dix-cas) ; au commit `1632188`, 0 fidèle refusée, 0 infidèle rendue vérifiée, 11 sur 70 « à lire » (pas à l'aveugle : ses constats antérieurs avaient été corrigés).  
+Non mesuré : aucune session de modèle relancée après les corrections ; étiquettes posées par des agents ; origine non établie de trois textes du lot coupés à 300 caractères.
 
 ## Documentation
 
