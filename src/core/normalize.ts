@@ -5,7 +5,10 @@ import type { SourceDoc } from "./types.ts";
 
 const QUOTES = /[‘’‚‛′´`ʹʼ]/g;
 const DQUOTES = /[“”„‟«»″]/g;
-const DASHES = /[‐‑‒–—―−]/g;
+/** Hyphens and the minus sign; dashes that separate (or give a range) stay apart until matched. */
+const HYPHENS = /[‐‑−]/g;
+const LONG_DASHES = /[‒–—―]/g;
+const DASH = "―";
 const INVISIBLE = /­|​|‌|‍|⁠|﻿/g;
 
 /** Marks, in a text being folded, that the next character may be left out of a quotation. */
@@ -80,7 +83,8 @@ function fold(input: string, hyphen: LineHyphen): string {
     .replace(QUOTES, "'")
     .replace(DQUOTES, " ")
     .replace(/"/g, " ")
-    .replace(DASHES, "-")
+    .replace(HYPHENS, "-")
+    .replace(LONG_DASHES, DASH)
     .replace(/…/g, "...")
     .toLowerCase()
     .replace(/\s+/g, " ")
@@ -93,7 +97,7 @@ function fold(input: string, hyphen: LineHyphen): string {
  * a line end rejoined, invisible characters dropped, case and spacing folded.
  */
 export function normalizeText(input: string): string {
-  return fold(input, "drop");
+  return fold(input, "drop").replaceAll(DASH, "-");
 }
 
 /** Word tokens of a normalised text, punctuation removed. */
@@ -173,41 +177,70 @@ function segmentsAt(j: Joined, from: number, to: number): string[] {
 const WORD = /[\p{L}\p{N}]/u;
 const isWord = (c: string | undefined) => c !== undefined && WORD.test(c);
 
-/** The match [from, to) neither starts nor ends inside a word or a number. */
-function onBoundaries(j: Joined, from: number, to: number): boolean {
-  const { text } = j;
+/** `at` is a hyphen that joins two parts of one word: « round-trip ». */
+const joins = (text: string, at: number) =>
+  text[at] === "-" && isWord(text[at - 1]) && isWord(text[at + 1]);
+
+/** `at` is the apostrophe of « doesn't »: cutting there would drop the negation. */
+const contracts = (text: string, at: number) =>
+  text[at] === "'" && text[at + 1] === "t" && !isWord(text[at + 2]);
+
+/** What precedes `from` belongs to the word or the number that starts there. */
+function cutsStart(text: string, from: number): boolean {
+  if (joins(text, from) || joins(text, from - 1)) return true;
+  if (!isWord(text[from])) return false;
+  if (isWord(text[from - 1])) return true;
+  // « n'envoie » is one word: without its « n' » it says the opposite.
+  if (
+    text[from - 1] === "'" &&
+    text[from - 2] === "n" &&
+    !isWord(text[from - 3])
+  )
+    return true;
+  if (!/^\d/.test(text.slice(from, from + 1))) return false;
   const before = text.slice(Math.max(0, from - 5), from);
-  const after = text.slice(to, to + 5);
-  if (isWord(text[from])) {
-    if (isWord(text[from - 1])) return false;
-    // « 3,45 » and « 1 345 » are one number each; « 2020 500 » are two.
-    if (/^\d/.test(text.slice(from)) && /\d[.,]$/.test(before)) return false;
-    if (
-      /^\d{3}(?!\d)/.test(text.slice(from, from + 4)) &&
-      /(?<![\d.,])\d{1,3} $/.test(before)
-    )
-      return false;
-  }
-  if (isWord(text[to - 1])) {
-    // A footnote mark, seen as such before the text was folded, ends a word.
-    if (isWord(text[to]) && !j.optional.has(to)) return false;
-    if (/\d$/.test(text.slice(to - 1, to))) {
-      if (/^[.,]\d/.test(after)) return false;
-      const group = /(?<![\d.,])\d{1,3}$/.test(
-        text.slice(Math.max(0, to - 5), to),
-      );
-      if (group && /^ \d{3}(?!\d)/.test(after)) return false;
-    }
-  }
-  return true;
+  // A sign, a range (« 10–15 ») or the rest of a number (« 3,45 », « 1 345 »).
+  if (/(?<![\p{L}\p{N}])[-+]$/u.test(before) || /\d[.,―]$/.test(before))
+    return true;
+  return (
+    /^\d{3}(?!\d)/.test(text.slice(from, from + 4)) &&
+    /(?<![\d.,])\d{1,3} $/.test(before)
+  );
 }
+
+/** What follows `to` belongs to the word or the number that ends there. */
+function cutsEnd(j: Joined, to: number): boolean {
+  const { text } = j;
+  if (joins(text, to - 1) || joins(text, to) || contracts(text, to))
+    return true;
+  if (!isWord(text[to - 1])) return false;
+  // « doesn » without its « 't ».
+  if (text[to - 1] === "n" && contracts(text, to)) return true;
+  // A footnote mark, seen as such before the text was folded, ends a word.
+  if (isWord(text[to]) && !j.optional.has(to)) return true;
+  if (!/^\d/.test(text.slice(to - 1, to))) return false;
+  const after = text.slice(to, to + 5);
+  if (/^[.,―]\d/.test(after)) return true;
+  const group = /(?<![\d.,])\d{1,3}$/.test(text.slice(Math.max(0, to - 5), to));
+  return group && /^ \d{3}(?!\d)/.test(after);
+}
+
+/** The match [from, to) neither starts nor ends inside a word or a number. */
+const onBoundaries = (j: Joined, from: number, to: number) =>
+  !cutsStart(j.text, from) && !cutsEnd(j, to);
 
 /** End of the match of `needle` that starts at `from`, or -1. */
 function matchAt(j: Joined, needle: string, from: number): number {
   let at = from;
   for (let n = 0; n < needle.length; at++) {
     const c = needle[n] as string;
-    if (j.text[at] === c || (j.text[at] === GLYPH && BRACKETS.includes(c))) n++;
+    const here = j.text[at];
+    if (
+      here === c ||
+      (here === GLYPH && BRACKETS.includes(c)) ||
+      (here === DASH && c === "-")
+    )
+      n++;
     else if (!j.optional.has(at)) return -1;
   }
   return at;

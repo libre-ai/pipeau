@@ -303,3 +303,56 @@ describe("findQuote: typography and layout of extracted text (#12)", () => {
     expect(found(text, "Authenticity, C2PA")).toBe(false);
   });
 });
+
+describe("findQuote: part of a word is not a quotation (compounds, contractions)", () => {
+  test("a quotation does not stop or start inside a compound", () => {
+    const text = "It can emit as much carbon as 300 round-trip flights.";
+    expect(found(text, "as much carbon as 300 round-")).toBe(false);
+    expect(found(text, "as much carbon as 300 round")).toBe(false);
+    expect(found(text, "trip flights")).toBe(false);
+    expect(found(text, "300 round-trip flights")).toBe(true);
+  });
+  test("the same across a line end", () => {
+    const text = "It can emit as much carbon as 300 round-\ntrip flights.";
+    expect(found(text, "as much carbon as 300 round-")).toBe(false);
+    expect(found(text, "as much carbon as 300 round")).toBe(false);
+    expect(found(text, "trip flights")).toBe(false);
+    expect(
+      found(
+        "La charte de confiden-\ntialité est publiée.",
+        "La charte de confiden",
+      ),
+    ).toBe(false);
+  });
+  test("a negating contraction or elision is not cut off its word", () => {
+    expect(found("The tool doesn’t store any data.", "The tool does")).toBe(
+      false,
+    );
+    expect(found("The tool doesn’t store any data.", "The tool doesn")).toBe(
+      false,
+    );
+    expect(
+      found("L’outil n’envoie aucune donnée.", "envoie aucune donnée"),
+    ).toBe(false);
+    expect(
+      found(
+        "L’entreprise publie ses comptes.",
+        "entreprise publie ses comptes",
+      ),
+    ).toBe(true);
+  });
+  test("a sign and a range belong to their numbers", () => {
+    expect(
+      found("Le solde atteint −45 euros par mois.", "45 euros par mois"),
+    ).toBe(false);
+    expect(
+      found("Le solde atteint −45 euros par mois.", "-45 euros par mois"),
+    ).toBe(true);
+    expect(
+      found("Un gain de 10–15 points est annoncé.", "15 points est annoncé"),
+    ).toBe(false);
+    expect(
+      found("Trois pistes – rapides – sont citées.", "rapides – sont citées"),
+    ).toBe(true);
+  });
+});
