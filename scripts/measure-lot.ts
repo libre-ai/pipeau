@@ -93,8 +93,13 @@ function witness(shape: string, doc: SourceDoc, quote: string): void {
 }
 for (const doc of documents.values()) {
   for (const segment of doc.segments) {
-    const words = segment.text.split(/\s+/);
-    const cut = (from: number, to: number) => words.slice(from, to).join(" ");
+    // Cut from the segment text itself, line breaks included.
+    const words = [...segment.text.matchAll(/\S+/g)];
+    const cut = (from: number, to: number) =>
+      segment.text.slice(
+        words[from]?.index,
+        (words[to - 1]?.index ?? 0) + (words[to - 1]?.[0].length ?? 0),
+      );
     for (let i = 0; i < words.length; i += 5) {
       for (const n of [1, 2, 3, 5, 8, 13, 21]) {
         if (i + n > words.length) continue;
