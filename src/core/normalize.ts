@@ -3,13 +3,27 @@
 
 import type { SourceDoc } from "./types.ts";
 
-const QUOTES = /[‘’‚‛′´`]/g;
+const QUOTES = /[‘’‚‛′´`ʹʼ]/g;
 const DQUOTES = /[“”„‟«»″]/g;
 const DASHES = /[‐‑‒–—―−]/g;
 const INVISIBLE = /­|​|‌|‍|⁠|﻿/g;
 
 /** Marks, in a text being folded, that the next character may be left out of a quotation. */
 const OPTIONAL = "\u0001";
+
+/** A glyph the text layer could not name (private-use area): often a parenthesis. */
+const GLYPH = "\u0002";
+const BRACKETS = `()[]${GLYPH}`;
+
+/** A footnote mark glued to a word, possibly after its punctuation: « euros18 », « document.13 ». */
+const FOOTNOTE =
+  /(?<=\p{Ll}{3}[.,;:!?)\]»”"’']?)\d{1,3}(?![\p{L}\p{N}]|[.,]\d)/gu;
+
+/** The end of a line that the next one continues as a list item: a model may write « ; » there. */
+const ITEM_END =
+  /(?<=[\p{L}\p{N})\]%’\uE000-\uF8FF])(?=[ \t]*\n[ \t]*[•●◦▪▫■□‣⁃∙\p{Lu}\uE000-\uF8FF])/gu;
+
+const BULLETS = /[•●◦▪▫■□‣⁃∙][ \t]*/g;
 
 /** A hyphen that ends a line: the letter before it, the letter or digit after it. */
 const LINE_HYPHEN = /([\p{L}\p{N}])[-‐‑][ \t]*\r?\n\s*(?=([\p{L}\p{N}]))/gu;
@@ -41,10 +55,21 @@ const CUT: Record<LineHyphen, string> = {
   either: `${OPTIONAL}-`,
 };
 
+/** What only a source may leave out, marked before the text is folded. */
+function markSource(text: string): string {
+  return text
+    .replace(FOOTNOTE, (digits) =>
+      [...digits].map((d) => OPTIONAL + d).join(""),
+    )
+    .replace(ITEM_END, `${OPTIONAL};`)
+    .replace(/[\uE000-\uF8FF]/g, `${OPTIONAL}${GLYPH}`);
+}
+
 function fold(input: string, hyphen: LineHyphen): string {
-  return input
-    .normalize("NFKC")
-    .replace(INVISIBLE, "")
+  const clean = input.normalize("NFKC").replace(INVISIBLE, "");
+  return (hyphen === "either" ? markSource(clean) : clean)
+    .replace(/[\uE000-\uF8FF]/g, GLYPH)
+    .replace(BULLETS, "")
     .replace(
       LINE_HYPHEN,
       (_, before: string, after: string, at: number, whole: string) => {
@@ -148,11 +173,9 @@ function segmentsAt(j: Joined, from: number, to: number): string[] {
 const WORD = /[\p{L}\p{N}]/u;
 const isWord = (c: string | undefined) => c !== undefined && WORD.test(c);
 
-/** A footnote mark glued to a word by the PDF text layer: « euros18 ». */
-const GLUED_NOTE = /^\d{1,3}(?![\p{L}\p{N}])/u;
-
 /** The match [from, to) neither starts nor ends inside a word or a number. */
-function onBoundaries(text: string, from: number, to: number): boolean {
+function onBoundaries(j: Joined, from: number, to: number): boolean {
+  const { text } = j;
   const before = text.slice(Math.max(0, from - 5), from);
   const after = text.slice(to, to + 5);
   if (isWord(text[from])) {
@@ -166,8 +189,8 @@ function onBoundaries(text: string, from: number, to: number): boolean {
       return false;
   }
   if (isWord(text[to - 1])) {
-    const note = /\p{Ll}{3}$/u.test(text.slice(to - 3, to));
-    if (isWord(text[to]) && !(note && GLUED_NOTE.test(after))) return false;
+    // A footnote mark, seen as such before the text was folded, ends a word.
+    if (isWord(text[to]) && !j.optional.has(to)) return false;
     if (/\d$/.test(text.slice(to - 1, to))) {
       if (/^[.,]\d/.test(after)) return false;
       const group = /(?<![\d.,])\d{1,3}$/.test(
@@ -183,7 +206,8 @@ function onBoundaries(text: string, from: number, to: number): boolean {
 function matchAt(j: Joined, needle: string, from: number): number {
   let at = from;
   for (let n = 0; n < needle.length; at++) {
-    if (j.text[at] === needle[n]) n++;
+    const c = needle[n] as string;
+    if (j.text[at] === c || (j.text[at] === GLYPH && BRACKETS.includes(c))) n++;
     else if (!j.optional.has(at)) return -1;
   }
   return at;
@@ -198,14 +222,18 @@ function locate(
   let best: { from: number; to: number } | undefined;
   for (const needle of readings) {
     const first = needle[0] as string;
-    let at = j.text.indexOf(first, cursor);
-    while (at >= 0 && (!best || at < best.from)) {
-      const to = matchAt(j, needle, at);
-      if (to >= 0 && onBoundaries(j.text, at, to)) {
-        best = { from: at, to };
-        break;
+    // A quotation may open on a bracket that the source holds as an unnamed glyph.
+    const openings = BRACKETS.includes(first) ? [first, GLYPH] : [first];
+    for (const opening of openings) {
+      let at = j.text.indexOf(opening, cursor);
+      while (at >= 0 && (!best || at < best.from)) {
+        const to = matchAt(j, needle, at);
+        if (to >= 0 && onBoundaries(j, at, to)) {
+          best = { from: at, to };
+          break;
+        }
+        at = j.text.indexOf(opening, at + 1);
       }
-      at = j.text.indexOf(first, at + 1);
     }
   }
   return best;

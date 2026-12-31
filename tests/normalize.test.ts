@@ -148,6 +148,8 @@ describe("findQuote: word and number boundaries (#6)", () => {
 describe("findQuote: hyphen at a line end (#7)", () => {
   test("a compound keeps its hyphen", () => {
     const text = "La validation reste un contre-\nexemple utile.";
+    expect(found(text, "contre-exemple")).toBe(true);
+    expect(found(text, "contreexemple")).toBe(false);
     expect(found(text, "un contre-exemple utile")).toBe(true);
     expect(found(text, "un contreexemple utile")).toBe(false);
     expect(
@@ -235,5 +237,69 @@ describe("findQuote: what an elision may leave out (#9)", () => {
         "La non-discrimination […] est un principe",
       ),
     ).toBe(true);
+  });
+});
+
+describe("findQuote: typography and layout of extracted text (#12)", () => {
+  test("a footnote mark glued to a word may be left out", () => {
+    const text =
+      "Un montant total de plus de 20 milliards d’euros18\nd’investissements par an.";
+    expect(found(text, "20 milliards d’euros d’investissements")).toBe(true);
+    expect(found(text, "20 milliards d’euros18 d’investissements")).toBe(true);
+    expect(
+      found(
+        "Listed in this document.13 Suggested actions.",
+        "in this document. Suggested actions",
+      ),
+    ).toBe(true);
+    expect(
+      found("Le modèle GPT4 est utilisé ici.", "Le modèle GPT est utilisé"),
+    ).toBe(false);
+    expect(
+      found("Un budget de 20 millions par an.", "Un budget de millions"),
+    ).toBe(false);
+  });
+  test("the modifier apostrophe is an apostrophe", () => {
+    expect(
+      found("Weʼre off to a strong start.", "We’re off to a strong start"),
+    ).toBe(true);
+    expect(
+      found("Weʼre off to a strong start.", "We're off to a strong start"),
+    ).toBe(true);
+  });
+  test("bullets and the semicolons of a list", () => {
+    expect(
+      found(
+        "Companies should:\n● Encourage policy solutions.",
+        "Companies should: Encourage policy solutions",
+      ),
+    ).toBe(true);
+    const list =
+      "Our tools are used to:\nSpeed up development\nAccelerate research";
+    expect(
+      found(list, "used to: Speed up development; Accelerate research"),
+    ).toBe(true);
+    expect(
+      found(list, "used to: Speed up development Accelerate research"),
+    ).toBe(true);
+    expect(found(list, "used to: Speed up; development Accelerate")).toBe(
+      false,
+    );
+  });
+  test("a line that ends on a closing quotation mark leaves no gap", () => {
+    expect(
+      found(
+        "Ses actions «antérieures»\nDans ce cas.",
+        "Ses actions «antérieures» Dans ce cas",
+      ),
+    ).toBe(true);
+  });
+  test("parentheses extracted as private-use characters", () => {
+    const text = "Content Provenance and Authenticity \ue081C2PA\ue082";
+    expect(found(text, "Authenticity C2PA")).toBe(true);
+    expect(found(text, "Authenticity (C2PA)")).toBe(true);
+    expect(found(text, "(C2PA) Content Provenance")).toBe(false);
+    expect(found(`${text} est cité ici.`, "(C2PA) est cité")).toBe(true);
+    expect(found(text, "Authenticity, C2PA")).toBe(false);
   });
 });
