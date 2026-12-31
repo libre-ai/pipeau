@@ -65,9 +65,12 @@ function weakMark(v: VerifyResult | undefined, where: string): string {
   const n = v?.findings.find(
     (f) => f.where === where && f.occurrences !== undefined,
   )?.occurrences;
-  return n === undefined
-    ? ""
-    : `, ${fr.mentions.faible}, ${n} occurrence${n > 1 ? "s" : ""}`;
+  const weak =
+    n === undefined
+      ? ""
+      : `, ${fr.mentions.faible}, ${n} occurrence${n > 1 ? "s" : ""}`;
+  const why = v?.findings.find((f) => f.where === where && f.raisons)?.raisons;
+  return why ? `${weak}, ${why.join(", ")}` : weak;
 }
 
 function omittedLine(
@@ -94,15 +97,17 @@ export function countLines(s: VerifyResult["stats"]): string[] {
     ok: number,
     cut: number,
     weak: number,
+    unsure: number,
     missing: number,
   ) =>
-    `${name} : ${ok} vérifiée(s), ${cut} avec coupe (texte omis affiché, à lire), ${weak} peu discriminante(s) (occurrences affichées), ${missing} introuvable(s)`;
+    `${name} : ${ok} vérifiée(s), ${cut} avec coupe (texte omis affiché, à lire), ${weak} peu discriminante(s) (occurrences affichées), ${unsure} à trancher (raison affichée), ${missing} introuvable(s)`;
   return [
     line(
       "Citations",
       s.citations_ok,
       s.citations_coupe,
       s.citations_faibles,
+      s.citations_incertaines,
       s.citations_missing,
     ),
     `${line(
@@ -110,6 +115,7 @@ export function countLines(s: VerifyResult["stats"]): string[] {
       s.passages_ok,
       s.passages_coupe,
       s.passages_faibles,
+      s.passages_incertains,
       s.passages_missing,
     )}, ${s.passages_unchecked} non contrôlé(s)`,
   ];

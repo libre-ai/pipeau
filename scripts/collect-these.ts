@@ -87,11 +87,13 @@ function control(
       result.stats.citations_ok +
       result.stats.citations_coupe +
       result.stats.citations_faibles +
+      result.stats.citations_incertaines +
       result.stats.citations_missing,
     passages_controles:
       result.stats.passages_ok +
       result.stats.passages_coupe +
-      result.stats.passages_faibles,
+      result.stats.passages_faibles +
+      result.stats.passages_incertains,
     passages_non_controles: result.stats.passages_unchecked,
   };
   // `verify` stops at the schema: a report it refuses for its shape has had no quotation

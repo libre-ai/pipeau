@@ -249,6 +249,8 @@ export interface QuoteMatch {
   occurrences: number;
   /** Short or repeated: found, but weak as proof. */
   weak: boolean;
+  /** What the control cannot decide about a found quotation, in words: it is then to be read. */
+  doubts: string[];
   /**
    * For a quotation cut with « […] »: the text left out between each two fragments. It is
    * found fragment by fragment, and is not a continuous quotation.
@@ -272,6 +274,7 @@ const NO_MATCH: QuoteMatch = {
   approximate: false,
   occurrences: 0,
   weak: false,
+  doubts: [],
 };
 
 interface Joined {
@@ -493,6 +496,28 @@ function shown(j: Joined, from: number, to: number): string {
 }
 
 /**
+ * A line-end hyphen that neither the document nor spelling settles, read one way by the
+ * quotation. Not a doubt when the quotation writes the break as the source does.
+ */
+function hyphenDoubts(j: Joined, quote: string, span: Span): string[] {
+  const doubts: string[] = [];
+  for (let at = span.from; at < span.to; at++) {
+    if (j.text[at] !== "-" || !j.optional.has(at)) continue;
+    const left = /[\p{L}\p{N}-]*$/u.exec(j.text.slice(0, at))?.[0] ?? "";
+    const right = /^[\p{L}\p{N}-]*/u.exec(j.text.slice(at + 1))?.[0] ?? "";
+    const asWritten = new RegExp(
+      `${left}[-‐‑][ \\t]*\\r?\\n\\s*${right}`,
+      "iu",
+    );
+    if (!asWritten.test(quote))
+      doubts.push(
+        `trait d’union de fin de ligne ambigu : « ${left}${right} » ou « ${left}-${right} »`,
+      );
+  }
+  return doubts;
+}
+
+/**
  * Locate a quotation in a document. Only an exact match, after normalisation, is found;
  * a tolerance adds the closest passage to an answer that stays « not found ».
  */
@@ -524,8 +549,14 @@ export function findQuote(
     const words = tokens(
       fragments.map((readings) => readings.at(-1)).join(" "),
     );
+    // One fragment of the quotation per match: the empty ones have no needle.
+    const written = quote.split(ELISION).filter((f) => fold(f, "drop") !== "");
+    const doubts = matches.flatMap((match, i) =>
+      hyphenDoubts(joined, written[i] ?? "", match),
+    );
     return {
       found: true,
+      doubts,
       occurrences,
       weak: words.length < WEAK_WORDS || occurrences > 1,
       segments: [...hit],

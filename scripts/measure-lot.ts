@@ -76,14 +76,17 @@ for (const [i, c] of casesOf().entries()) {
 const { refus_a_tort: tort, infidele } = count;
 console.log(`refus à tort : ${tort.refuses} sur ${tort.total}`);
 // A text that is found is not yet verified: count the three kinds apart.
-const kinds = { verifiees: 0, coupees: 0, faibles: 0 };
+const kinds = { verifiees: 0, coupees: 0, incertaines: 0, faibles: 0 };
 for (const c of casesOf()) {
   const m = findQuote(documents.get(c.document) as SourceDoc, c.texte);
-  if (m.found)
-    kinds[m.omitted ? "coupees" : m.weak ? "faibles" : "verifiees"] += 1;
+  if (!m.found) continue;
+  if (m.omitted) kinds.coupees += 1;
+  else if (m.doubts.length > 0) kinds.incertaines += 1;
+  else kinds[m.weak ? "faibles" : "verifiees"] += 1;
+  if (m.doubts.length > 0) console.log(`à trancher : ${m.doubts.join(" ; ")}`);
 }
 console.log(
-  `textes retrouvés : ${kinds.verifiees} vérifiés, ${kinds.coupees} avec coupe, ${kinds.faibles} peu discriminants`,
+  `textes retrouvés : ${kinds.verifiees} vérifiés, ${kinds.coupees} avec coupe, ${kinds.faibles} peu discriminants, ${kinds.incertaines} à trancher`,
 );
 // The script that wrote the results file cut every recorded text at 300 characters: say what
 // that changes. The recorded texts stay as they are.

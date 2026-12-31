@@ -202,6 +202,8 @@ export interface Finding {
   omis?: string[];
   /** For a weakly discriminating quotation: how many times it reads in the source. */
   occurrences?: number;
+  /** For a quotation the control cannot decide: why. */
+  raisons?: string[];
 }
 
 export interface VerifyResult {
@@ -220,10 +222,13 @@ export interface VerifyResult {
     citations_ok: number;
     citations_coupe: number;
     citations_faibles: number;
+    /** Found, but the control cannot decide a spelling or a case. */
+    citations_incertaines: number;
     citations_missing: number;
     passages_ok: number;
     passages_coupe: number;
     passages_faibles: number;
+    passages_incertains: number;
     passages_missing: number;
     passages_unchecked: number;
   };

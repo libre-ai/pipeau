@@ -24,20 +24,26 @@ function emptyStats(): VerifyResult["stats"] {
     citations_ok: 0,
     citations_coupe: 0,
     citations_faibles: 0,
+    citations_incertaines: 0,
     citations_missing: 0,
     passages_ok: 0,
     passages_coupe: 0,
     passages_faibles: 0,
+    passages_incertains: 0,
     passages_missing: 0,
     passages_unchecked: 0,
   };
 }
 
 /** How one quotation was found: only the first kind counts as verified. */
-type Found = "verifiee" | "coupee" | "faible" | "absente";
+type Found = "verifiee" | "coupee" | "incertaine" | "faible" | "absente";
 
-const kindOf = (m: QuoteMatch): Found =>
-  !m.found ? "absente" : m.omitted ? "coupee" : m.weak ? "faible" : "verifiee";
+function kindOf(m: QuoteMatch): Found {
+  if (!m.found) return "absente";
+  if (m.omitted) return "coupee";
+  if (m.doubts.length > 0) return "incertaine";
+  return m.weak ? "faible" : "verifiee";
+}
 
 /** What the control knows of one affirmation, before its errors are looked at. */
 interface Seen {
@@ -109,6 +115,20 @@ function cutFinding(
   };
 }
 
+function doubtFinding(
+  kind: "citation" | "passage",
+  where: string,
+  raisons: string[],
+): Finding {
+  return {
+    severity: "warning",
+    code: `${kind}_a_trancher`,
+    where,
+    message: `À lire, le contrôle ne tranche pas : ${raisons.join(" ; ")}.`,
+    raisons,
+  };
+}
+
 /** Exact, but short or repeated: it may prove nothing. */
 function weakFinding(
   kind: "citation" | "passage",
@@ -171,11 +191,14 @@ function checkCitation(
   }
   const kind = kindOf(match);
   if (kind === "coupee") stats.citations_coupe += 1;
+  else if (kind === "incertaine") stats.citations_incertaines += 1;
   else if (kind === "faible") stats.citations_faibles += 1;
   else stats.citations_ok += 1;
   if (match.omitted)
     findings.push(cutFinding("citation", where, match.omitted));
   if (match.weak) findings.push(weakFinding("citation", where, match));
+  if (match.doubts.length > 0)
+    findings.push(doubtFinding("citation", where, match.doubts));
   if (!match.segments.includes(segmentId)) {
     findings.push({
       severity: "warning",
@@ -358,11 +381,14 @@ export function verifyReport(
       const kind = kindOf(match);
       passages.push(kind);
       if (kind === "coupee") stats.passages_coupe += 1;
+      else if (kind === "incertaine") stats.passages_incertains += 1;
       else if (kind === "faible") stats.passages_faibles += 1;
       else stats.passages_ok += 1;
       if (match.omitted)
         findings.push(cutFinding("passage", pw, match.omitted));
       if (match.weak) findings.push(weakFinding("passage", pw, match));
+      if (match.doubts.length > 0)
+        findings.push(doubtFinding("passage", pw, match.doubts));
       retrievedPassages += 1;
     }
 

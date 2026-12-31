@@ -543,3 +543,35 @@ describe("findQuote: no kept rule erases a content character", () => {
     ).toBe(true);
   });
 });
+
+describe("findQuote: what the control cannot decide is left to the reader", () => {
+  const doubts = (text: string, quote: string) => {
+    const m = findQuote(source(text), quote);
+    return m.found ? m.doubts : "introuvable";
+  };
+  const roof = "The team will re-\ncover the roof before the rain.";
+  test("a line-end hyphen read one way (the reviewer's case)", () => {
+    for (const spelling of ["recover", "re-cover"])
+      expect(
+        doubts(roof, `The team will ${spelling} the roof before the rain.`),
+      ).toEqual([
+        "trait d’union de fin de ligne ambigu : « recover » ou « re-cover »",
+      ]);
+  });
+  test("nothing changes when the spelling is certain, or the break is quoted as is", () => {
+    expect(doubts(roof, "The team will re-\ncover the roof")).toEqual([]);
+    const known = `We recover data. ${roof}`;
+    expect(doubts(known, "The team will recover the roof")).toEqual([]);
+    expect(
+      doubts(
+        "La période 2020-\n2021 est close depuis.",
+        "La période 2020-2021 est close",
+      ),
+    ).toEqual([]);
+  });
+  test("a longer first word keeps the tolerance", () => {
+    expect(
+      doubts("A mark is weakly discriminating.", "Weakly discriminating."),
+    ).toEqual([]);
+  });
+});

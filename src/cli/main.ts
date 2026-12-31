@@ -252,6 +252,7 @@ export async function run(argv: string[], io: IO): Promise<number> {
             ...(match.omitted ? { avec_coupe: true, omis: match.omitted } : {}),
             occurrences: match.occurrences,
             peu_discriminante: match.weak,
+            a_trancher: match.doubts,
             a_cheval: match.crossSegment,
             segments: located,
           },
@@ -317,7 +318,7 @@ export async function run(argv: string[], io: IO): Promise<number> {
             (x) => x.etat === "a_lire",
           ))
             io.out(
-              `à lire ${a.where} (${a.id}) : repose sur une citation ou des passages coupés ou peu discriminants, non tenus pour vérifiés.\n`,
+              `à lire ${a.where} (${a.id}) : repose sur une citation ou des passages coupés, peu discriminants ou à trancher, non tenus pour vérifiés.\n`,
             );
           for (const f of result.findings)
             io.out(

@@ -872,3 +872,84 @@ describe("a cut or weak quotation never counts as verified", () => {
     expect(r.statut).toBe("a_lire");
   });
 });
+
+describe("a doubtful quotation is read by a person, never verified", () => {
+  const doc = ingestText(
+    "The rate is reported in Mb per second.\n\nThe team will re-\ncover the roof before the rain.",
+    "r.txt",
+    "text",
+    FIXED_NOW,
+  );
+  test("both counter-examples end « à lire », with their reason", () => {
+    for (const [citation, reason] of [
+      [
+        "The team will recover the roof before the rain.",
+        "trait d’union de fin de ligne ambigu",
+      ],
+    ]) {
+      const r = verifyClaims(
+        {
+          schema: "pipeau.claims.v1",
+          source_sha256: doc.sha256,
+          couverture: {
+            lu: "x",
+            non_lu: [],
+            images_non_lues: 0,
+            mode: "complet",
+          },
+          claims: [
+            {
+              id: "c1",
+              citation: citation as string,
+              segment_id: "s0001",
+              type: "capacite",
+              decision_en_jeu: "d",
+            },
+          ],
+        },
+        doc,
+      );
+      expect(r.statut).toBe("a_lire");
+      expect(r.stats.citations_ok).toBe(0);
+      expect(r.stats.citations_incertaines).toBe(1);
+      expect(
+        r.findings.find((f) => f.code === "citation_a_trancher")?.message,
+      ).toContain(reason as string);
+    }
+  });
+  test("the rendering shows the reason", () => {
+    const report = {
+      schema: "pipeau.report.v2",
+      date: "2026-12-30",
+      objet: "o",
+      decision: "d",
+      langue: "en",
+      source: { sha256: doc.sha256, origine: "r.txt", kind: "text" },
+      pack: "general",
+      couverture: { lu: "x", non_lu: [], images_non_lues: 0, mode: "complet" },
+      affirmations: [
+        {
+          id: "a1",
+          citation: "The team will recover the roof before the rain.",
+          segment_id: "s0002",
+          type: "capacite",
+          decision_en_jeu: "d",
+          soutien: "UNCHECKABLE",
+          drapeaux: [],
+          motif: "m",
+          question: "q",
+          preuves: [],
+          alternative: "a",
+          prochaine_action: "p",
+          reexaminer_si: "r",
+        },
+      ],
+    } as never;
+    const verification = verifyReport(report, doc);
+    expect(verification.statut).toBe("a_lire");
+    for (const render of [renderMarkdown, renderHtml])
+      expect(render(report, { verification })).toContain(
+        "trait d’union de fin de ligne ambigu",
+      );
+  });
+});
