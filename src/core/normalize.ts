@@ -1,10 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Libre AI contributors
 // SPDX-License-Identifier: Apache-2.0
 
-import type { SourceDoc } from "./types.ts";
+import type { Segment, SourceDoc } from "./types.ts";
 
 const QUOTES = /[‘’‚‛′´`ʹʼ]/g;
-const DQUOTES = /[“”„‟«»″]/g;
+const DQUOTES = /[“”„‟«»]/g;
+/** Ligatures and full-width forms: the only compatibility characters that are pure typography. */
+const PRESENTATION = /[\uFB00-\uFB06\uFF01-\uFF5E]/g;
 /** Hyphens and the minus sign; dashes that separate (or give a range) stay apart until matched. */
 const HYPHENS = /[‐‑−]/g;
 const LONG_DASHES = /[‒–—―]/g;
@@ -18,15 +20,37 @@ const OPTIONAL = "\u0001";
 const GLYPH = "\u0002";
 const BRACKETS = `()[]${GLYPH}`;
 
-/** A footnote mark glued to a word, possibly after its punctuation: « euros18 », « document.13 ». */
-const FOOTNOTE =
-  /(?<=\p{Ll}{3}[.,;:!?)\]»”"’']?)\d{1,3}(?![\p{L}\p{N}]|[.,]\d)/gu;
+const BULLET = "•●◦▪‣⁃\\uF0B7";
+/** A bullet is a sign that stands alone or opens a line: « 2•3 » keeps its own. */
+const BULLETS = new RegExp(
+  `(?<=^|\\s)[${BULLET}](?=\\s|$)|^[ \\t]*[${BULLET}]`,
+  "gm",
+);
 
-/** The end of a line that the next one continues as a list item: a model may write « ; » there. */
-const ITEM_END =
-  /(?<=[\p{L}\p{N})\]%’\uE000-\uF8FF])(?=[ \t]*\n[ \t]*[•●◦▪▫■□‣⁃∙\p{Lu}\uE000-\uF8FF])/gu;
+/** Two different unnamed glyphs around a short run of text: how a lost pair of brackets looks. */
+const GLYPH_PAIR =
+  /([\uE000-\uF8FF])(?=\S)([^\n\uE000-\uF8FF]{1,80}?)(?<=\S)(?!\1)([\uE000-\uF8FF])/g;
 
-const BULLETS = /[•●◦▪▫■□‣⁃∙][ \t]*/g;
+/**
+ * Marks where a quotation may write « ; »: the end of a list item. A list is shown by a
+ * bullet on the next line, or by a line ending in « : » with capitalised lines after it.
+ */
+function markItems(text: string): string {
+  const lines = text.split("\n");
+  let listed = false;
+  for (let i = 0; i + 1 < lines.length; i++) {
+    const line = (lines[i] as string).trimEnd();
+    const next = (lines[i + 1] as string).trimStart();
+    if (/:$/.test(line)) listed = true;
+    else if (/[.!?]$/.test(line)) listed = false;
+    const item =
+      new RegExp(`^[${BULLET}]`).test(next) ||
+      (listed && /^\p{Lu}/u.test(next));
+    if (item && /[\p{L}\p{N})\]%’\uE000-\uF8FF]$/u.test(line))
+      lines[i] = `${line}${OPTIONAL};`;
+  }
+  return lines.join("\n");
+}
 
 /** A hyphen that ends a line: the letter before it, the letter or digit after it. */
 const LINE_HYPHEN = /([\p{L}\p{N}])[-‐‑][ \t]*\r?\n\s*(?=([\p{L}\p{N}]))/gu;
@@ -58,31 +82,69 @@ const CUT: Record<LineHyphen, string> = {
   either: `${OPTIONAL}-`,
 };
 
-/** What only a source may leave out, marked before the text is folded. */
-function markSource(text: string): string {
-  return text
-    .replace(FOOTNOTE, (digits) =>
-      [...digits].map((d) => OPTIONAL + d).join(""),
-    )
-    .replace(ITEM_END, `${OPTIONAL};`)
-    .replace(/[\uE000-\uF8FF]/g, `${OPTIONAL}${GLYPH}`);
+const WORDS = /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu;
+
+/** The words a document writes within a line: what tells a compound from a cut word. */
+function vocabulary(segments: Segment[]): Set<string> {
+  const text = segments.map((s) => s.text).join(" \n");
+  return new Set(text.replace(HYPHENS, "-").toLowerCase().match(WORDS) ?? []);
 }
 
-function fold(input: string, hyphen: LineHyphen): string {
-  const clean = input.normalize("NFKC").replace(INVISIBLE, "");
-  return (hyphen === "either" ? markSource(clean) : clean)
-    .replace(/[\uE000-\uF8FF]/g, GLYPH)
+/** The fate of one hyphen that ends a line, between the two halves `left` and `right`. */
+function lineHyphen(
+  left: string,
+  right: string,
+  mode: LineHyphen,
+  words: Set<string> | undefined,
+): string {
+  const compound = words?.has(`${left}-${right}`.toLowerCase()) ?? false;
+  const solid = words?.has(`${left}${right}`.toLowerCase()) ?? false;
+  if (compound !== solid) return compound ? "-" : "";
+  const last = left.slice(-1);
+  // « state-of-|the-art »: a word hyphenated on both sides of the break.
+  if (left.includes("-") && right.includes("-")) return "-";
+  return keptHyphen(last, right.slice(0, 1), left) ? "-" : CUT[mode];
+}
+
+/**
+ * Everything a comparison ignores: canonical accents, ligatures and full-width forms,
+ * invisible characters, bullets, the shape of quotes, dashes and ellipses, a hyphen that only
+ * cuts a word at a line end, and spacing (case is folded by the caller). Superscripts,
+ * fractions, inch marks and digits glued to a word are content and stay.
+ */
+function fold(input: string, mode: LineHyphen, words?: Set<string>): string {
+  const source = mode === "either";
+  const open = source ? OPTIONAL : "";
+  const clean = input
+    .normalize("NFC")
+    .replace(PRESENTATION, (c) => c.normalize("NFKC"))
+    .replace(INVISIBLE, "");
+  return (source ? markItems(clean) : clean)
     .replace(BULLETS, "")
+    .replace(GLYPH_PAIR, `${open}${GLYPH}$2${open}${GLYPH}`)
     .replace(
       LINE_HYPHEN,
-      (_, before: string, after: string, at: number, whole: string) => {
-        const head = whole.slice(Math.max(0, at - 3), at + 1);
-        return before + (keptHyphen(before, after, head) ? "-" : CUT[hyphen]);
+      (match, before: string, _after: string, at: number, whole: string) => {
+        const left = whole.slice(Math.max(0, at - 40), at + 1);
+        const right = whole.slice(at + match.length, at + match.length + 40);
+        return (
+          before +
+          lineHyphen(
+            /[\p{L}\p{N}-]*$/u.exec(left)?.[0] ?? before,
+            /^[\p{L}\p{N}-]*/u.exec(right)?.[0] ?? "",
+            mode,
+            words,
+          )
+        );
       },
     )
     .replace(QUOTES, "'")
     .replace(DQUOTES, " ")
-    .replace(/"/g, " ")
+    .replace(/"/g, (mark: string, at: number, whole: string) => {
+      // After a figure and closing nothing, « " » means inches.
+      const open = whole.slice(0, at).split('"').length % 2 === 0;
+      return /\d/.test(whole[at - 1] ?? "") && !open ? mark : " ";
+    })
     .replace(HYPHENS, "-")
     .replace(LONG_DASHES, DASH)
     .replace(/…/g, "...")
@@ -90,11 +152,20 @@ function fold(input: string, hyphen: LineHyphen): string {
     .trim();
 }
 
-/**
- * Canonical form used to compare a quotation with its source: compatibility
- * normalisation, typographic quotes and dashes folded to ASCII, hyphenation at
- * a line end rejoined, invisible characters dropped, case and spacing folded.
- */
+/** A segment text with its footnote marks declared optional. */
+function withoutNotes(segment: Segment): string {
+  let text = segment.text;
+  for (const [start, length] of [...(segment.appels ?? [])].reverse()) {
+    const digits = [...text.slice(start, start + length)];
+    text =
+      text.slice(0, start) +
+      digits.map((d) => OPTIONAL + d).join("") +
+      text.slice(start + length);
+  }
+  return text;
+}
+
+/** Canonical form used to compare a quotation with its source: see `fold`, and lower case. */
 export function normalizeText(input: string): string {
   return fold(input, "drop").toLowerCase().replaceAll(DASH, "-");
 }
@@ -183,8 +254,9 @@ function join(doc: SourceDoc): Joined {
   let text = "";
   let display = "";
   const optional = new Set<number>();
+  const words = vocabulary(doc.segments);
   for (const seg of doc.segments) {
-    const cased = fold(seg.text, "either");
+    const cased = fold(withoutNotes(seg), "either", words);
     if (cased === "") continue;
     const marked = cased.toLowerCase();
     // A few capitals change length when lowered; show the lowered text then.

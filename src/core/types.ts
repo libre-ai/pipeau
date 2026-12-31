@@ -36,6 +36,11 @@ export interface Segment {
   provenance: Provenance;
   /** Text that a reader would not see (hidden, zero size, white on white, metadata). */
   masque?: boolean;
+  /**
+   * Footnote marks, as [start, length] in `text`: digits the page layout shows small and
+   * raised after a word. A quotation may leave them out.
+   */
+  appels?: [number, number][];
 }
 
 export type SourceKind =

@@ -17,7 +17,8 @@ function pdfString(s: string): string {
 
 /** A small, valid PDF with one text stream per page and an optional information dictionary. */
 export function makePdf(
-  pages: string[][],
+  /** A page is a list of lines, or a content stream of its own. */
+  pages: (string[] | string)[],
   info: Record<string, string> = {},
 ): Uint8Array {
   const objs: string[] = [];
@@ -37,9 +38,12 @@ export function makePdf(
     const pageId = next++;
     const contentId = next++;
     pageIds.push(pageId);
-    const stream = `BT /F1 12 Tf 72 720 Td 14 TL ${lines
-      .map((l) => `(${pdfString(l)}) Tj T*`)
-      .join(" ")} ET`;
+    const stream =
+      typeof lines === "string"
+        ? lines
+        : `BT /F1 12 Tf 72 720 Td 14 TL ${lines
+            .map((l) => `(${pdfString(l)}) Tj T*`)
+            .join(" ")} ET`;
     objs[pageId] =
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${contentId} 0 R >>`;
     objs[contentId] =

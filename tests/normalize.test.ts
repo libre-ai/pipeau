@@ -8,8 +8,10 @@ import {
   quoteFragments,
   tokens,
 } from "../src/core/normalize.ts";
+import { validateSchema } from "../src/core/schemas.ts";
+import { ingestPdf } from "../src/ingest/pdf.ts";
 import { ingestText } from "../src/ingest/text.ts";
-import { FIXED_NOW } from "./helpers.ts";
+import { FIXED_NOW, makePdf } from "./helpers.ts";
 
 const doc = ingestText(
   "# Offre\n\nNotre agent est « totalement autonome » et traite 99 % des cas.\n\nLa mise en pro-\nduction prend une semaine.\n\nTroisième paragraphe sur la sécurité.",
@@ -139,11 +141,6 @@ describe("findQuote: word and number boundaries (#6)", () => {
     );
     expect(m.segments).toEqual(["s0002"]);
   });
-  test("a footnote mark glued to a word does not hide its end", () => {
-    expect(
-      found("Plus de 20 milliards d’euros18 par an.", "20 milliards d’euros"),
-    ).toBe(true);
-  });
 });
 
 describe("findQuote: hyphen at a line end (#7)", () => {
@@ -248,23 +245,37 @@ describe("findQuote: a cut quotation shows what it leaves out (#9)", () => {
 });
 
 describe("findQuote: typography and layout of extracted text (#12)", () => {
-  test("a footnote mark glued to a word may be left out", () => {
-    const text =
-      "Un montant total de plus de 20 milliards d’euros18\nd’investissements par an.";
-    expect(found(text, "20 milliards d’euros d’investissements")).toBe(true);
-    expect(found(text, "20 milliards d’euros18 d’investissements")).toBe(true);
+  test("digits glued to a word are content when nothing shows a footnote mark", () => {
+    expect(
+      found("Covid19 disease is widespread.", "Covid disease is widespread"),
+    ).toBe(false);
     expect(
       found(
-        "Listed in this document.13 Suggested actions.",
-        "in this document. Suggested actions",
+        "Plus de 20 milliards d’euros18 par an.",
+        "20 milliards d’euros par an",
+      ),
+    ).toBe(false);
+    expect(
+      found(
+        "Plus de 20 milliards d’euros18 par an.",
+        "20 milliards d’euros18 par an",
       ),
     ).toBe(true);
-    expect(
-      found("Le modèle GPT4 est utilisé ici.", "Le modèle GPT est utilisé"),
-    ).toBe(false);
-    expect(
-      found("Un budget de 20 millions par an.", "Un budget de millions"),
-    ).toBe(false);
+  });
+  test("a small raised number in a PDF is a footnote mark, and may be left out", async () => {
+    // « euros » then 18 at 7 points, 4 points higher; « Covid19 » and « 10 6 » beside it.
+    const page =
+      "BT /F1 11 Tf 72 720 Td (Plus de 20 milliards d'euros) Tj /F1 7 Tf 4 Ts (18) Tj /F1 11 Tf 0 Ts ( par an.) Tj " +
+      "0 -20 Td (Covid19 disease is widespread in the region.) Tj " +
+      "0 -20 Td (The count reaches 10) Tj /F1 7 Tf 4 Ts (6) Tj /F1 11 Tf 0 Ts ( tokens here.) Tj ET";
+    const pdf = await ingestPdf(makePdf([page]), "n.pdf", FIXED_NOW);
+    const has = (quote: string) => findQuote(pdf, quote).found;
+    expect(validateSchema("pipeau.sourcedoc.v1", pdf)).toEqual([]);
+    expect(pdf.segments.flatMap((s) => s.appels ?? []).length).toBe(1);
+    expect(has("20 milliards d'euros par an")).toBe(true);
+    expect(has("20 milliards d'euros18 par an")).toBe(true);
+    expect(has("Covid disease is widespread")).toBe(false);
+    expect(has("The count reaches 10 tokens")).toBe(false);
   });
   test("the modifier apostrophe is an apostrophe", () => {
     expect(
@@ -392,5 +403,69 @@ describe("findQuote: with a tolerance, close is not found", () => {
         }).approximate,
       ).toBe(false);
     }
+  });
+});
+
+describe("findQuote: what normalisation erases is layout or typography, never content", () => {
+  test("superscripts, fractions and inch marks stay", () => {
+    expect(
+      found("Une salle de 40 m² au total.", "Une salle de 40 m2 au total"),
+    ).toBe(false);
+    expect(
+      found("On compte 10⁶ jetons par jour.", "On compte 106 jetons par jour"),
+    ).toBe(false);
+    expect(found('A 6" pipe is used here.', "A 6 pipe is used here")).toBe(
+      false,
+    );
+    expect(found("A 6″ pipe is used here.", "A 6 pipe is used here")).toBe(
+      false,
+    );
+    expect(
+      found('The "top 10" list is public.', "The top 10 list is public"),
+    ).toBe(true);
+    expect(
+      found("Une ﬁche ＡＢＣ est jointe.", "Une fiche ABC est jointe"),
+    ).toBe(true);
+  });
+  test("a bullet is layout; the same sign between two figures or as a box is not", () => {
+    expect(
+      found("Le produit 2•3 vaut six ici.", "Le produit 23 vaut six ici"),
+    ).toBe(false);
+    expect(
+      found("Réponse : □ oui ■ non à cocher.", "Réponse : oui non à cocher"),
+    ).toBe(false);
+    expect(
+      found(
+        "The list:\n•Encourage the solutions now.",
+        "Encourage the solutions now",
+      ),
+    ).toBe(true);
+  });
+  test("an unnamed glyph is skipped only when it pairs like a bracket", () => {
+    expect(
+      found(
+        "Résultat \uf0fc validé par le comité.",
+        "Résultat validé par le comité",
+      ),
+    ).toBe(false);
+    expect(
+      found(
+        "Résultat \uf0fc validé par le comité.",
+        "Résultat \uf0fc validé par le comité",
+      ),
+    ).toBe(true);
+  });
+  test("a semicolon may stand at the end of a list item, not of any line", () => {
+    expect(
+      found("We met\nJohn at the station.", "We met; John at the station"),
+    ).toBe(false);
+  });
+  test("the document says which hyphen at a line end is part of the word", () => {
+    const compound = "A real-world test. Another real-\nworld test follows.";
+    expect(found(compound, "Another realworld test follows")).toBe(false);
+    expect(found(compound, "Another real-world test follows")).toBe(true);
+    const cut = "The dataset is large. The data-\nset is public.";
+    expect(found(cut, "The data-set is public")).toBe(false);
+    expect(found(cut, "The dataset is public")).toBe(true);
   });
 });

@@ -15,7 +15,12 @@ export interface AddOptions {
   role?: SegmentRole;
   provenance?: Provenance;
   masque?: boolean;
+  /** `text` wraps each of its footnote marks in NOTE characters. */
+  appels?: boolean;
 }
+
+/** Surrounds a footnote mark in a text handed to the builder. */
+export const NOTE = "\u0001";
 
 export interface BuildInput {
   kind: SourceKind;
@@ -37,10 +42,19 @@ export class DocBuilder {
     locator: Locator,
     options: AddOptions = {},
   ): Segment | undefined {
-    const clean = text
+    let clean = text
       .replace(/[ \t]+/g, " ")
       .replace(/\s*\n\s*/g, "\n")
       .trim();
+    const appels: [number, number][] = [];
+    if (options.appels === true) {
+      const parts = clean.split(NOTE);
+      clean = "";
+      for (const [i, part] of parts.entries()) {
+        if (i % 2 === 1) appels.push([clean.length, part.length]);
+        clean += part;
+      }
+    }
     if (clean === "") return undefined;
     const segment: Segment = {
       id: `s${String(this.segments.length + 1).padStart(4, "0")}`,
@@ -50,6 +64,7 @@ export class DocBuilder {
       provenance: options.provenance ?? "extrait",
     };
     if (options.masque === true) segment.masque = true;
+    if (appels.length > 0) segment.appels = appels;
     this.segments.push(segment);
     return segment;
   }

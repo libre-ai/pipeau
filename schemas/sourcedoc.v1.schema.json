@@ -44,7 +44,16 @@
             "enum": ["corps", "titre", "note", "alt", "legende", "donnee_graphique", "commentaire", "reference", "metadonnee"]
           },
           "provenance": { "enum": ["extrait", "lu_par_modele"] },
-          "masque": { "type": "boolean" }
+          "masque": { "type": "boolean" },
+          "appels": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 1 }],
+              "items": false,
+              "minItems": 2
+            }
+          }
         }
       }
     }
