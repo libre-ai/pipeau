@@ -178,7 +178,7 @@ Les étiquettes du lot A n'ont jamais été relues par un humain. Les vingt-quat
 
 ## Après correction du contrôle de citation (2026-12-30)
 
-Corrections des tickets [#6](https://github.com/libre-ai/pipeau/issues/6), [#7](https://github.com/libre-ai/pipeau/issues/7), [#8](https://github.com/libre-ai/pipeau/issues/8), [#9](https://github.com/libre-ai/pipeau/issues/9) et [#12](https://github.com/libre-ai/pipeau/issues/12), puis deux reprises après une relecture indépendante de la [pull request 14](https://github.com/libre-ai/pipeau/pull/14). Aucune session de modèle n'a été relancée : on repasse les 38 textes enregistrés par `findQuote`, avec les trois PDF aux empreintes du fichier de résultats.
+Corrections des tickets [#6](https://github.com/libre-ai/pipeau/issues/6), [#7](https://github.com/libre-ai/pipeau/issues/7), [#8](https://github.com/libre-ai/pipeau/issues/8), [#9](https://github.com/libre-ai/pipeau/issues/9) et [#12](https://github.com/libre-ai/pipeau/issues/12), puis trois reprises après une relecture indépendante de la [pull request 14](https://github.com/libre-ai/pipeau/pull/14). Aucune session de modèle n'a été relancée : on repasse les 38 textes enregistrés par `findQuote`, avec les trois PDF aux empreintes du fichier de résultats.
 
 ```sh
 bun scripts/measure-lot.ts <dossier contenant R1.pdf, R2.pdf, R3.pdf>
@@ -192,7 +192,7 @@ bun scripts/measure-lot.ts <dossier contenant R1.pdf, R2.pdf, R3.pdf>
 | Refus justifiés (18 textes étiquetés « infidèles ») | 18 | 18 |
 | Citations infidèles acceptées | 0 | **0** |
 
-Les 16 textes à tort désormais retrouvés le sont tous comme « vérifiés » (ni coupe, ni marque).
+Des 16 textes à tort désormais retrouvés, 12 sont « vérifiés » et 4 « à lire » : trois « non-systematic(ally) » coupés en fin de ligne, et un « If » cité pour « if ». Le critère compte les refus : un texte « à lire » n'est pas un refus, et n'est pas non plus vérifié.
 
 Les quatre textes à tort encore refusés :
 
@@ -203,13 +203,15 @@ Les quatre textes à tort encore refusés :
 
 | Cas | Réponse | Compté comme |
 | --- | --- | --- |
-| Citation continue exacte, cinq mots ou plus, une seule occurrence | trouvée | **vérifiée** |
+| Citation continue exacte, cinq mots ou plus, une seule occurrence, rien à trancher | trouvée | **vérifiée** |
 | Fragments séparés par « […] », dans l'ordre | trouvée, le texte omis est affiché | avec coupe, à lire |
+| Trait d'union de fin de ligne ambigu, lu d'une seule façon | trouvée, la raison est affichée | à trancher |
+| Première lettre de casse différente, premier mot de trois lettres au plus ou avec un chiffre | trouvée, la raison est affichée | à trancher |
 | Moins de cinq mots, ou plusieurs occurrences | trouvée, le nombre d'occurrences est affiché | peu discriminante |
 | Proche, avec `--tolerance` | non trouvée, « approchée » : passage le plus proche et écart | introuvable (erreur) |
 | Fragment de mot, de mot composé ou de nombre | non trouvée | introuvable (erreur) |
 
-Seule la première ligne compte comme citation vérifiée. Une affirmation dont la citation n'est pas vérifiée, ou dont aucun passage de preuve ne l'est alors qu'elle en a, est **à lire**. Un rapport qui en contient une n'est pas « accepté » : son verdict est « À LIRE » (`verify` rend le code 3, ni 0 ni 1), et le rendu le dit sur chaque affirmation concernée. Conséquence : un passage court et exact, par exemple une ligne de tableau citée sans ses en-têtes, ne suffit pas.
+Seule la première ligne compte comme citation vérifiée. Les états d'une citation sont : vérifiée, avec coupe, à trancher, peu discriminante, introuvable ; quand plusieurs s'appliquent, elle est comptée dans le premier de cet ordre : avec coupe, à trancher, peu discriminante, et toutes les raisons sont affichées. Les états d'une affirmation sont : vérifiée, à lire, refusée ; ceux d'un rapport : accepté, à lire, rejeté. Une affirmation dont la citation n'est pas vérifiée, ou dont aucun passage de preuve ne l'est alors qu'elle en a, est **à lire**. Un rapport qui en contient une n'est pas « accepté » : son verdict est « À LIRE » (`verify` rend le code 3, ni 0 ni 1), et le rendu le dit sur chaque affirmation concernée. Conséquence : un passage court et exact, par exemple une ligne de tableau citée sans ses en-têtes, ne suffit pas.
 
 **Seuil de la marque.** Part des extraits de *n* mots des trois PDF présents plus d'une fois dans leur document (même script) :
 
@@ -231,7 +233,7 @@ Liste complète. Critère : aucune règle n'efface un caractère de contenu.
 | Ligatures et formes pleine chasse | « ﬁche » vaut « fiche » |
 | Trait d'union conditionnel, espace de largeur nulle, gluon de mots, marque d'ordre des octets | invisibles à la lecture |
 | Espaces et retours à la ligne | deux lignes d'un PDF valent une phrase |
-| Première lettre de la citation, et de chaque fragment après une coupe | « le service » vaut « Le service » ; non si la lettre suivante est une capitale (« MW », « US ») |
+| Première lettre de la citation, et de chaque fragment après une coupe | « le service » retrouve « Le service » ; jamais si la lettre suivante est une capitale (« MW », « US ») ; « à trancher » si le premier mot a trois lettres au plus ou un chiffre (« mb », « Mb ») |
 | Forme des apostrophes | « l’IA » vaut « l'IA » |
 | Forme des guillemets, espace intérieure des « » | « “top 10” » vaut « "top 10" » ; « top 10 » sans guillemets ne vaut pas |
 | Guillemets qui entourent toute la citation | ceux de qui cite, pas ceux de la source |
@@ -239,12 +241,13 @@ Liste complète. Critère : aucune règle n'efface un caractère de contenu.
 | Puce en tête de ligne | « ● Encourage » vaut « Encourage » |
 | Deux glyphes illisibles de codes voisins en paire | parenthèses d'une police sans table : « (C2PA) » ou « C2PA » |
 | Appel de note, reconnu à la composition du PDF (petit, surélevé, collé à un mot) | « euros¹⁸ » peut être cité « euros » |
-| Trait d'union de fin de ligne, quand il coupe un mot | « confiden-/tialité » vaut « confidentialité » |
+| Trait d'union de fin de ligne, quand il coupe un mot | « confiden-/tialité » retrouve « confidentialité » : vérifié si le document écrit ce mot ailleurs, « à trancher » sinon |
 | « ; » ajouté par la citation à la fin d'un élément de liste (ajout toléré, rien n'est effacé) | « Speed up; Accelerate » pour deux lignes d'une liste |
 
-Trois règles reposent sur une inférence, et peuvent donc se tromper sur un document donné :
+**Trait d'union de fin de ligne.** La graphie est certaine quand le document écrit ailleurs une seule des deux formes en cours de ligne, ou quand l'orthographe la fixe (chiffre, capitale après une minuscule, même voyelle des deux côtés d'un long premier élément, mot déjà composé de part et d'autre). Sinon les deux graphies sont retrouvées, « à trancher », sauf si la citation reproduit la coupure de ligne.
 
-- **trait d'union de fin de ligne** : quand ni le document ni l'orthographe ne tranchent entre césure et mot composé, les deux graphies sont acceptées ; dans le cas d'un mot composé, un caractère de contenu est alors effacé. C'est la seule exception connue au critère ;
+Deux règles reposent encore sur une inférence, et peuvent se tromper sur un document donné sans que rien ne le signale :
+
 - **appel de note** : un exposant écrit petit et surélevé après un mot d'au moins trois lettres (« mètres² » composé ainsi) serait pris pour un appel ;
 - **glyphes illisibles** : ils sont supposés être des parenthèses parce que leurs codes se suivent.
 
@@ -266,7 +269,9 @@ Les 166 refus restants ont été classés un par un par programme : 133 commence
 
 Non mesurées sur le lot :
 
-- une première lettre qui distingue deux unités (« Mb » et « mb ») peut différer en tête de citation ;
+- au-delà de trois lettres, la casse de la première lettre est tolérée sans signalement ;
+- une graphie tenue pour certaine parce que le document l'écrit ailleurs (« recover ») peut ne pas être celle du mot coupé (« re-cover ») ;
+- l'élision compte comme un mot : « L'outil » cité pour « l'outil » est « à trancher » ;
 - des titres en capitales doivent être cités en capitales ; une citation recomposée en minuscules est refusée ;
 - un document ingéré avant cette version ne porte pas ses appels de note : il faut le réingérer ;
 - le contrôle ne regarde pas ce qui précède ou suit la citation : une citation vérifiée peut taire la phrase qui la nie.
