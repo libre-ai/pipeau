@@ -8,7 +8,6 @@
 
       "!coverage",
       "!fixtures",
-      "!evals/runs",
       "!adapters",
       "!docs/archive",
       "!examples/*.html",

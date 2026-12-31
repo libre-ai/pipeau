@@ -1,8 +1,6 @@
 node_modules/
 coverage/
 *.tgz
-evals/runs/*
-!evals/runs/.gitkeep
 .pipeau/
 bin/pipeau-bin*
 dist/
