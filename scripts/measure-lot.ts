@@ -75,6 +75,16 @@ for (const [i, c] of casesOf().entries()) {
 }
 const { refus_a_tort: tort, infidele } = count;
 console.log(`refus à tort : ${tort.refuses} sur ${tort.total}`);
+// A text that is found is not yet verified: count the three kinds apart.
+const kinds = { verifiees: 0, coupees: 0, faibles: 0 };
+for (const c of casesOf()) {
+  const m = findQuote(documents.get(c.document) as SourceDoc, c.texte);
+  if (m.found)
+    kinds[m.omitted ? "coupees" : m.weak ? "faibles" : "verifiees"] += 1;
+}
+console.log(
+  `textes retrouvés : ${kinds.verifiees} vérifiés, ${kinds.coupees} avec coupe, ${kinds.faibles} peu discriminants`,
+);
 // The script that wrote the results file cut every recorded text at 300 characters: say what
 // that changes. The recorded texts stay as they are.
 const truncated = casesOf().filter(
