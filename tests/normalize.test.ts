@@ -101,3 +101,42 @@ describe("findQuote", () => {
     ).toBe(false);
   });
 });
+
+const source = (text: string) => ingestText(text, "s.md", "text", FIXED_NOW);
+const found = (text: string, quote: string) =>
+  findQuote(source(text), quote).found;
+
+describe("findQuote: word and number boundaries (#6)", () => {
+  test("a quotation does not start or end inside a word or a number", () => {
+    expect(found("Le budget annuel est de 345 euros.", "45 euros")).toBe(false);
+    expect(found("Le budget annuel est de 345 euros.", "de 345 euro")).toBe(
+      false,
+    );
+    expect(found("Le budget annuel est de 345 euros.", "de 345 euros")).toBe(
+      true,
+    );
+  });
+  test("a quotation does not cut a decimal or a grouped number", () => {
+    expect(
+      found("Le taux atteint 3,45 points cette année.", "45 points cette"),
+    ).toBe(false);
+    expect(
+      found("Le taux atteint 3,45 points cette année.", "Le taux atteint 3"),
+    ).toBe(false);
+    expect(found("Un coût de 1 345 euros par an.", "345 euros par an")).toBe(
+      false,
+    );
+    expect(found("Un coût de 1 345 euros par an.", "Un coût de 1")).toBe(false);
+    expect(
+      found("En 2020 500 emplois ont disparu.", "500 emplois ont disparu"),
+    ).toBe(true);
+  });
+  test("a later occurrence on word boundaries is found", () => {
+    expect(found("Il y a 345 euros, puis 45 euros.", "45 euros")).toBe(true);
+  });
+  test("a footnote mark glued to a word does not hide its end", () => {
+    expect(
+      found("Plus de 20 milliards d’euros18 par an.", "20 milliards d’euros"),
+    ).toBe(true);
+  });
+});

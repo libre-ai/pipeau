@@ -86,6 +86,48 @@ function segmentsAt(j: Joined, from: number, to: number): string[] {
   return j.starts.filter((s) => s.from < to && s.to > from).map((s) => s.id);
 }
 
+const WORD = /[\p{L}\p{N}]/u;
+const isWord = (c: string | undefined) => c !== undefined && WORD.test(c);
+
+/** A footnote mark glued to a word by the PDF text layer: « euros18 ». */
+const GLUED_NOTE = /^\d{1,3}(?![\p{L}\p{N}])/u;
+
+/** The match [from, to) neither starts nor ends inside a word or a number. */
+function onBoundaries(text: string, from: number, to: number): boolean {
+  const before = text.slice(Math.max(0, from - 5), from);
+  const after = text.slice(to, to + 5);
+  if (isWord(text[from])) {
+    if (isWord(text[from - 1])) return false;
+    // « 3,45 » and « 1 345 » are one number each; « 2020 500 » are two.
+    if (/^\d/.test(text.slice(from)) && /\d[.,]$/.test(before)) return false;
+    if (
+      /^\d{3}(?!\d)/.test(text.slice(from, from + 4)) &&
+      /(?<![\d.,])\d{1,3} $/.test(before)
+    )
+      return false;
+  }
+  if (isWord(text[to - 1])) {
+    const note = /\p{Ll}{3}$/u.test(text.slice(to - 3, to));
+    if (isWord(text[to]) && !(note && GLUED_NOTE.test(after))) return false;
+    if (/\d$/.test(text.slice(to - 1, to))) {
+      if (/^[.,]\d/.test(after)) return false;
+      const group = /(?<![\d.,])\d{1,3}$/.test(
+        text.slice(Math.max(0, to - 5), to),
+      );
+      if (group && /^ \d{3}(?!\d)/.test(after)) return false;
+    }
+  }
+  return true;
+}
+
+/** Start of the first occurrence of `fragment` at or after `cursor` that lies on boundaries. */
+function locate(text: string, fragment: string, cursor: number): number {
+  let at = text.indexOf(fragment, cursor);
+  while (at >= 0 && !onBoundaries(text, at, at + fragment.length))
+    at = text.indexOf(fragment, at + 1);
+  return at;
+}
+
 /** Longest common subsequence length over token arrays. */
 function lcs(a: string[], b: string[]): number {
   const prev = new Array<number>(b.length + 1).fill(0);
@@ -120,7 +162,7 @@ export function findQuote(
   let crossSegment = false;
   let exact = true;
   for (const fragment of fragments) {
-    const at = joined.text.indexOf(fragment, cursor);
+    const at = locate(joined.text, fragment, cursor);
     if (at < 0) {
       exact = false;
       break;
