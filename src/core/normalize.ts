@@ -4,14 +4,17 @@
 import type { Segment, SourceDoc } from "./types.ts";
 
 const QUOTES = /[‘’‚‛′´`ʹʼ]/g;
-const DQUOTES = /[“”„‟«»]/g;
+const DQUOTES = /[“”„‟]/g;
+/** French quotation marks, with the space that goes inside them. */
+const GUILLEMETS = /«\s*|\s*»/g;
 /** Ligatures and full-width forms: the only compatibility characters that are pure typography. */
 const PRESENTATION = /[\uFB00-\uFB06\uFF01-\uFF5E]/g;
 /** Hyphens and the minus sign; dashes that separate (or give a range) stay apart until matched. */
 const HYPHENS = /[‐‑−]/g;
 const LONG_DASHES = /[‒–—―]/g;
 const DASH = "―";
-const INVISIBLE = /­|​|‌|‍|⁠|﻿/g;
+/** Soft hyphen, zero-width space, word joiner, byte order mark. Joiners are part of words. */
+const INVISIBLE = /\u00AD|\u200B|\u2060|\uFEFF/g;
 
 /** Marks, in a text being folded, that the next character may be left out of a quotation. */
 const OPTIONAL = "\u0001";
@@ -21,13 +24,18 @@ const GLYPH = "\u0002";
 const BRACKETS = `()[]${GLYPH}`;
 
 const BULLET = "•●◦▪‣⁃\\uF0B7";
-/** A bullet is a sign that stands alone or opens a line: « 2•3 » keeps its own. */
-const BULLETS = new RegExp(
-  `(?<=^|\\s)[${BULLET}](?=\\s|$)|^[ \\t]*[${BULLET}]`,
+/** In a source, a bullet is layout when it opens a line; inside one, it is a sign. */
+const SOURCE_BULLETS = new RegExp(`^[ \\t]*[${BULLET}]`, "gm");
+/** A quotation that runs a list inline writes its bullets after « : » or « ; ». */
+const QUOTE_BULLETS = new RegExp(
+  `^[ \\t]*[${BULLET}]|(?<=[:;]\\s*)[${BULLET}](?=\\s|$)`,
   "gm",
 );
 
-/** Two different unnamed glyphs around a short run of text: how a lost pair of brackets looks. */
+/**
+ * Two neighbouring unnamed glyphs around a short run of text: how a lost pair of brackets
+ * looks. Two unrelated codes are two signs, and stay.
+ */
 const GLYPH_PAIR =
   /([\uE000-\uF8FF])(?=\S)([^\n\uE000-\uF8FF]{1,80}?)(?<=\S)(?!\1)([\uE000-\uF8FF])/g;
 
@@ -108,9 +116,9 @@ function lineHyphen(
 
 /**
  * Everything a comparison ignores: canonical accents, ligatures and full-width forms,
- * invisible characters, bullets, the shape of quotes, dashes and ellipses, a hyphen that only
- * cuts a word at a line end, and spacing (case is folded by the caller). Superscripts,
- * fractions, inch marks and digits glued to a word are content and stay.
+ * invisible characters, bullets that open a line, the shape of quotation marks, dashes and
+ * ellipses, a hyphen that only cuts a word at a line end, and spacing. Case, superscripts,
+ * fractions, quotation marks and digits glued to a word are content and stay.
  */
 function fold(input: string, mode: LineHyphen, words?: Set<string>): string {
   const source = mode === "either";
@@ -120,8 +128,12 @@ function fold(input: string, mode: LineHyphen, words?: Set<string>): string {
     .replace(PRESENTATION, (c) => c.normalize("NFKC"))
     .replace(INVISIBLE, "");
   return (source ? markItems(clean) : clean)
-    .replace(BULLETS, "")
-    .replace(GLYPH_PAIR, `${open}${GLYPH}$2${open}${GLYPH}`)
+    .replace(source ? SOURCE_BULLETS : QUOTE_BULLETS, "")
+    .replace(GLYPH_PAIR, (pair, from: string, inner: string, to: string) =>
+      to.charCodeAt(0) - from.charCodeAt(0) === 1
+        ? `${open}${GLYPH}${inner}${open}${GLYPH}`
+        : pair,
+    )
     .replace(
       LINE_HYPHEN,
       (match, before: string, _after: string, at: number, whole: string) => {
@@ -139,12 +151,8 @@ function fold(input: string, mode: LineHyphen, words?: Set<string>): string {
       },
     )
     .replace(QUOTES, "'")
-    .replace(DQUOTES, " ")
-    .replace(/"/g, (mark: string, at: number, whole: string) => {
-      // After a figure and closing nothing, « " » means inches.
-      const open = whole.slice(0, at).split('"').length % 2 === 0;
-      return /\d/.test(whole[at - 1] ?? "") && !open ? mark : " ";
-    })
+    .replace(GUILLEMETS, '"')
+    .replace(DQUOTES, '"')
     .replace(HYPHENS, "-")
     .replace(LONG_DASHES, DASH)
     .replace(/…/g, "...")
@@ -215,7 +223,12 @@ function needles(quote: string): string[][] {
   return quote
     .split(ELISION)
     .map((f) => {
-      const readings = [fold(f, "drop"), fold(f, "keep")];
+      const whole = [fold(f, "drop"), fold(f, "keep")];
+      // Marks around the whole quotation are the quoter's, not the source's.
+      const readings = [
+        ...whole,
+        ...whole.flatMap((r) => /^"([^"]+)"$/.exec(r)?.[1] ?? []),
+      ];
       const flipped = readings.map(otherInitial).filter((r) => r !== undefined);
       return [...new Set([...readings, ...flipped])];
     })

@@ -23,7 +23,7 @@ const doc = ingestText(
 describe("normalizeText", () => {
   test("folds typography, case, spacing and hyphenation", () => {
     expect(normalizeText("  L’agent   « Autonome »  – prêt ")).toBe(
-      "l'agent autonome - prêt",
+      'l\'agent "autonome" - prêt',
     );
     expect(normalizeText("mise en pro-\nduction")).toBe("mise en production");
     expect(normalizeText("a​b­c")).toBe("abc");
@@ -422,7 +422,7 @@ describe("findQuote: what normalisation erases is layout or typography, never co
     );
     expect(
       found('The "top 10" list is public.', "The top 10 list is public"),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       found("Une ﬁche ＡＢＣ est jointe.", "Une fiche ABC est jointe"),
     ).toBe(true);
@@ -494,5 +494,52 @@ describe("findQuote: case is content, except the first letter of a quotation", (
     const text = "Le service, hébergé à Lyon, chiffre les fichiers du client.";
     expect(found(text, "le service […] Chiffre les fichiers")).toBe(true);
     expect(found(text, "le service […] chiffre Les fichiers")).toBe(false);
+  });
+});
+
+describe("findQuote: no kept rule erases a content character", () => {
+  test("quotation marks change shape only", () => {
+    const text = "Le système est « sécurisé » selon l’éditeur.";
+    expect(found(text, 'Le système est "sécurisé" selon l’éditeur')).toBe(true);
+    expect(found(text, "Le système est “sécurisé” selon l’éditeur")).toBe(true);
+    expect(found(text, "Le système est sécurisé selon l’éditeur")).toBe(false);
+  });
+  test("quotation marks around a whole quotation belong to whoever quotes", () => {
+    expect(
+      found(
+        "Le produit est garanti deux ans.",
+        "« Le produit est garanti deux ans »",
+      ),
+    ).toBe(true);
+  });
+  test("a joiner is a character of its word", () => {
+    expect(
+      found("Le mot می\u200cخواهم figure ici.", "Le mot میخواهم figure ici"),
+    ).toBe(false);
+  });
+  test("a bullet sign inside a line stays", () => {
+    expect(
+      found("Le couple vaut 3 • 4 en tout.", "Le couple vaut 3 4 en tout"),
+    ).toBe(false);
+    expect(
+      found("Le couple vaut 3 • 4 en tout.", "Le couple vaut 3 • 4 en tout"),
+    ).toBe(true);
+    expect(
+      found(
+        "Companies should:\n● Encourage policy solutions.",
+        "Companies should: ● Encourage policy solutions",
+      ),
+    ).toBe(true);
+  });
+  test("only two neighbouring glyphs read as brackets", () => {
+    expect(
+      found(
+        "Essai \uf0fc réussi \uf0fb selon le banc.",
+        "Essai réussi selon le banc",
+      ),
+    ).toBe(false);
+    expect(
+      found("Norme \ue081C2PA\ue082 citée ici.", "Norme C2PA citée ici"),
+    ).toBe(true);
   });
 });
