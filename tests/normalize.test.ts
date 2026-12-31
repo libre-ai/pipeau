@@ -196,3 +196,44 @@ describe("findQuote: minimum length (#8)", () => {
     expect(findQuote(md, "« zéro hallucination »").found).toBe(true);
   });
 });
+
+describe("findQuote: what an elision may leave out (#9)", () => {
+  test("a negation cannot be cut out", () => {
+    const fr = "Le service ne garantit pas la confidentialité des données.";
+    const quote = "Le service […] garantit […] la confidentialité des données";
+    expect(found(fr, quote)).toBe(false);
+    expect(
+      findQuote(source(fr), quote, { tolerance: { threshold: 0.85 } }).found,
+    ).toBe(false);
+    expect(
+      found(
+        "The tool does not store your data.",
+        "The tool does […] store your data",
+      ),
+    ).toBe(false);
+    expect(
+      found(
+        "The tool doesn’t store your data.",
+        "The tool does […] store your data",
+      ),
+    ).toBe(false);
+    expect(
+      found("L’outil n’envoie aucune donnée.", "L’outil […] envoie […] donnée"),
+    ).toBe(false);
+  });
+  test("a cut has a bounded length", () => {
+    const long = `Le service chiffre les fichiers. ${"Une autre phrase sans rapport ici. ".repeat(12)}La clé reste chez le client.`;
+    expect(found(long, "Le service chiffre […] chez le client")).toBe(false);
+  });
+  test("a short cut without negation passes, at a later occurrence if need be", () => {
+    const text =
+      "Le service ne chiffre pas les journaux. Le service, hébergé à Lyon, chiffre les fichiers.";
+    expect(found(text, "Le service […] chiffre les fichiers")).toBe(true);
+    expect(
+      found(
+        "La non-discrimination, en droit, est un principe établi.",
+        "La non-discrimination […] est un principe",
+      ),
+    ).toBe(true);
+  });
+});

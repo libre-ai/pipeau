@@ -211,6 +211,38 @@ function locate(
   return best;
 }
 
+/** The most characters one « […] » may stand for. */
+export const MAX_CUT = 300;
+
+const NEGATION =
+  /(?<!\p{L})(ne|pas|jamais|aucune?|rien|sans|non(?!-)|ni|not|no|never|without|nor|neither|cannot|none|nothing)(?!\p{L})|(?<!\p{L})n'(?=\p{L})|n't(?!\p{L})|^'t(?!\p{L})/u;
+
+/** A negation left out would turn the sentence round; a long cut joins unrelated text. */
+function mayCut(omitted: string): boolean {
+  return omitted.length <= MAX_CUT && !NEGATION.test(omitted);
+}
+
+/** Matches of the fragments, in order, with acceptable cuts between them. */
+function place(
+  j: Joined,
+  fragments: string[][],
+  cursor: number,
+  first: boolean,
+): { from: number; to: number }[] | undefined {
+  const [readings, ...rest] = fragments;
+  if (!readings) return [];
+  let at = cursor;
+  while (true) {
+    const match = locate(j, readings, at);
+    // A later match only makes the omitted text longer.
+    if (!match || (!first && !mayCut(j.text.slice(cursor, match.from))))
+      return undefined;
+    const next = place(j, rest, match.to, false);
+    if (next) return [match, ...next];
+    at = match.from + 1;
+  }
+}
+
 /** Longest common subsequence length over token arrays. */
 function lcs(a: string[], b: string[]): number {
   const prev = new Array<number>(b.length + 1).fill(0);
@@ -263,22 +295,15 @@ export function findQuote(
   if (fragments.length === 0 || tooShort(doc, quote)) return NO_MATCH;
   const joined = join(doc);
 
-  let cursor = 0;
-  const hit = new Set<string>();
-  let crossSegment = false;
-  let exact = true;
-  for (const readings of fragments) {
-    const match = locate(joined, readings, cursor);
-    if (!match) {
-      exact = false;
-      break;
+  const matches = place(joined, fragments, 0, true);
+  if (matches) {
+    const hit = new Set<string>();
+    let crossSegment = false;
+    for (const match of matches) {
+      const segs = segmentsAt(joined, match.from, match.to);
+      for (const s of segs) hit.add(s);
+      if (segs.length > 1) crossSegment = true;
     }
-    const segs = segmentsAt(joined, match.from, match.to);
-    for (const s of segs) hit.add(s);
-    if (segs.length > 1) crossSegment = true;
-    cursor = match.to;
-  }
-  if (exact) {
     return {
       found: true,
       segments: [...hit],
@@ -287,7 +312,8 @@ export function findQuote(
       approximate: false,
     };
   }
-  if (!options.tolerance) return NO_MATCH;
+  // Token matching would step over what a cut may not: an elided quotation is exact only.
+  if (!options.tolerance || fragments.length > 1) return NO_MATCH;
   return fuzzy(
     doc,
     quoteFragments(quote).join(" "),
