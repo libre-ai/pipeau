@@ -55,7 +55,7 @@ Sans `pipeau` dans le PATH, remplacer `pipeau` par `bun <clone>/bin/pipeau.ts`. 
 
 Ce qu'il fait :
 
-- Il retrouve chaque citation du rapport dans la source, mot pour mot après normalisation de la typographie, des espaces et de la mise en page (césures, puces, appels de note), sur des mots et des nombres entiers. Une citation absente, de moins de trois mots (sauf deux mots longs, un titre ou une ligne entière) ou dont une coupe « […] » retire une négation : rapport refusé.
+- Il retrouve chaque citation du rapport dans la source, mot pour mot, en n'effaçant que la [typographie et la mise en page](docs/evaluation.md#ce-quune-comparaison-efface), sur des mots, des mots composés et des nombres entiers. Une citation absente : rapport refusé. Une citation coupée par « […] » est acceptée et marquée, avec le texte omis ; une citation courte ou répétée est marquée « peu discriminante ».
 - Il retrouve chaque passage de preuve qui porte un `source_id` dans la pièce ingérée correspondante (`--evidence`). Un passage absent : rapport refusé.
 - Il refuse un `CONTRADICTED` sans au moins un passage ainsi retrouvé, et toute accusation (`CONTRADICTED` ou drapeau) posée sur un segment que le modèle a lu lui-même (image).
 - Il refuse un rapport qui porte sur une autre version de la source (empreinte SHA-256).
@@ -79,7 +79,7 @@ Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 si
 `pipeau eval run` exécute des contrôles déterministes (étiquettes lisibles, rapports corrompus refusés, faux positifs, attaques). Deux mesures avec modèle existent, toutes deux sur des étiquettes **provisoires, posées par un agent, jamais relues par un humain** :
 
 - 2026-12-09, Claude Code, un essai : 8 rapports acceptés sur 8, 19 verdicts sur 24 conformes aux étiquettes.
-- 2026-12-30, Pi, deux modèles, trois essais avec et sans le contrôle, lot A et trois documents publics réels. Sans contrôle, un modèle a rendu 16 citations infidèles sur documents réels (14 dans une seule session) ; l'autre n'en a rendu aucune ; privé du contrôle, il a cherché ses citations par ses propres scripts. Sur le lot A, aucun effet. Plus d'un refus du contrôle sur deux visait un texte bien présent dans le PDF (appels de note, césures, apostrophes) ; après correction, 3 de ces 20 refus restent, sur des textes coupés à 300 caractères dans le fichier de résultats.
+- 2026-12-30, Pi, deux modèles, trois essais avec et sans le contrôle, lot A et trois documents publics réels. Sans contrôle, un modèle a rendu 16 citations infidèles sur documents réels (14 dans une seule session) ; l'autre n'en a rendu aucune ; privé du contrôle, il a cherché ses citations par ses propres scripts. Sur le lot A, aucun effet. Plus d'un refus du contrôle sur deux visait un texte bien présent dans le PDF (appels de note, césures, apostrophes) ; après correction, 4 de ces 20 refus restent : 3 textes que la mesure avait coupés à 300 caractères, et un texte arrêté au milieu d'un mot composé.
 
 [Protocole, journal d'installation et résultats](docs/evaluation.md)
 
@@ -87,7 +87,7 @@ Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 si
 
 Pipeau est gardé si, sur le [lot de référence](docs/evaluation.md#mesure-de-la-thèse--résultats-2026-12-30) (38 refus relus), après corrections, les refus à tort sont au plus 5 sur 38  
 et aucune citation infidèle du lot n'est acceptée ; sinon le dépôt est supprimé ([#10](https://github.com/libre-ai/pipeau/issues/10)).  
-Mesure après correction : [3 et 0](docs/evaluation.md#après-correction-du-contrôle-de-citation-2026-12-30), rejouée par le projet sur ses propres étiquettes.  
+Mesure après correction : [4 et 0](docs/evaluation.md#après-correction-du-contrôle-de-citation-2026-12-30), rejouée par le projet sur ses propres étiquettes.  
 Les étiquettes du lot, posées par un agent, doivent d'abord être relues par le propriétaire ([#13](https://github.com/libre-ai/pipeau/issues/13)).
 
 ## Documentation

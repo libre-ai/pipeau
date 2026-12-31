@@ -75,7 +75,8 @@ for (const [i, c] of casesOf().entries()) {
 }
 const { refus_a_tort: tort, infidele } = count;
 console.log(`refus à tort : ${tort.refuses} sur ${tort.total}`);
-// Some recorded texts stop at 300 characters, often inside a word: say what that changes.
+// The script that wrote the results file cut every recorded text at 300 characters: say what
+// that changes. The recorded texts stay as they are.
 const truncated = casesOf().filter(
   (c) =>
     c.texte.length === 300 &&
@@ -94,9 +95,7 @@ console.log(
 );
 
 // Witnesses, per shape: windows of whole words of a segment. An elided witness leaves four words
-// out; the ones whose omitted words hold a negation are counted apart, a refusal there is meant.
-const NEGATION =
-  /(?<!\p{L})(ne|pas|jamais|aucune?|sans|non|ni|not|no|never|without|nor|cannot|none)(?!\p{L})|(?<!\p{L})n[’'ʼ]|n[’'ʼ]t(?!\p{L})/iu;
+// out. A refusal is expected only where a window starts or ends inside a compound word.
 const shapes = new Map<string, { total: number; refuses: number }>();
 function witness(shape: string, doc: SourceDoc, quote: string): void {
   const c = shapes.get(shape) ?? { total: 0, refuses: 0 };
@@ -121,9 +120,7 @@ for (const doc of documents.values()) {
         witness(shape, doc, cut(i, i + n));
       }
       if (i + 12 > words.length) continue;
-      const shape = NEGATION.test(cut(i + 4, i + 8))
-        ? "extraits coupés, négation omise"
-        : "extraits coupés, sans négation omise";
+      const shape = "extraits coupés";
       witness(shape, doc, `${cut(i, i + 4)} […] ${cut(i + 8, i + 12)}`);
     }
   }
