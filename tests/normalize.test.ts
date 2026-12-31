@@ -177,26 +177,27 @@ describe("findQuote: hyphen at a line end (#7)", () => {
   });
 });
 
-describe("findQuote: minimum length (#8)", () => {
-  const text =
-    "# Zéro hallucination\n\nCe service ne garantit pas la disponibilité.\n\nContact : la direction.";
-  const md = ingestText(text, "c.md", "markdown", FIXED_NOW);
-  test("a word, or two short ones, is not a quotation", () => {
-    expect(findQuote(md, "la").found).toBe(false);
-    expect(findQuote(md, "la direction").found).toBe(false);
-    expect(findQuote(md, "la […] direction").found).toBe(false);
-    expect(
-      findQuote(md, "la direction", { tolerance: { threshold: 0.85 } }).found,
-    ).toBe(false);
+describe("findQuote: a short quotation is found, and marked as proving little (#8)", () => {
+  const md = ingestText(
+    "# Zéro hallucination\n\nThe parties agree. AI systems are listed. AI systems are not certified by any of the parties involved here.",
+    "c.md",
+    "markdown",
+    FIXED_NOW,
+  );
+  const seen = (quote: string) => {
+    const m = findQuote(md, quote);
+    return [m.found, m.occurrences, m.weak];
+  };
+  test("an exact quotation of one or two words is not refused", () => {
+    expect(seen("the parties")).toEqual([true, 2, true]);
+    expect(seen("AI systems")).toEqual([true, 2, true]);
+    expect(seen("Zéro hallucination")).toEqual([true, 1, true]);
+    expect(seen("certified")).toEqual([true, 1, true]);
   });
-  test("three words are, and so are two long ones", () => {
-    expect(findQuote(md, "ne garantit pas").found).toBe(true);
-    expect(findQuote(md, "la disponibilité").found).toBe(true);
-    expect(findQuote(md, "disponibilité").found).toBe(false);
-  });
-  test("a shorter title or line quoted whole is one", () => {
-    expect(findQuote(md, "Zéro hallucination").found).toBe(true);
-    expect(findQuote(md, "« zéro hallucination »").found).toBe(true);
+  test("five words that read once are not marked", () => {
+    expect(seen("are not certified by any")).toEqual([true, 1, false]);
+    expect(seen("absent")).toEqual([false, 0, false]);
+    expect(seen("…")).toEqual([false, 0, false]);
   });
 });
 

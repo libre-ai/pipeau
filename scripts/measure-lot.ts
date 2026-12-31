@@ -130,3 +130,28 @@ for (const doc of documents.values()) {
 }
 for (const [shape, c] of shapes)
   console.log(`témoins, ${shape} : ${c.refuses} refusés sur ${c.total}`);
+
+// How discriminating an excerpt of n words is: the share found more than once in its document.
+for (let n = 1; n <= 10; n++) {
+  let total = 0;
+  let repeated = 0;
+  for (const doc of documents.values()) {
+    for (const segment of doc.segments) {
+      const words = [...segment.text.matchAll(/\S+/g)];
+      for (let i = 0; i + n <= words.length; i += 11) {
+        const last = words[i + n - 1] as RegExpMatchArray;
+        const quote = segment.text.slice(
+          words[i]?.index,
+          (last.index ?? 0) + last[0].length,
+        );
+        const m = findQuote(doc, quote);
+        if (!m.found) continue;
+        total += 1;
+        if (m.occurrences > 1) repeated += 1;
+      }
+    }
+  }
+  console.log(
+    `extraits de ${n} mot(s) présents plus d’une fois : ${repeated} sur ${total} (${((100 * repeated) / total).toFixed(1)} %)`,
+  );
+}

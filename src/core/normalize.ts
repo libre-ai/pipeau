@@ -139,6 +139,10 @@ export interface QuoteMatch {
   score: number;
   /** Close but not there: only with a tolerance, and never `found`. */
   approximate: boolean;
+  /** Non-overlapping places where the quotation reads; 0 when not found. */
+  occurrences: number;
+  /** Short or repeated: found, but weak as proof. */
+  weak: boolean;
   /**
    * For a quotation cut with « […] »: the text left out between each two fragments. It is
    * found fragment by fragment, and is not a continuous quotation.
@@ -160,6 +164,8 @@ const NO_MATCH: QuoteMatch = {
   crossSegment: false,
   score: 0,
   approximate: false,
+  occurrences: 0,
+  weak: false,
 };
 
 interface Joined {
@@ -362,26 +368,20 @@ export interface FindOptions {
 }
 
 /**
- * A quotation is three words, or two that carry twelve letters or digits (« contre-exemple »).
- * A shorter one must be a whole segment: a title, a line of a slide.
+ * Below this many words a quotation is marked weakly discriminating: it may well be exact and
+ * prove nothing. Measured on the reference documents (docs/evaluation.md).
  */
-export const MIN_WORDS = 3;
-export const MIN_PAIR_LENGTH = 12;
+export const WEAK_WORDS = 5;
 
-function tooShort(doc: SourceDoc, quote: string): boolean {
-  // A hyphen at a line end separates words here, as it does for the segment below.
-  const words = tokens(
-    needles(quote)
-      .map((readings) => readings.at(-1))
-      .join(" "),
-  );
-  if (words.length >= MIN_WORDS) return false;
-  if (words.length === 2 && words.join("").length >= MIN_PAIR_LENGTH)
-    return false;
-  const whole = words.join(" ");
-  return !doc.segments.some(
-    (s) => tokens(fold(s.text, "keep")).join(" ") === whole,
-  );
+/** How many times, without overlap, the quotation can be read in the document. */
+function occurrencesOf(j: Joined, fragments: string[][]): number {
+  let count = 0;
+  let next = chain(j, fragments, 0);
+  while (next) {
+    count += 1;
+    next = chain(j, fragments, (next.at(-1) as Span).to);
+  }
+  return count;
 }
 
 /** The text of [from, to) as a reader is shown it. */
@@ -403,7 +403,12 @@ export function findQuote(
   options: FindOptions = {},
 ): QuoteMatch {
   const fragments = needles(quote);
-  if (fragments.length === 0 || tooShort(doc, quote)) return NO_MATCH;
+  // Punctuation alone quotes nothing.
+  if (
+    fragments.length === 0 ||
+    tokens(quoteFragments(quote).join(" ")).length === 0
+  )
+    return NO_MATCH;
   const joined = join(doc);
 
   const matches = place(joined, fragments);
@@ -415,8 +420,15 @@ export function findQuote(
       for (const s of segs) hit.add(s);
       if (segs.length > 1) crossSegment = true;
     }
+    const occurrences = occurrencesOf(joined, fragments);
+    // A hyphen at a line end separates words for this count.
+    const words = tokens(
+      fragments.map((readings) => readings.at(-1)).join(" "),
+    );
     return {
       found: true,
+      occurrences,
+      weak: words.length < WEAK_WORDS || occurrences > 1,
       segments: [...hit],
       crossSegment,
       score: 1,

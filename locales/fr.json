@@ -47,6 +47,7 @@
     "masque": "[masqué]",
     "coupe": "avec coupe",
     "omis": "Texte omis",
+    "faible": "peu discriminante",
     "pied": "Ce rapport qualifie des affirmations sur pièces. Il n'attribue aucune intention et ne décide ni d'un achat, ni d'un déploiement, ni d'une publication."
   }
 }

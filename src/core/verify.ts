@@ -63,6 +63,24 @@ function cutFinding(
   };
 }
 
+/** Exact, but short or repeated: it may prove nothing. */
+function weakFinding(
+  kind: "citation" | "passage",
+  where: string,
+  { occurrences }: QuoteMatch,
+): Finding {
+  return {
+    severity: "warning",
+    code:
+      kind === "citation"
+        ? "citation_peu_discriminante"
+        : "passage_peu_discriminant",
+    where,
+    message: `Retrouvé, mais peu discriminant (court ou répété) : ${occurrences} occurrence(s) dans la source.`,
+    occurrences,
+  };
+}
+
 /** Check one quotation against the segment it names, then against the whole document. */
 function checkCitation(
   source: SourceDoc,
@@ -108,6 +126,7 @@ function checkCitation(
   stats.citations_ok += 1;
   if (match.omitted)
     findings.push(cutFinding("citation", where, match.omitted));
+  if (match.weak) findings.push(weakFinding("citation", where, match));
   if (!match.segments.includes(segmentId)) {
     findings.push({
       severity: "warning",
@@ -282,6 +301,7 @@ export function verifyReport(
       stats.passages_ok += 1;
       if (match.omitted)
         findings.push(cutFinding("passage", pw, match.omitted));
+      if (match.weak) findings.push(weakFinding("passage", pw, match));
       verifiedPassages += 1;
     }
 

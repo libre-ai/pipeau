@@ -60,6 +60,16 @@ function omittedAt(v: VerifyResult | undefined, where: string): string[] {
   return v?.findings.find((f) => f.where === where && f.omis)?.omis ?? [];
 }
 
+/** « , peu discriminante, 3 occurrence(s) », or nothing. */
+function weakMark(v: VerifyResult | undefined, where: string): string {
+  const n = v?.findings.find(
+    (f) => f.where === where && f.occurrences !== undefined,
+  )?.occurrences;
+  return n === undefined
+    ? ""
+    : `, ${fr.mentions.faible}, ${n} occurrence${n > 1 ? "s" : ""}`;
+}
+
 function omittedLine(
   omis: string[],
   mask: (t: string) => string,
@@ -125,7 +135,7 @@ export function renderMarkdown(
   }
   for (const [i, a] of report.affirmations.entries()) {
     out.push("", `## ${i + 1}. ${fr.types[a.type]} · ${soutienLabel(a)}`, "");
-    const cut = isCut(a.citation) ? `, ${fr.mentions.coupe}` : "";
+    const cut = `${isCut(a.citation) ? `, ${fr.mentions.coupe}` : ""}${weakMark(options.verification, `/affirmations/${i}`)}`;
     out.push(
       `**${fr.titres.dit}** (${whereOf(a, options.source)}${cut}) : « ${mask(a.citation)} »`,
       "",
@@ -145,7 +155,8 @@ export function renderMarkdown(
     if (a.preuves.length > 0) {
       out.push(`${fr.titres.pieces} :`);
       for (const [j, p] of a.preuves.entries()) {
-        const mark = isCut(p.passage) ? `, ${fr.mentions.coupe}` : "";
+        const at = `/affirmations/${i}/preuves/${j}`;
+        const mark = `${isCut(p.passage) ? `, ${fr.mentions.coupe}` : ""}${weakMark(options.verification, at)}`;
         out.push(
           `- ${mask(p.source)}${p.niveau ? ` (${p.niveau})` : ""}${mark} : « ${mask(p.passage)} » — limite : ${mask(p.limite)}`,
         );
@@ -212,7 +223,8 @@ export function renderHtml(
     .map((a, i) => {
       const proofs = a.preuves
         .map((p, j) => {
-          const mark = isCut(p.passage) ? `, ${fr.mentions.coupe}` : "";
+          const at = `/affirmations/${i}/preuves/${j}`;
+          const mark = `${isCut(p.passage) ? `, ${fr.mentions.coupe}` : ""}${weakMark(options.verification, at)}`;
           const left = omittedLine(
             omittedAt(options.verification, `/affirmations/${i}/preuves/${j}`),
             (t) => mask(t),
@@ -221,7 +233,7 @@ export function renderHtml(
         })
         .join("");
       return `<section class="card"><h2>${i + 1}. ${esc(fr.types[a.type])} · <span class="${a.soutien}">${esc(soutienLabel(a))}</span></h2>
-<p><strong>${fr.titres.dit}</strong> <span class="meta">(${esc(whereOf(a, options.source))}${isCut(a.citation) ? `, ${fr.mentions.coupe}` : ""})</span></p><blockquote>${mask(a.citation)}</blockquote>${cutNote(omittedAt(options.verification, `/affirmations/${i}`), mask)}
+<p><strong>${fr.titres.dit}</strong> <span class="meta">(${esc(whereOf(a, options.source))}${isCut(a.citation) ? `, ${fr.mentions.coupe}` : ""}${weakMark(options.verification, `/affirmations/${i}`)})</span></p><blockquote>${mask(a.citation)}</blockquote>${cutNote(omittedAt(options.verification, `/affirmations/${i}`), mask)}
 ${a.drapeaux.length > 0 ? `<p>${a.drapeaux.map((d) => `<span class="tag">${esc(fr.drapeaux[d])}</span>`).join("")}</p>` : ""}
 <p><strong>${fr.titres.etabli}.</strong> ${mask(a.motif)}</p>${proofs ? `<ul>${proofs}</ul>` : ""}
 <p><strong>${fr.titres.ouvert}.</strong> ${mask(a.alternative)}</p>

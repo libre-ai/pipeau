@@ -195,6 +195,8 @@ export interface Finding {
   message: string;
   /** For a cut quotation: the source text left out between its fragments. */
   omis?: string[];
+  /** For a weakly discriminating quotation: how many times it reads in the source. */
+  occurrences?: number;
 }
 
 export interface VerifyResult {

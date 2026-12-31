@@ -724,6 +724,22 @@ describe("a cut quotation is never shown as continuous", () => {
         "only",
       ]);
   });
+  test("a short passage is accepted and marked in the report", () => {
+    const short = structuredClone(report) as {
+      affirmations: { citation: string; preuves: { passage: string }[] }[];
+    };
+    const claim = short.affirmations[0] as (typeof short.affirmations)[number];
+    claim.citation = "trained personnel";
+    (claim.preuves[0] as { passage: string }).passage = "trained personnel";
+    const r = verifyReport(short as never, doc);
+    expect(r.ok).toBe(true);
+    expect(codes(r as never)).toContain("citation_peu_discriminante");
+    expect(codes(r as never)).toContain("passage_peu_discriminant");
+    for (const render of [renderMarkdown, renderHtml])
+      expect(render(short as never, { verification: r })).toContain(
+        "peu discriminante, 1 occurrence",
+      );
+  });
   test("both renderings mark it and show the omitted text", () => {
     for (const render of [renderMarkdown, renderHtml]) {
       const out = render(report, { verification });
