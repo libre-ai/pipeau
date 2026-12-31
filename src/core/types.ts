@@ -193,6 +193,8 @@ export interface Finding {
   code: string;
   where: string;
   message: string;
+  /** For a cut quotation: the source text left out between its fragments. */
+  omis?: string[];
 }
 
 export interface VerifyResult {

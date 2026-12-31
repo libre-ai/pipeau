@@ -48,6 +48,21 @@ function nearness(match: QuoteMatch): string {
   return `Passage le plus proche (${match.segments.join(", ")}, similarité ${match.score.toFixed(2)}) : « ${match.closest?.passage} » ; mots de la source omis : ${words(match.closest?.extra)} ; mots absents de la source : ${words(match.closest?.missing)}.`;
 }
 
+/** A cut quotation passes, but the reader is told what stood between its fragments. */
+function cutFinding(
+  kind: "citation" | "passage",
+  where: string,
+  omis: string[],
+): Finding {
+  return {
+    severity: "warning",
+    code: `${kind}_avec_coupe`,
+    where,
+    message: `Avec coupe, à lire : texte omis : ${omis.map((t) => `« ${t} »`).join(" ; ")}.`,
+    omis,
+  };
+}
+
 /** Check one quotation against the segment it names, then against the whole document. */
 function checkCitation(
   source: SourceDoc,
@@ -91,6 +106,8 @@ function checkCitation(
     return;
   }
   stats.citations_ok += 1;
+  if (match.omitted)
+    findings.push(cutFinding("citation", where, match.omitted));
   if (!match.segments.includes(segmentId)) {
     findings.push({
       severity: "warning",
@@ -263,6 +280,8 @@ export function verifyReport(
         continue;
       }
       stats.passages_ok += 1;
+      if (match.omitted)
+        findings.push(cutFinding("passage", pw, match.omitted));
       verifiedPassages += 1;
     }
 

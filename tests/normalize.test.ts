@@ -200,44 +200,49 @@ describe("findQuote: minimum length (#8)", () => {
   });
 });
 
-describe("findQuote: what an elision may leave out (#9)", () => {
-  test("a negation cannot be cut out", () => {
-    const fr = "Le service ne garantit pas la confidentialité des données.";
-    const quote = "Le service […] garantit […] la confidentialité des données";
-    expect(found(fr, quote)).toBe(false);
+describe("findQuote: a cut quotation shows what it leaves out (#9)", () => {
+  const cut = (text: string, quote: string) => {
+    const m = findQuote(source(text), quote);
+    return m.found ? m.omitted : "introuvable";
+  };
+  test("whatever the omitted words are, they are handed to the reader", () => {
     expect(
-      findQuote(source(fr), quote, { tolerance: { threshold: 0.85 } }).found,
-    ).toBe(false);
-    expect(
-      found(
-        "The tool does not store your data.",
-        "The tool does […] store your data",
+      cut(
+        "Le service ne garantit pas la confidentialité des données.",
+        "Le service […] garantit […] la confidentialité des données",
       ),
-    ).toBe(false);
+    ).toEqual(["ne", "pas"]);
     expect(
-      found(
-        "The tool doesn’t store your data.",
-        "The tool does […] store your data",
+      cut(
+        "The policy applies only to trained personnel.",
+        "The policy applies […] to trained personnel",
       ),
-    ).toBe(false);
+    ).toEqual(["only"]);
     expect(
-      found("L’outil n’envoie aucune donnée.", "L’outil […] envoie […] donnée"),
-    ).toBe(false);
+      cut(
+        "Le chiffrement couvre tout, sauf les Journaux d’Accès, en transit.",
+        "Le chiffrement couvre tout […] en transit",
+      ),
+    ).toEqual([", sauf les Journaux d'Accès,"]);
   });
-  test("a cut has a bounded length", () => {
+  test("there is no size bound, and the shortest reading is shown", () => {
     const long = `Le service chiffre les fichiers. ${"Une autre phrase sans rapport ici. ".repeat(12)}La clé reste chez le client.`;
-    expect(found(long, "Le service chiffre […] chez le client")).toBe(false);
-  });
-  test("a short cut without negation passes, at a later occurrence if need be", () => {
-    const text =
-      "Le service ne chiffre pas les journaux. Le service, hébergé à Lyon, chiffre les fichiers.";
-    expect(found(text, "Le service […] chiffre les fichiers")).toBe(true);
     expect(
-      found(
-        "La non-discrimination, en droit, est un principe établi.",
-        "La non-discrimination […] est un principe",
+      cut(long, "Le service chiffre […] chez le client")?.[0]?.length,
+    ).toBeGreaterThan(300);
+    expect(
+      cut(
+        "Le service est lent. Rien. Le service, hébergé à Lyon, chiffre les fichiers.",
+        "Le service […] chiffre les fichiers",
       ),
-    ).toBe(true);
+    ).toEqual([", hébergé à Lyon,"]);
+  });
+  test("fragments stay in order and exact; a continuous quotation has nothing omitted", () => {
+    const text = "Le service chiffre les fichiers chez le client.";
+    expect(cut(text, "chez le client […] Le service chiffre")).toBe(
+      "introuvable",
+    );
+    expect(cut(text, "Le service chiffre les fichiers")).toBeUndefined();
   });
 });
 

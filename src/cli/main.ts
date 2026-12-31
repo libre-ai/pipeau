@@ -247,6 +247,7 @@ export async function run(argv: string[], io: IO): Promise<number> {
                   },
                 }
               : {}),
+            ...(match.omitted ? { avec_coupe: true, omis: match.omitted } : {}),
             a_cheval: match.crossSegment,
             segments: located,
           },

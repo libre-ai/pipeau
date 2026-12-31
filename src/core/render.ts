@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import fr from "../../locales/fr.json";
+import { quoteFragments } from "./normalize.ts";
 import type {
   Affirmation,
   Locator,
@@ -49,6 +50,22 @@ function applyMask(
     if (m !== "") out = out.split(m).join(fr.mentions.masque);
   }
   return out;
+}
+
+/** A quotation with « […] » is marked wherever it appears: it is not a continuous one. */
+const isCut = (quote: string): boolean => quoteFragments(quote).length > 1;
+
+/** What the control found between the fragments of the quotation at `where`. */
+function omittedAt(v: VerifyResult | undefined, where: string): string[] {
+  return v?.findings.find((f) => f.where === where && f.omis)?.omis ?? [];
+}
+
+function omittedLine(
+  omis: string[],
+  mask: (t: string) => string,
+): string | undefined {
+  if (omis.length === 0) return undefined;
+  return `${fr.mentions.omis} : ${omis.map((t) => `« ${mask(t)} »`).join(" ; ")}`;
 }
 
 function whereOf(a: Affirmation, source?: SourceDoc): string {
@@ -103,15 +120,21 @@ export function renderMarkdown(
   for (const [i, a] of report.affirmations.entries()) {
     const flags = a.drapeaux.map((d) => fr.drapeaux[d]).join(", ") || "—";
     out.push(
-      `| ${i + 1} | ${mask(a.citation).replace(/\|/g, "\\|").slice(0, 110)} | ${soutienLabel(a)} | ${flags} |`,
+      `| ${i + 1} | ${isCut(a.citation) ? `(${fr.mentions.coupe}) ` : ""}${mask(a.citation).replace(/\|/g, "\\|").slice(0, 110)} | ${soutienLabel(a)} | ${flags} |`,
     );
   }
   for (const [i, a] of report.affirmations.entries()) {
     out.push("", `## ${i + 1}. ${fr.types[a.type]} · ${soutienLabel(a)}`, "");
+    const cut = isCut(a.citation) ? `, ${fr.mentions.coupe}` : "";
     out.push(
-      `**${fr.titres.dit}** (${whereOf(a, options.source)}) : « ${mask(a.citation)} »`,
+      `**${fr.titres.dit}** (${whereOf(a, options.source)}${cut}) : « ${mask(a.citation)} »`,
       "",
     );
+    const omitted = omittedLine(
+      omittedAt(options.verification, `/affirmations/${i}`),
+      mask,
+    );
+    if (omitted) out.push(omitted, "");
     if (a.drapeaux.length > 0) {
       out.push(
         `**Points d'attention** : ${a.drapeaux.map((d) => fr.drapeaux[d]).join(", ")}.`,
@@ -121,10 +144,16 @@ export function renderMarkdown(
     out.push(`**${fr.titres.etabli}.** ${mask(a.motif)}`, "");
     if (a.preuves.length > 0) {
       out.push(`${fr.titres.pieces} :`);
-      for (const p of a.preuves) {
+      for (const [j, p] of a.preuves.entries()) {
+        const mark = isCut(p.passage) ? `, ${fr.mentions.coupe}` : "";
         out.push(
-          `- ${mask(p.source)}${p.niveau ? ` (${p.niveau})` : ""} : « ${mask(p.passage)} » — limite : ${mask(p.limite)}`,
+          `- ${mask(p.source)}${p.niveau ? ` (${p.niveau})` : ""}${mark} : « ${mask(p.passage)} » — limite : ${mask(p.limite)}`,
         );
+        const left = omittedLine(
+          omittedAt(options.verification, `/affirmations/${i}/preuves/${j}`),
+          mask,
+        );
+        if (left) out.push(`  ${left}`);
       }
       out.push("");
     }
@@ -159,6 +188,12 @@ p{margin:.4rem 0}.meta{color:var(--mut)}table{border-collapse:collapse;width:100
 footer{margin-top:2rem;color:var(--mut);font-size:.9rem}
 `;
 
+/** `mask` already escapes, so the line is safe to place in the page. */
+function cutNote(omis: string[], mask: (t: string) => string): string {
+  const line = omittedLine(omis, mask);
+  return line ? `<p class="meta">${line}</p>` : "";
+}
+
 /** Self-contained HTML: no script, no external resource, a Content-Security-Policy that forbids both. */
 export function renderHtml(
   report: Report,
@@ -170,19 +205,23 @@ export function renderHtml(
   const rows = report.affirmations
     .map(
       (a, i) =>
-        `<tr><td>${i + 1}</td><td>${mask(a.citation).slice(0, 160)}</td><td class="${a.soutien}">${esc(soutienLabel(a))}</td><td>${esc(a.drapeaux.map((d) => fr.drapeaux[d]).join(", ") || "—")}</td></tr>`,
+        `<tr><td>${i + 1}</td><td>${isCut(a.citation) ? `(${fr.mentions.coupe}) ` : ""}${mask(a.citation).slice(0, 160)}</td><td class="${a.soutien}">${esc(soutienLabel(a))}</td><td>${esc(a.drapeaux.map((d) => fr.drapeaux[d]).join(", ") || "—")}</td></tr>`,
     )
     .join("");
   const cards = report.affirmations
     .map((a, i) => {
       const proofs = a.preuves
-        .map(
-          (p) =>
-            `<li>${mask(p.source)}${p.niveau ? ` (${esc(p.niveau)})` : ""} : <q>${mask(p.passage)}</q> — limite : ${mask(p.limite)}</li>`,
-        )
+        .map((p, j) => {
+          const mark = isCut(p.passage) ? `, ${fr.mentions.coupe}` : "";
+          const left = omittedLine(
+            omittedAt(options.verification, `/affirmations/${i}/preuves/${j}`),
+            (t) => mask(t),
+          );
+          return `<li>${mask(p.source)}${p.niveau ? ` (${esc(p.niveau)})` : ""}${mark} : <q>${mask(p.passage)}</q> — limite : ${mask(p.limite)}${left ? `<br>${left}` : ""}</li>`;
+        })
         .join("");
       return `<section class="card"><h2>${i + 1}. ${esc(fr.types[a.type])} · <span class="${a.soutien}">${esc(soutienLabel(a))}</span></h2>
-<p><strong>${fr.titres.dit}</strong> <span class="meta">(${esc(whereOf(a, options.source))})</span></p><blockquote>${mask(a.citation)}</blockquote>
+<p><strong>${fr.titres.dit}</strong> <span class="meta">(${esc(whereOf(a, options.source))}${isCut(a.citation) ? `, ${fr.mentions.coupe}` : ""})</span></p><blockquote>${mask(a.citation)}</blockquote>${cutNote(omittedAt(options.verification, `/affirmations/${i}`), mask)}
 ${a.drapeaux.length > 0 ? `<p>${a.drapeaux.map((d) => `<span class="tag">${esc(fr.drapeaux[d])}</span>`).join("")}</p>` : ""}
 <p><strong>${fr.titres.etabli}.</strong> ${mask(a.motif)}</p>${proofs ? `<ul>${proofs}</ul>` : ""}
 <p><strong>${fr.titres.ouvert}.</strong> ${mask(a.alternative)}</p>

@@ -139,6 +139,11 @@ export interface QuoteMatch {
   score: number;
   /** Close but not there: only with a tolerance, and never `found`. */
   approximate: boolean;
+  /**
+   * For a quotation cut with « […] »: the text left out between each two fragments. It is
+   * found fragment by fragment, and is not a continuous quotation.
+   */
+  omitted?: string[];
   /** The closest passage of an approximate match, and how the quotation differs from it. */
   closest?: {
     passage: string;
@@ -293,36 +298,39 @@ function locate(
   return best;
 }
 
-/** The most characters one « […] » may stand for. */
-export const MAX_CUT = 300;
+type Span = { from: number; to: number };
 
-const NEGATION =
-  /(?<!\p{L})(ne|pas|jamais|aucune?|rien|sans|non(?!-)|ni|not|no|never|without|nor|neither|cannot|none|nothing)(?!\p{L})|(?<!\p{L})n'(?=\p{L})|n't(?!\p{L})|^'t(?!\p{L})/u;
-
-/** A negation left out would turn the sentence round; a long cut joins unrelated text. */
-function mayCut(omitted: string): boolean {
-  return omitted.length <= MAX_CUT && !NEGATION.test(omitted);
-}
-
-/** Matches of the fragments, in order, with acceptable cuts between them. */
-function place(
+/** Each fragment at its earliest place after the previous one. */
+function chain(
   j: Joined,
   fragments: string[][],
   cursor: number,
-  first: boolean,
-): { from: number; to: number }[] | undefined {
-  const [readings, ...rest] = fragments;
-  if (!readings) return [];
+): Span[] | undefined {
+  const spans: Span[] = [];
   let at = cursor;
-  while (true) {
+  for (const readings of fragments) {
     const match = locate(j, readings, at);
-    // A later match only makes the omitted text longer.
-    if (!match || (!first && !mayCut(j.text.slice(cursor, match.from))))
-      return undefined;
-    const next = place(j, rest, match.to, false);
-    if (next) return [match, ...next];
-    at = match.from + 1;
+    if (!match) return undefined;
+    spans.push(match);
+    at = match.to;
   }
+  return spans;
+}
+
+const stretch = (spans: Span[]) =>
+  (spans.at(-1)?.to ?? 0) - (spans[0]?.from ?? 0);
+
+/** The placement, fragments in order, that leaves the least text between them. */
+function place(j: Joined, fragments: string[][]): Span[] | undefined {
+  let best: Span[] | undefined;
+  let next = chain(j, fragments, 0);
+  // Once a start finds no chain, no later one can.
+  while (next) {
+    if (!best || stretch(next) < stretch(best)) best = next;
+    if (fragments.length === 1) break;
+    next = chain(j, fragments, (next[0] as Span).from + 1);
+  }
+  return best;
 }
 
 /** Positions, in each array, of one longest common subsequence. */
@@ -398,7 +406,7 @@ export function findQuote(
   if (fragments.length === 0 || tooShort(doc, quote)) return NO_MATCH;
   const joined = join(doc);
 
-  const matches = place(joined, fragments, 0, true);
+  const matches = place(joined, fragments);
   if (matches) {
     const hit = new Set<string>();
     let crossSegment = false;
@@ -413,6 +421,13 @@ export function findQuote(
       crossSegment,
       score: 1,
       approximate: false,
+      ...(matches.length > 1
+        ? {
+            omitted: matches
+              .slice(1)
+              .map((m, i) => shown(joined, matches[i]?.to ?? 0, m.from)),
+          }
+        : {}),
     };
   }
   if (!options.tolerance || fragments.length > 1) return NO_MATCH;

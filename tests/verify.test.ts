@@ -672,3 +672,67 @@ describe("tolerance and a dropped negation", () => {
       expect(codes(r as never)).toContain(code);
   });
 });
+
+describe("a cut quotation is never shown as continuous", () => {
+  const doc = ingestText(
+    "The policy applies only to trained personnel of the company.",
+    "p.txt",
+    "text",
+    FIXED_NOW,
+  );
+  const quote = "The policy applies […] to trained personnel";
+  const report = {
+    schema: "pipeau.report.v2",
+    date: "2026-12-30",
+    objet: "o",
+    decision: "d",
+    langue: "en",
+    source: { sha256: doc.sha256, origine: "p.txt", kind: "text" },
+    pack: "general",
+    couverture: { lu: "x", non_lu: [], images_non_lues: 0, mode: "complet" },
+    affirmations: [
+      {
+        id: "a1",
+        citation: quote,
+        segment_id: "s0001",
+        type: "capacite",
+        decision_en_jeu: "d",
+        soutien: "SUPPORTED",
+        drapeaux: [],
+        motif: "m",
+        preuves: [
+          {
+            source: "s",
+            source_id: doc.id,
+            passage: quote,
+            nature: "documentaire",
+            origine: "o",
+            limite: "l",
+          },
+        ],
+        alternative: "a",
+        prochaine_action: "p",
+        reexaminer_si: "r",
+      },
+    ],
+  } as never;
+  const verification = verifyReport(report, doc);
+  test("verify accepts it and says what was left out", () => {
+    expect(verification.ok).toBe(true);
+    for (const code of ["citation_avec_coupe", "passage_avec_coupe"])
+      expect(verification.findings.find((f) => f.code === code)?.omis).toEqual([
+        "only",
+      ]);
+  });
+  test("both renderings mark it and show the omitted text", () => {
+    for (const render of [renderMarkdown, renderHtml]) {
+      const out = render(report, { verification });
+      expect(out.match(/avec coupe/g)?.length).toBeGreaterThanOrEqual(3);
+      expect(out).toContain("only");
+      expect(render(report)).toContain("avec coupe");
+    }
+    expect(
+      renderMarkdown(report, { verification, masquer: ["only"] }),
+    ).not.toContain("only");
+  });
+});

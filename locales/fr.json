@@ -45,6 +45,8 @@
     "images": "image(s) non lue(s)",
     "mode_questions": "Mode questions seules : aucune recherche de pièce n'a pu être menée.",
     "masque": "[masqué]",
+    "coupe": "avec coupe",
+    "omis": "Texte omis",
     "pied": "Ce rapport qualifie des affirmations sur pièces. Il n'attribue aucune intention et ne décide ni d'un achat, ni d'un déploiement, ni d'une publication."
   }
 }
