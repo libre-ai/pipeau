@@ -2,6 +2,7 @@
 
 ## Non publié
 
+- Contrôle de citation ([#15](https://github.com/libre-ai/pipeau/issues/15)) : « peu discriminante » désigne une citation répétée ou d’un seul mot, et non plus une citation de moins de cinq mots ; une coupe qui n’omet que de la mise en page (rien, ou des points de conduite) ne rend plus « à lire ».
 - Contrôle de citation : mots, mots composés et nombres entiers ; la casse est comparée, sauf la première lettre ; un trait d'union de fin de ligne ambigu, ou la casse d'un premier mot court ou avec chiffre, rendent la citation « à lire » avec la raison ; `verify` compte à part les citations vérifiées, avec coupe et peu discriminantes, et rend « À LIRE » (code 3) quand une affirmation ne repose que sur les deux dernières ; `--tolerance` montre le passage le plus proche sans jamais le compter comme trouvé ; seuls la typographie et la mise en page sont effacées ; les appels de note d'un PDF sont reconnus à la composition (champ `appels` du SourceDoc) ([mesure](docs/evaluation.md)).
 - Le profil `libre-ia` ne déclare plus de rattachement : la commande `evidence` qu'il appelait n'est plus disponible. `pipeau profile attach` reste pour les profils qui en déclarent.
 

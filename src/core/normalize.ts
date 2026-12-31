@@ -247,13 +247,14 @@ export interface QuoteMatch {
   approximate: boolean;
   /** Non-overlapping places where the quotation reads; 0 when not found. */
   occurrences: number;
-  /** Short or repeated: found, but weak as proof. */
+  /** Repeated, or a single word: found, but weak as proof. */
   weak: boolean;
   /** What the control cannot decide about a found quotation, in words: it is then to be read. */
   doubts: string[];
   /**
    * For a quotation cut with « […] »: the text left out between each two fragments. It is
-   * found fragment by fragment, and is not a continuous quotation.
+   * found fragment by fragment, and is not a continuous quotation. Absent when no cut leaves
+   * out anything but layout.
    */
   omitted?: string[];
   /** The closest passage of an approximate match, and how the quotation differs from it. */
@@ -470,10 +471,16 @@ export interface FindOptions {
 }
 
 /**
- * Below this many words a quotation is marked weakly discriminating: it may well be exact and
- * prove nothing. Measured on the reference documents (docs/evaluation.md).
+ * How often a quotation reads in the document says how much it discriminates, not its length.
+ * A single word stays marked even when it reads once: it states nothing on its own.
  */
-export const WEAK_WORDS = 5;
+export const WEAK_WORDS = 2;
+
+/** Leader dots of a table of contents: five or more, so that « .... » in prose is not one. */
+const LEADERS = /^(?:\.\s*){5,}$/;
+
+/** What a cut leaves out, when that is more than layout. */
+const leftOut = (text: string) => text !== "" && !LEADERS.test(text);
 
 /** How many times, without overlap, the quotation can be read in the document. */
 function occurrencesOf(j: Joined, fragments: string[][]): number {
@@ -571,6 +578,10 @@ export function findQuote(
       ...hyphenDoubts(joined, written[i] ?? "", match),
       ...initialDoubts(joined, written[i] ?? "", match),
     ]);
+    const omitted = matches
+      .slice(1)
+      .map((m, i) => shown(joined, matches[i]?.to ?? 0, m.from))
+      .filter(leftOut);
     return {
       found: true,
       doubts,
@@ -580,13 +591,7 @@ export function findQuote(
       crossSegment,
       score: 1,
       approximate: false,
-      ...(matches.length > 1
-        ? {
-            omitted: matches
-              .slice(1)
-              .map((m, i) => shown(joined, matches[i]?.to ?? 0, m.from)),
-          }
-        : {}),
+      ...(omitted.length > 0 ? { omitted } : {}),
     };
   }
   if (!options.tolerance || fragments.length > 1) return NO_MATCH;

@@ -729,8 +729,8 @@ describe("a cut quotation is never shown as continuous", () => {
       affirmations: { citation: string; preuves: { passage: string }[] }[];
     };
     const claim = short.affirmations[0] as (typeof short.affirmations)[number];
-    claim.citation = "trained personnel";
-    (claim.preuves[0] as { passage: string }).passage = "trained personnel";
+    claim.citation = "personnel";
+    (claim.preuves[0] as { passage: string }).passage = "personnel";
     const r = verifyReport(short as never, doc);
     expect(r.ok).toBe(true);
     expect(codes(r as never)).toContain("citation_peu_discriminante");
@@ -809,7 +809,7 @@ describe("a cut or weak quotation never counts as verified", () => {
     expect(cut.affirmations).toEqual([
       { id: "a1", where: "/affirmations/0", etat: "a_lire" },
     ]);
-    const weak = verifyReport(reportOf("la maison", long), doc);
+    const weak = verifyReport(reportOf("maison", long), doc);
     expect(weak.stats.citations_faibles).toBe(1);
     expect(weak.statut).toBe("a_lire");
   });

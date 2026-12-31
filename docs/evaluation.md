@@ -203,23 +203,24 @@ Les quatre textes à tort encore refusés :
 
 | Cas | Réponse | Compté comme |
 | --- | --- | --- |
-| Citation continue exacte, cinq mots ou plus, une seule occurrence, rien à trancher | trouvée | **vérifiée** |
+| Citation continue exacte, deux mots ou plus, une seule occurrence, rien à trancher | trouvée | **vérifiée** |
 | Fragments séparés par « […] », dans l'ordre | trouvée, le texte omis est affiché | avec coupe, à lire |
+| Coupe qui n'omet que de la mise en page (rien, ou cinq points de conduite ou plus) | trouvée | comme une citation sans coupe ; le rendu garde la mention « avec coupe » |
 | Trait d'union de fin de ligne ambigu, lu d'une seule façon | trouvée, la raison est affichée | à trancher |
 | Première lettre de casse différente, premier mot de trois lettres au plus ou avec un chiffre | trouvée, la raison est affichée | à trancher |
-| Moins de cinq mots, ou plusieurs occurrences | trouvée, le nombre d'occurrences est affiché | peu discriminante |
+| Un seul mot, ou plusieurs occurrences | trouvée, le nombre d'occurrences est affiché | peu discriminante |
 | Proche, avec `--tolerance` | non trouvée, « approchée » : passage le plus proche et écart | introuvable (erreur) |
 | Fragment de mot, de mot composé ou de nombre | non trouvée | introuvable (erreur) |
 
-Seule la première ligne compte comme citation vérifiée. Les états d'une citation sont : vérifiée, avec coupe, à trancher, peu discriminante, introuvable ; quand plusieurs s'appliquent, elle est comptée dans le premier de cet ordre : avec coupe, à trancher, peu discriminante, et toutes les raisons sont affichées. Les états d'une affirmation sont : vérifiée, à lire, refusée ; ceux d'un rapport : accepté, à lire, rejeté. Une affirmation dont la citation n'est pas vérifiée, ou dont aucun passage de preuve ne l'est alors qu'elle en a, est **à lire**. Un rapport qui en contient une n'est pas « accepté » : son verdict est « À LIRE » (`verify` rend le code 3, ni 0 ni 1), et le rendu le dit sur chaque affirmation concernée. Conséquence : un passage court et exact, par exemple une ligne de tableau citée sans ses en-têtes, ne suffit pas.
+Comptent comme citations vérifiées la première ligne et, quand elle en remplit les conditions, la coupe qui n'omet que de la mise en page. Les états d'une citation sont : vérifiée, avec coupe, à trancher, peu discriminante, introuvable ; quand plusieurs s'appliquent, elle est comptée dans le premier de cet ordre : avec coupe, à trancher, peu discriminante, et toutes les raisons sont affichées. Les états d'une affirmation sont : vérifiée, à lire, refusée ; ceux d'un rapport : accepté, à lire, rejeté. Une affirmation dont la citation n'est pas vérifiée, ou dont aucun passage de preuve ne l'est alors qu'elle en a, est **à lire**. Un rapport qui en contient une n'est pas « accepté » : son verdict est « À LIRE » (`verify` rend le code 3, ni 0 ni 1), et le rendu le dit sur chaque affirmation concernée. Conséquence : un passage exact d'un seul mot, ou répété, ne suffit pas ; un passage de deux mots lu une seule fois suffit, par exemple une ligne de tableau citée sans ses en-têtes.
 
-**Seuil de la marque.** Part des extraits de *n* mots des trois PDF présents plus d'une fois dans leur document (même script) :
+**La marque suit le nombre d'occurrences** ([#15](https://github.com/libre-ai/pipeau/issues/15)) : une citation répétée est « peu discriminante », quelle que soit sa longueur ; une citation qui ne se lit qu'une fois ne l'est pas, sauf si elle tient en un seul mot (un mot composé ou élidé compte pour deux). Cette exception est une convention. Part des extraits de *n* mots des trois PDF présents plus d'une fois dans leur document (même script) :
 
 | Mots | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Répétés | 86,5 % | 44,0 % | 20,0 % | 10,7 % | 6,5 % | 4,5 % | 2,4 % | 1,4 % |
+| Répétés | 86,2 % | 43,6 % | 19,7 % | 10,5 % | 6,4 % | 4,4 % | 2,4 % | 1,4 % |
 
-Cinq mots est la première longueur sous 10 %. Le choix de 10 % est une convention. La répétition ne mesure pas la force d'une preuve : elle en donne une borne basse.
+La répétition ne mesure pas la force d'une preuve : elle en donne une borne basse.
 
 **Aucune borne sur la taille d'une coupe, aucune liste de négations.** Aucune des deux ne garantissait le sens, et le lot ne contient aucune citation avec coupe. Une coupe n'est donc jamais vérifiée.
 
