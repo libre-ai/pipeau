@@ -216,7 +216,7 @@ Un agent relecteur, distinct de l'auteur des corrections, a construit et étique
 | Dix cas neufs, *Alice* | 5/5 | 0/5 | 0/5 | 0/5 | 0/5 | 5/5 |
 | Total des soixante-dix cas | 25/35 | 10/35 | 0/35 | 0/35 | 1/35 | 34/35 |
 
-Des 10 citations fidèles « à lire », le relecteur en juge 7 réellement ambiguës et 3 dues à une prudence excessive ([#15](https://github.com/libre-ai/pipeau/issues/15)). Ces 3 cas ont motivé les règles de la coupe de mise en page et de la marque par occurrences, postérieures à `1632188` : le tableau n'a pas été rejoué avec elles.
+Des 10 citations fidèles « à lire », le relecteur en juge 7 réellement ambiguës et 3 dues à une prudence excessive ([#15](https://github.com/libre-ai/pipeau/issues/15)). Ces 3 cas ont motivé la règle de la coupe de mise en page et le seuil de trois mots, postérieurs à `1632188` : le tableau ne les reflète pas. L'un des trois, « energy sources » (deux mots), reste « à lire » par décision.
 
 Ce que ce tableau ne dit pas :
 
@@ -228,18 +228,18 @@ Ce que ce tableau ne dit pas :
 
 | Cas | Réponse | Compté comme |
 | --- | --- | --- |
-| Citation continue exacte, deux mots ou plus, une seule occurrence, rien à trancher | trouvée | **vérifiée** |
+| Citation continue exacte, trois mots ou plus, une seule occurrence, rien à trancher | trouvée | **vérifiée** |
 | Fragments séparés par « […] », dans l'ordre | trouvée, le texte omis est affiché | avec coupe, à lire |
 | Coupe qui n'omet que de la mise en page (rien, ou cinq points de conduite ou plus) | trouvée | comme une citation sans coupe ; le rendu garde la mention « avec coupe » |
 | Trait d'union de fin de ligne ambigu, lu d'une seule façon | trouvée, la raison est affichée | à trancher |
 | Première lettre de casse différente, premier mot de trois lettres au plus ou avec un chiffre | trouvée, la raison est affichée | à trancher |
-| Un seul mot, ou plusieurs occurrences | trouvée, le nombre d'occurrences est affiché | peu discriminante |
+| Moins de trois mots, ou plusieurs occurrences | trouvée, le nombre d'occurrences est affiché | peu discriminante |
 | Proche, avec `--tolerance` | non trouvée, « approchée » : passage le plus proche et écart | introuvable (erreur) |
 | Fragment de mot, de mot composé ou de nombre | non trouvée | introuvable (erreur) |
 
-Comptent comme citations vérifiées la première ligne et, quand elle en remplit les conditions, la coupe qui n'omet que de la mise en page. Les états d'une citation sont : vérifiée, avec coupe, à trancher, peu discriminante, introuvable ; quand plusieurs s'appliquent, elle est comptée dans le premier de cet ordre : avec coupe, à trancher, peu discriminante, et toutes les raisons sont affichées. Les états d'une affirmation sont : vérifiée, à lire, refusée ; ceux d'un rapport : accepté, à lire, rejeté. Une affirmation dont la citation n'est pas vérifiée, ou dont aucun passage de preuve ne l'est alors qu'elle en a, est **à lire**. Un rapport qui en contient une n'est pas « accepté » : son verdict est « À LIRE » (`verify` rend le code 3, ni 0 ni 1), et le rendu le dit sur chaque affirmation concernée. Conséquence : un passage exact d'un seul mot, ou répété, ne suffit pas ; un passage de deux mots lu une seule fois suffit, par exemple une ligne de tableau citée sans ses en-têtes.
+Comptent comme citations vérifiées la première ligne et, quand elle en remplit les conditions, la coupe qui n'omet que de la mise en page. « Vérifiée » atteste que le texte cité est présent dans la source, pas que l'affirmation en découle. Les états d'une citation sont : vérifiée, avec coupe, à trancher, peu discriminante, introuvable ; quand plusieurs s'appliquent, elle est comptée dans le premier de cet ordre : avec coupe, à trancher, peu discriminante, et toutes les raisons sont affichées. Les états d'une affirmation sont : vérifiée, à lire, refusée ; ceux d'un rapport : accepté, à lire, rejeté. Une affirmation dont la citation n'est pas vérifiée, ou dont aucun passage de preuve ne l'est alors qu'elle en a, est **à lire**. Un rapport qui en contient une n'est pas « accepté » : son verdict est « À LIRE » (`verify` rend le code 3, ni 0 ni 1), et le rendu le dit sur chaque affirmation concernée. Conséquence : un passage exact de moins de trois mots, ou répété, ne suffit pas ; trois mots lus une seule fois suffisent.
 
-**La marque suit le nombre d'occurrences** ([#15](https://github.com/libre-ai/pipeau/issues/15)) : une citation répétée est « peu discriminante », quelle que soit sa longueur ; une citation qui ne se lit qu'une fois ne l'est pas, sauf si elle tient en un seul mot (un mot composé ou élidé compte pour deux). Cette exception est une convention. Part des extraits de *n* mots des trois PDF présents plus d'une fois dans leur document (même script) :
+**Seuil de la marque** ([#15](https://github.com/libre-ai/pipeau/issues/15)) : une citation de moins de trois mots est « peu discriminante », même lue une seule fois ; à partir de trois mots, elle ne l'est que répétée. Un mot composé ou élidé compte pour un, un signe isolé pour aucun. Deux mots ne prouvent pas une affirmation : dans un essai de relecture, « guidelines shall », lu une fois, précédait « not apply ». Trois mots est une convention, qui ne ferme pas ce cas pour une citation plus longue. Part des extraits de *n* mots des trois PDF présents plus d'une fois dans leur document (même script) :
 
 | Mots | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -247,7 +247,7 @@ Comptent comme citations vérifiées la première ligne et, quand elle en rempli
 
 La répétition ne mesure pas la force d'une preuve : elle en donne une borne basse.
 
-**Aucune borne sur la taille d'une coupe, aucune liste de négations.** Aucune des deux ne garantissait le sens, et le lot ne contient aucune citation avec coupe. Une coupe n'est donc jamais vérifiée.
+**Aucune borne sur la taille d'une coupe, aucune liste de négations.** Aucune des deux ne garantissait le sens, et le lot ne contient aucune citation avec coupe. Une coupe qui omet du texte n'est donc jamais vérifiée.
 
 ### Ce qu'une comparaison efface
 

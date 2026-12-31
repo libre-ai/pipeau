@@ -191,8 +191,18 @@ describe("findQuote: a short quotation is found, and marked as proving little (#
     expect(seen("certified")).toEqual([true, 1, true]);
     expect(seen("parties")).toEqual([true, 2, true]);
   });
-  test("two words or more that read once are not marked (#15)", () => {
-    expect(seen("Zéro hallucination")).toEqual([true, 1, false]);
+  test("under three words it stays marked, even when it reads once", () => {
+    expect(seen("Zéro hallucination")).toEqual([true, 1, true]);
+    expect(seen("certified by")).toEqual([true, 1, true]);
+  });
+  test("a lone sign is no word, a compound or an elision is one", () => {
+    const weak = (text: string, quote: string) =>
+      findQuote(source(text), quote).weak;
+    expect(weak("Un taux de 99 % ! annoncé.", "99 % !")).toBe(true);
+    expect(weak("L'outil détecte-t-il ?", "L'outil détecte-t-il ?")).toBe(true);
+  });
+  test("three words or more that read once are not marked (#15)", () => {
+    expect(seen("not certified by")).toEqual([true, 1, false]);
     expect(seen("are not certified by any")).toEqual([true, 1, false]);
     expect(seen("absent")).toEqual([false, 0, false]);
     expect(seen("…")).toEqual([false, 0, false]);

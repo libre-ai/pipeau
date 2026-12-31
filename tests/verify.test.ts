@@ -753,6 +753,56 @@ describe("a cut quotation is never shown as continuous", () => {
   });
 });
 
+describe("two words that read once do not verify a claim (#15)", () => {
+  // The reviewer's case: the two quoted words drop the « not » that follows them.
+  const doc = ingestText(
+    "Such standards and guidelines shall not apply to national security systems.",
+    "nist.txt",
+    "text",
+    FIXED_NOW,
+  );
+  /** A report that rests on `quoted` to say the guidelines apply: the opposite of the source. */
+  const resting = (quoted: string) =>
+    verifyReport(
+      report(
+        [
+          affirmation({
+            citation: quoted,
+            segment_id: "s0001",
+            soutien: "SUPPORTED",
+            motif: "The guidelines apply to national security systems.",
+            preuves: [
+              {
+                source: "nist.txt",
+                source_id: doc.id,
+                passage: quoted,
+                nature: "documentaire",
+                origine: "standard",
+                limite: "one sentence",
+              },
+            ],
+          }),
+        ],
+        {
+          source: { sha256: doc.sha256, origine: "nist.txt", kind: "text" },
+        },
+      ),
+      doc,
+    );
+  test("« guidelines shall » is found, weak, and left to be read", () => {
+    const r = resting("guidelines shall");
+    expect(r.stats.citations_faibles).toBe(1);
+    expect(r.stats.passages_faibles).toBe(1);
+    expect(r.stats.citations_ok + r.stats.passages_ok).toBe(0);
+    expect(r.statut).toBe("a_lire");
+  });
+  test("three words read once are verified: presence, not entailment", () => {
+    const r = resting("and guidelines shall");
+    expect(r.stats.citations_ok).toBe(1);
+    expect(r.statut).toBe("accepte");
+  });
+});
+
 describe("a cut or weak quotation never counts as verified", () => {
   // The reviewer's case, on a sentence of the same shape: the cut removes a negation.
   const doc = ingestText(

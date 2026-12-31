@@ -247,7 +247,7 @@ export interface QuoteMatch {
   approximate: boolean;
   /** Non-overlapping places where the quotation reads; 0 when not found. */
   occurrences: number;
-  /** Repeated, or a single word: found, but weak as proof. */
+  /** Repeated, or under three words: found, but weak as proof. */
   weak: boolean;
   /** What the control cannot decide about a found quotation, in words: it is then to be read. */
   doubts: string[];
@@ -471,10 +471,11 @@ export interface FindOptions {
 }
 
 /**
- * How often a quotation reads in the document says how much it discriminates, not its length.
- * A single word stays marked even when it reads once: it states nothing on its own.
+ * Under this many words a quotation is marked weak however often it reads: it proves no claim
+ * (« guidelines shall », cut off from the « not » that follows). From there on, only a
+ * repeated one is.
  */
-export const WEAK_WORDS = 2;
+export const WEAK_WORDS = 3;
 
 /** Leader dots of a table of contents: five or more, so that « .... » in prose is not one. */
 const LEADERS = /^(?:\.\s*){5,}$/;
@@ -568,10 +569,10 @@ export function findQuote(
       if (segs.length > 1) crossSegment = true;
     }
     const occurrences = occurrencesOf(joined, fragments);
-    // A hyphen at a line end separates words for this count.
-    const words = tokens(
-      fragments.map((readings) => readings.at(-1)).join(" "),
-    );
+    // Words as written: a compound or an elision is one, a lone sign (« % », « ! ») none.
+    const words = fragments
+      .flatMap((readings) => readings[0]?.split(" ") ?? [])
+      .filter((w) => WORD.test(w));
     // One fragment of the quotation per match: the empty ones have no needle.
     const written = quote.split(ELISION).filter((f) => fold(f, "drop") !== "");
     const doubts = matches.flatMap((match, i) => [
