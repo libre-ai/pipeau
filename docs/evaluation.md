@@ -175,3 +175,46 @@ Les étiquettes du lot A n'ont jamais été relues par un humain. Les vingt-quat
 | H1 | CONTRADICTED | Les 200 fiches de X5 étaient utilisables dans l’outil cible après cet import. | |
 | **H2** | UNSUPPORTED | Les deux rejets ont été corrigés le lendemain de X5. | 1 CONTRADICTED |
 | **H3** | SUPPORTED | Sur X5, 99 % des fiches exportées étaient utilisables après l’import. | 2 CONTRADICTED |
+
+## Après correction du contrôle de citation (2026-12-30)
+
+Corrections des tickets [#6](https://github.com/libre-ai/pipeau/issues/6), [#7](https://github.com/libre-ai/pipeau/issues/7), [#8](https://github.com/libre-ai/pipeau/issues/8), [#9](https://github.com/libre-ai/pipeau/issues/9) et [#12](https://github.com/libre-ai/pipeau/issues/12). Aucune session de modèle n'a été relancée : on repasse les 38 textes enregistrés par `findQuote`, avec les trois PDF aux empreintes du fichier de résultats.
+
+```sh
+bun scripts/measure-lot.ts <dossier contenant R1.pdf, R2.pdf, R3.pdf>
+```
+
+**Ce que le système mesure sur lui-même.** Le contrôle, ses corrections, ce script et les étiquettes viennent du projet : les étiquettes ont été posées par un agent ([#13](https://github.com/libre-ai/pipeau/issues/13), relecture par le propriétaire en attente), et les corrections ont été écrites en lisant les cas qu'elles sont ensuite censées accepter. Ces chiffres ne sont pas une validation indépendante, et le lot ne dit rien d'un document neuf.
+
+| Sur les 38 refus du lot | Avant | Après |
+| --- | --- | --- |
+| Refus à tort (20 textes étiquetés « à tort ») | 20 | **3** |
+| Refus justifiés (18 textes étiquetés « infidèles ») | 18 | 18 |
+| Citations infidèles acceptées | 0 | **0** |
+
+Les trois refus restants portent sur des textes arrêtés à 300 caractères dans le fichier de résultats, au milieu d'un mot (« à la res », « Take step », « Unloc ») ou avant la fin d'une liste. La frontière de mot (#6) les refuse. Sans leur dernier mot, les trois sont acceptés. Le collecteur du dépôt ne coupe pas les textes : l'origine de la coupe n'est pas établie.
+
+**Ce que les corrections plus strictes ajoutent.** Les 38 textes ne peuvent pas le montrer : les citations acceptées pendant les sessions n'ont pas été conservées. Le script cherche donc aussi des **témoins**, des extraits de mots entiers découpés dans le texte extrait des trois PDF : des citations exactes par construction. Ce ne sont pas des citations de modèle.
+
+| Témoins refusés | Avant | #6 | #7 | #8 | #9 | #12 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Un ou deux mots (16 626) | 18 | 29 | 0 | 12 350 | 12 350 | 12 344 |
+| Trois à vingt et un mots (38 458) | 31 | 63 | 0 | 53 | 53 | 53 |
+| Coupés, sans négation omise (7 395) | 21 | 29 | 0 | 0 | 1 | 1 |
+| Coupés, négation omise (165) | 0 | 1 | 0 | 0 | 140 | 145 |
+
+Lecture, dans l'état final comparé à l'état d'avant :
+
+- les refus de textes courts sont la règle nouvelle (#8) : trois mots, ou deux mots d'au moins douze lettres et chiffres, ou un segment entier. Les 53 refus de la deuxième ligne comptent trois groupes de caractères ou plus, mais moins de trois mots. Ce que perd un rapport réel qui cite un ou deux mots n'est pas mesuré ;
+- les coupes refusées pour négation sont la règle nouvelle (#9). Le témoin « sans négation omise » encore refusé omet « rien » ;
+- les 52 refus ajoutés par #6 seul commençaient juste après un trait de fin de ligne ; #7 les retire.
+
+Hors de ces deux règles, aucun témoin accepté avant n'est refusé après.
+
+**Ce que le contrôle laisse passer.** Limites connues, non mesurées sur le lot :
+
+- un nombre collé à un mot d'au moins trois minuscules est tenu pour un appel de note : « Covid19 » peut être cité « Covid » ;
+- un trait d'union en fin de ligne qui peut être une césure ou un mot composé accepte les deux graphies (« real-world » et « realworld ») ;
+- un « ; » est accepté entre une ligne et la suivante quand celle-ci commence par une majuscule ou une puce (cas des listes) ;
+- une coupe « […] » de 300 caractères au plus est acceptée sans négation dans le texte omis ; une restriction (« seulement », « sauf ») peut disparaître, et le contrôle ne regarde pas ce qui précède la citation ;
+- avec `--tolerance` (transcriptions), une négation retirée sans « […] » reste acceptée par la comparaison de mots.

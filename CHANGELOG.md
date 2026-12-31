@@ -2,6 +2,7 @@
 
 ## Non publié
 
+- Contrôle de citation : mots et nombres entiers ; mot composé conservé en fin de ligne ; citation trop courte et coupe `[…]` retirant une négation ou dépassant 300 caractères refusées ; appels de note, apostrophe `ʼ`, puces et parenthèses illisibles des PDF tolérés ([mesure](docs/evaluation.md)).
 - Le profil `libre-ia` ne déclare plus de rattachement : la commande `evidence` qu'il appelait n'est plus disponible. `pipeau profile attach` reste pour les profils qui en déclarent.
 
 ## 0.5.0 — 2026-12-09

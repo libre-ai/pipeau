@@ -75,6 +75,19 @@ for (const [i, c] of casesOf().entries()) {
 }
 const { refus_a_tort: tort, infidele } = count;
 console.log(`refus à tort : ${tort.refuses} sur ${tort.total}`);
+// Some recorded texts stop at 300 characters, often inside a word: say what that changes.
+const truncated = casesOf().filter(
+  (c) =>
+    c.texte.length === 300 &&
+    !findQuote(documents.get(c.document) as SourceDoc, c.texte).found,
+);
+for (const c of truncated) {
+  const whole = c.texte.slice(0, c.texte.lastIndexOf(" "));
+  const found = findQuote(documents.get(c.document) as SourceDoc, whole).found;
+  console.log(
+    `texte coupé à 300 caractères (${c.classe}, ${c.document}), sans son dernier mot : ${found ? "accepté" : "refusé"}`,
+  );
+}
 console.log(`refus justifiés : ${infidele.refuses} sur ${infidele.total}`);
 console.log(
   `citations infidèles acceptées : ${infidele.total - infidele.refuses} sur ${infidele.total}`,
