@@ -230,6 +230,29 @@ export interface FindOptions {
   tolerance?: { threshold: number };
 }
 
+/**
+ * A quotation is three words, or two that carry twelve letters or digits (« contre-exemple »).
+ * A shorter one must be a whole segment: a title, a line of a slide.
+ */
+export const MIN_WORDS = 3;
+export const MIN_PAIR_LENGTH = 12;
+
+function tooShort(doc: SourceDoc, quote: string): boolean {
+  // A hyphen at a line end separates words here, as it does for the segment below.
+  const words = tokens(
+    needles(quote)
+      .map((readings) => readings.at(-1))
+      .join(" "),
+  );
+  if (words.length >= MIN_WORDS) return false;
+  if (words.length === 2 && words.join("").length >= MIN_PAIR_LENGTH)
+    return false;
+  const whole = words.join(" ");
+  return !doc.segments.some(
+    (s) => tokens(fold(s.text, "keep")).join(" ") === whole,
+  );
+}
+
 /** Locate a quotation in a document. Exact (after normalisation) unless a tolerance is given. */
 export function findQuote(
   doc: SourceDoc,
@@ -237,7 +260,7 @@ export function findQuote(
   options: FindOptions = {},
 ): QuoteMatch {
   const fragments = needles(quote);
-  if (fragments.length === 0) return NO_MATCH;
+  if (fragments.length === 0 || tooShort(doc, quote)) return NO_MATCH;
   const joined = join(doc);
 
   let cursor = 0;

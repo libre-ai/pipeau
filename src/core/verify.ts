@@ -68,7 +68,7 @@ function checkCitation(
       severity: "error",
       code: "citation_introuvable",
       where,
-      message: `Citation absente de la source : « ${quote.slice(0, 120)} »`,
+      message: `Citation absente de la source, ou trop courte : « ${quote.slice(0, 120)} »`,
     });
     stats.citations_missing += 1;
     return;
@@ -239,7 +239,7 @@ export function verifyReport(
           severity: "error",
           code: "passage_introuvable",
           where: pw,
-          message: `Passage absent de ${p.source_id} : « ${p.passage.slice(0, 120)} »`,
+          message: `Passage absent de ${p.source_id}, ou trop court : « ${p.passage.slice(0, 120)} »`,
         });
         continue;
       }

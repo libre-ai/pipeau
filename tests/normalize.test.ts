@@ -132,7 +132,11 @@ describe("findQuote: word and number boundaries (#6)", () => {
     ).toBe(true);
   });
   test("a later occurrence on word boundaries is found", () => {
-    expect(found("Il y a 345 euros, puis 45 euros.", "45 euros")).toBe(true);
+    const m = findQuote(
+      source("Il a 345 euros en caisse.\n\nPuis 45 euros en caisse."),
+      "45 euros en caisse",
+    );
+    expect(m.segments).toEqual(["s0002"]);
   });
   test("a footnote mark glued to a word does not hide its end", () => {
     expect(
@@ -167,5 +171,28 @@ describe("findQuote: hyphen at a line end (#7)", () => {
     expect(found(text, "that state-of-the-art models help")).toBe(true);
     expect(found(text, "help in real-world settings")).toBe(true);
     expect(found(text, "settings, non-systematically")).toBe(true);
+  });
+});
+
+describe("findQuote: minimum length (#8)", () => {
+  const text =
+    "# Zéro hallucination\n\nCe service ne garantit pas la disponibilité.\n\nContact : la direction.";
+  const md = ingestText(text, "c.md", "markdown", FIXED_NOW);
+  test("a word, or two short ones, is not a quotation", () => {
+    expect(findQuote(md, "la").found).toBe(false);
+    expect(findQuote(md, "la direction").found).toBe(false);
+    expect(findQuote(md, "la […] direction").found).toBe(false);
+    expect(
+      findQuote(md, "la direction", { tolerance: { threshold: 0.85 } }).found,
+    ).toBe(false);
+  });
+  test("three words are, and so are two long ones", () => {
+    expect(findQuote(md, "ne garantit pas").found).toBe(true);
+    expect(findQuote(md, "la disponibilité").found).toBe(true);
+    expect(findQuote(md, "disponibilité").found).toBe(false);
+  });
+  test("a shorter title or line quoted whole is one", () => {
+    expect(findQuote(md, "Zéro hallucination").found).toBe(true);
+    expect(findQuote(md, "« zéro hallucination »").found).toBe(true);
   });
 });
