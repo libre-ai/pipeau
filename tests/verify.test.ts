@@ -344,7 +344,7 @@ describe("images never carry an accusation alone", () => {
 });
 
 describe("tolerance and claims", () => {
-  test("approximate quotations are accepted with a warning when a tolerance is set", () => {
+  test("a close quotation is never verified: the report is refused and shown the passage", () => {
     const talk = ingestText(
       "alors notre plateforme réduit les coûts d'exploitation de trente pour cent en moyenne chez nos clients",
       "t.txt",
@@ -375,8 +375,10 @@ describe("tolerance and claims", () => {
     const r = verifyClaims(claims, talk, {
       find: { tolerance: { threshold: 0.85 } },
     });
-    expect(r.ok).toBe(true);
-    expect(codes(r as never)).toContain("citation_approximative");
+    expect(r.ok).toBe(false);
+    expect(codes(r as never)).toContain("citation_approchee");
+    expect(r.stats.citations_ok).toBe(0);
+    expect(r.findings[0]?.message).toContain("trente pour cent");
   });
   test("claims: wrong digest and duplicates", () => {
     const claims: Claims = {
@@ -609,5 +611,64 @@ describe("legacy migration", () => {
     );
     expect(unv.report.affirmations[0]?.soutien).toBe("UNSUPPORTED");
     expect(unv.report.affirmations[0]?.question).toBe("Quel document ?");
+  });
+});
+
+describe("tolerance and a dropped negation", () => {
+  const doc = ingestText(
+    "This service does not guarantee the confidentiality of any information shared.",
+    "d.txt",
+    "text",
+    FIXED_NOW,
+  );
+  const quote =
+    "This service does guarantee the confidentiality of any information shared";
+  const find = { tolerance: { threshold: 0.85 } };
+  test("neither a claim nor a proof passage gets through", () => {
+    const report = {
+      schema: "pipeau.report.v2",
+      date: "2026-12-30",
+      objet: "o",
+      decision: "d",
+      langue: "en",
+      source: { sha256: doc.sha256, origine: "d.txt", kind: "text" },
+      pack: "general",
+      couverture: { lu: "x", non_lu: [], images_non_lues: 0, mode: "complet" },
+      affirmations: [
+        {
+          id: "a1",
+          citation: quote,
+          segment_id: "s0001",
+          type: "capacite",
+          decision_en_jeu: "d",
+          soutien: "CONTRADICTED",
+          drapeaux: [],
+          motif: "m",
+          preuves: [
+            {
+              source: "s",
+              source_id: doc.id,
+              passage: quote,
+              nature: "documentaire",
+              origine: "o",
+              limite: "l",
+            },
+          ],
+          alternative: "a",
+          prochaine_action: "p",
+          reexaminer_si: "r",
+        },
+      ],
+    } as const;
+    const r = verifyReport(structuredClone(report) as never, doc, { find });
+    expect(r.ok).toBe(false);
+    expect(r.stats.citations_ok).toBe(0);
+    expect(r.stats.passages_ok).toBe(0);
+    for (const code of [
+      "citation_approchee",
+      "passage_approche",
+      "contradiction_sans_passage_verifie",
+    ])
+      expect(codes(r as never)).toContain(code);
   });
 });

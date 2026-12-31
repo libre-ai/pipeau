@@ -86,8 +86,9 @@ describe("findQuote", () => {
       "notre plateforme réduit les coûts d'exploitation de 30 pour cent en moyenne chez nos clients";
     expect(findQuote(talk, q).found).toBe(false);
     const fuzzy = findQuote(talk, q, { tolerance: { threshold: 0.85 } });
-    expect(fuzzy.found).toBe(true);
+    expect(fuzzy.found).toBe(false);
     expect(fuzzy.approximate).toBe(true);
+    expect(fuzzy.closest?.passage).toContain("trente pour cent");
     expect(fuzzy.score).toBeGreaterThan(0.85);
     expect(
       findQuote(
@@ -354,5 +355,36 @@ describe("findQuote: part of a word is not a quotation (compounds, contractions)
     expect(
       found("Trois pistes – rapides – sont citées.", "rapides – sont citées"),
     ).toBe(true);
+  });
+});
+
+describe("findQuote: with a tolerance, close is not found", () => {
+  const talk = source(
+    "This service does not guarantee the confidentiality of any information shared during processing.",
+  );
+  const dropped =
+    "This service does guarantee the confidentiality of any information shared during processing";
+  test("a dropped negation is reported as a near miss, with the passage and the gap", () => {
+    const m = findQuote(talk, dropped, { tolerance: { threshold: 0.85 } });
+    expect(m.found).toBe(false);
+    expect(m.approximate).toBe(true);
+    expect(m.segments).toEqual(["s0001"]);
+    expect(m.closest?.passage).toBe(
+      "This service does not guarantee the confidentiality of any information shared during processing",
+    );
+    expect(m.closest?.extra).toEqual(["not"]);
+    expect(m.closest?.missing).toEqual([]);
+  });
+  test("no threshold turns it into a match", () => {
+    for (const threshold of [0.5, 0.85, 1]) {
+      expect(findQuote(talk, dropped, { tolerance: { threshold } }).found).toBe(
+        false,
+      );
+      expect(
+        findQuote(talk, dropped.replace("does ", "does […] "), {
+          tolerance: { threshold },
+        }).approximate,
+      ).toBe(false);
+    }
   });
 });

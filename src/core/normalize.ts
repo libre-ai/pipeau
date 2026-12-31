@@ -86,7 +86,6 @@ function fold(input: string, hyphen: LineHyphen): string {
     .replace(HYPHENS, "-")
     .replace(LONG_DASHES, DASH)
     .replace(/…/g, "...")
-    .toLowerCase()
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -97,7 +96,7 @@ function fold(input: string, hyphen: LineHyphen): string {
  * a line end rejoined, invisible characters dropped, case and spacing folded.
  */
 export function normalizeText(input: string): string {
-  return fold(input, "drop").replaceAll(DASH, "-");
+  return fold(input, "drop").toLowerCase().replaceAll(DASH, "-");
 }
 
 /** Word tokens of a normalised text, punctuation removed. */
@@ -121,7 +120,12 @@ export function quoteFragments(quote: string): string[] {
 function needles(quote: string): string[][] {
   return quote
     .split(ELISION)
-    .map((f) => [...new Set([fold(f, "drop"), fold(f, "keep")])])
+    .map((f) => [
+      ...new Set([
+        fold(f, "drop").toLowerCase(),
+        fold(f, "keep").toLowerCase(),
+      ]),
+    ])
     .filter((readings) => readings[0] !== "");
 }
 
@@ -133,7 +137,16 @@ export interface QuoteMatch {
   crossSegment: boolean;
   /** Similarity in [0, 1]; 1 for an exact match. */
   score: number;
+  /** Close but not there: only with a tolerance, and never `found`. */
   approximate: boolean;
+  /** The closest passage of an approximate match, and how the quotation differs from it. */
+  closest?: {
+    passage: string;
+    /** Words of the quotation that the passage does not have. */
+    missing: string[];
+    /** Words of the passage that the quotation leaves out. */
+    extra: string[];
+  };
 }
 
 const NO_MATCH: QuoteMatch = {
@@ -146,6 +159,8 @@ const NO_MATCH: QuoteMatch = {
 
 interface Joined {
   text: string;
+  /** `text` with its capitals, position for position: what a reader is shown. */
+  display: string;
   /** Positions of `text` that a quotation may leave out. */
   optional: Set<number>;
   /** Start offset of each segment inside `text`, with its id. */
@@ -155,19 +170,25 @@ interface Joined {
 function join(doc: SourceDoc): Joined {
   const starts: Joined["starts"] = [];
   let text = "";
+  let display = "";
   const optional = new Set<number>();
   for (const seg of doc.segments) {
-    const marked = fold(seg.text, "either");
-    if (marked === "") continue;
+    const cased = fold(seg.text, "either");
+    if (cased === "") continue;
+    const marked = cased.toLowerCase();
+    // A few capitals change length when lowered; show the lowered text then.
+    const shown = cased.length === marked.length ? cased : marked;
     const from = text.length;
     for (const [i, part] of marked.split(OPTIONAL).entries()) {
       if (i > 0) optional.add(text.length);
       text += part;
     }
+    display += shown.replaceAll(OPTIONAL, "");
     starts.push({ id: seg.id, from, to: text.length });
     text += " ";
+    display += " ";
   }
-  return { text, optional, starts };
+  return { text, display, optional, starts };
 }
 
 function segmentsAt(j: Joined, from: number, to: number): string[] {
@@ -304,22 +325,31 @@ function place(
   }
 }
 
-/** Longest common subsequence length over token arrays. */
-function lcs(a: string[], b: string[]): number {
-  const prev = new Array<number>(b.length + 1).fill(0);
-  for (const x of a) {
-    let diag = 0;
-    for (let j = 1; j <= b.length; j++) {
-      const up = prev[j] ?? 0;
-      prev[j] = x === b[j - 1] ? diag + 1 : Math.max(up, prev[j - 1] ?? 0);
-      diag = up;
-    }
+/** Positions, in each array, of one longest common subsequence. */
+function lcs(a: string[], b: string[]): [number, number][] {
+  const len = Array.from({ length: a.length + 1 }, () =>
+    new Array<number>(b.length + 1).fill(0),
+  );
+  const at = (i: number, j: number) => len[i]?.[j] ?? 0;
+  for (let i = a.length - 1; i >= 0; i--) {
+    const row = len[i] as number[];
+    for (let j = b.length - 1; j >= 0; j--)
+      row[j] =
+        a[i] === b[j]
+          ? at(i + 1, j + 1) + 1
+          : Math.max(at(i + 1, j), at(i, j + 1));
   }
-  return prev[b.length] ?? 0;
+  const pairs: [number, number][] = [];
+  for (let i = 0, j = 0; i < a.length && j < b.length; ) {
+    if (a[i] === b[j]) pairs.push([i++, j++]);
+    else if (at(i + 1, j) >= at(i, j + 1)) i++;
+    else j++;
+  }
+  return pairs;
 }
 
 export interface FindOptions {
-  /** Token-level fuzzy matching for speech transcripts. Off by default. */
+  /** Show the closest passage of a speech transcript, by words. Off by default. */
   tolerance?: { threshold: number };
 }
 
@@ -346,7 +376,19 @@ function tooShort(doc: SourceDoc, quote: string): boolean {
   );
 }
 
-/** Locate a quotation in a document. Exact (after normalisation) unless a tolerance is given. */
+/** The text of [from, to) as a reader is shown it. */
+function shown(j: Joined, from: number, to: number): string {
+  return j.display
+    .slice(from, to)
+    .replaceAll(DASH, "—")
+    .replaceAll(GLYPH, "□")
+    .trim();
+}
+
+/**
+ * Locate a quotation in a document. Only an exact match, after normalisation, is found;
+ * a tolerance adds the closest passage to an answer that stays « not found ».
+ */
 export function findQuote(
   doc: SourceDoc,
   quote: string,
@@ -373,42 +415,58 @@ export function findQuote(
       approximate: false,
     };
   }
-  // Token matching would step over what a cut may not: an elided quotation is exact only.
   if (!options.tolerance || fragments.length > 1) return NO_MATCH;
-  return fuzzy(
-    doc,
+  return closest(
+    joined,
     quoteFragments(quote).join(" "),
     options.tolerance.threshold,
   );
 }
 
-function fuzzy(doc: SourceDoc, quote: string, threshold: number): QuoteMatch {
+/** The passage that shares the most words with a quotation. It is shown, never counted. */
+function closest(j: Joined, quote: string, threshold: number): QuoteMatch {
   const q = tokens(quote);
   if (q.length < 3) return NO_MATCH;
-  const flat: { tok: string; seg: string }[] = [];
-  for (const seg of doc.segments) {
-    for (const tok of tokens(seg.text)) flat.push({ tok, seg: seg.id });
-  }
+  const words = [...j.text.matchAll(/[\p{L}\p{N}%]+/gu)];
+  const flat = words.map((w) => w[0]);
   const window = Math.ceil(q.length * 1.25);
-  const words = flat.map((f) => f.tok);
-  let best = 0;
-  let bestAt = -1;
-  for (let i = 0; i + 1 <= words.length; i++) {
-    const slice = words.slice(i, i + window);
-    const score = lcs(q, slice) / q.length;
-    if (score > best) {
-      best = score;
+  const wanted = new Set(q);
+  let best: [number, number][] = [];
+  let bestAt = 0;
+  const span = (p: [number, number][]) =>
+    (p.at(-1)?.[1] ?? 0) - (p[0]?.[1] ?? 0);
+  for (let i = 0; i < flat.length; i++) {
+    // A window that does not open on a word of the quotation has a better neighbour.
+    if (!wanted.has(flat[i] as string)) continue;
+    const pairs = lcs(q, flat.slice(i, i + window));
+    if (
+      pairs.length > best.length ||
+      (pairs.length === best.length && span(pairs) < span(best))
+    ) {
+      best = pairs;
       bestAt = i;
     }
-    if (best === 1) break;
   }
-  if (best < threshold || bestAt < 0) return { ...NO_MATCH, score: best };
-  const segs = new Set(flat.slice(bestAt, bestAt + window).map((f) => f.seg));
+  const score = best.length / q.length;
+  if (score < threshold || best.length === 0) return { ...NO_MATCH, score };
+  const first = bestAt + (best[0]?.[1] ?? 0);
+  const last = bestAt + (best.at(-1)?.[1] ?? 0);
+  const inQuote = new Set(best.map(([i]) => i));
+  const inPassage = new Set(best.map(([, i]) => bestAt + i));
+  const from = words[first]?.index ?? 0;
+  const to = (words[last]?.index ?? 0) + (flat[last]?.length ?? 0);
   return {
-    found: true,
-    segments: [...segs],
-    crossSegment: segs.size > 1,
-    score: best,
+    ...NO_MATCH,
+    segments: segmentsAt(j, from, to),
+    crossSegment: segmentsAt(j, from, to).length > 1,
+    score,
     approximate: true,
+    closest: {
+      passage: shown(j, from, to),
+      missing: q.filter((_, i) => !inQuote.has(i)),
+      extra: flat
+        .slice(first, last + 1)
+        .filter((_, i) => !inPassage.has(first + i)),
+    },
   };
 }

@@ -159,7 +159,17 @@ describe("pipeline through the command line", () => {
           "asr",
         )
       ).code,
-    ).toBe(0);
+    ).toBe(1);
+    const near = await cli(
+      "find",
+      p("talk.json"),
+      "notre agent est totalement autonome et il réduit les coûts de 30 pour cent",
+      "--tolerance",
+      "asr",
+    );
+    expect(JSON.parse(near.out).trouve).toBe(false);
+    expect(JSON.parse(near.out).approche).toBe(true);
+    expect(JSON.parse(near.out).passage_proche).toContain("réduit les coûts");
     expect(
       (await cli("find", p("source.json"), "x", "--tolerance", "2")).code,
     ).toBe(2);

@@ -70,7 +70,7 @@ Usage : pipeau <commande> [options]
 
   ingest <source>              Chemin ou URL vers un SourceDoc JSON (-o fichier ; --origin adresse ; --as type)
   scan <sourcedoc>             Signaux de vocabulaire, nombres, graphiques, instructions apparentes (--pack ia)
-  find <sourcedoc> <texte>     Retrouver un texte dans la source (--tolerance asr|0.85)
+  find <sourcedoc> <texte>     Retrouver un texte ; --tolerance asr|0.85 montre le plus proche
   calc <expression>            Calculer sans interpréteur : pipeau calc "99/(99+999)"
   citations <sourcedoc>        Références citées ; --online pour vérifier qu'elles existent
   verify <fichier.json>        Contrôler affirmations ou rapport (--source sourcedoc ; --evidence autre.json)
@@ -236,8 +236,17 @@ export async function run(argv: string[], io: IO): Promise<number> {
           io,
           {
             trouve: match.found,
+            approche: match.approximate,
             similarite: match.score,
-            approximatif: match.approximate,
+            ...(match.closest
+              ? {
+                  passage_proche: match.closest.passage,
+                  ecart: {
+                    omis_de_la_source: match.closest.extra,
+                    absent_de_la_source: match.closest.missing,
+                  },
+                }
+              : {}),
             a_cheval: match.crossSegment,
             segments: located,
           },

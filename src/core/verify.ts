@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Libre AI contributors
 // SPDX-License-Identifier: Apache-2.0
 
-import { type FindOptions, findQuote } from "./normalize.ts";
+import { type FindOptions, findQuote, type QuoteMatch } from "./normalize.ts";
 import { isSchemaId, type SchemaId, validateSchema } from "./schemas.ts";
 import type {
   Claims,
@@ -41,6 +41,13 @@ function finish(
   };
 }
 
+/** What separates an approximate quotation from its source, for whoever has to copy it. */
+function nearness(match: QuoteMatch): string {
+  const words = (w: string[] | undefined) =>
+    w?.length ? w.join(", ") : "aucun";
+  return `Passage le plus proche (${match.segments.join(", ")}, similarité ${match.score.toFixed(2)}) : « ${match.closest?.passage} » ; mots de la source omis : ${words(match.closest?.extra)} ; mots absents de la source : ${words(match.closest?.missing)}.`;
+}
+
 /** Check one quotation against the segment it names, then against the whole document. */
 function checkCitation(
   source: SourceDoc,
@@ -63,6 +70,16 @@ function checkCitation(
     return;
   }
   const match = findQuote(source, quote, options.find);
+  if (match.approximate) {
+    findings.push({
+      severity: "error",
+      code: "citation_approchee",
+      where,
+      message: `Citation approchée, non vérifiée. ${nearness(match)}`,
+    });
+    stats.citations_missing += 1;
+    return;
+  }
   if (!match.found) {
     findings.push({
       severity: "error",
@@ -74,14 +91,6 @@ function checkCitation(
     return;
   }
   stats.citations_ok += 1;
-  if (match.approximate) {
-    findings.push({
-      severity: "warning",
-      code: "citation_approximative",
-      where,
-      message: `Correspondance par jetons, similarité ${match.score.toFixed(2)}.`,
-    });
-  }
   if (!match.segments.includes(segmentId)) {
     findings.push({
       severity: "warning",
@@ -233,6 +242,16 @@ export function verifyReport(
         continue;
       }
       const match = findQuote(doc, p.passage, options.find);
+      if (match.approximate) {
+        stats.passages_missing += 1;
+        findings.push({
+          severity: "error",
+          code: "passage_approche",
+          where: pw,
+          message: `Passage approché dans ${p.source_id}, non vérifié. ${nearness(match)}`,
+        });
+        continue;
+      }
       if (!match.found) {
         stats.passages_missing += 1;
         findings.push({

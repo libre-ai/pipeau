@@ -16,7 +16,12 @@ import { docsOf } from "../src/eval/run.ts";
 import { scoreLotA } from "../src/eval/score.ts";
 import { ingest } from "../src/ingest/index.ts";
 
-const QUOTE_CODES = new Set(["citation_introuvable", "passage_introuvable"]);
+const QUOTE_CODES = new Set([
+  "citation_introuvable",
+  "passage_introuvable",
+  "citation_approchee",
+  "passage_approche",
+]);
 
 interface Refusal {
   code: string;
