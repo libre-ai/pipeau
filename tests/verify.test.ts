@@ -882,6 +882,7 @@ describe("a doubtful quotation is read by a person, never verified", () => {
   );
   test("both counter-examples end « à lire », with their reason", () => {
     for (const [citation, reason] of [
+      ["mb per second.", "casse de la première lettre"],
       [
         "The team will recover the roof before the rain.",
         "trait d’union de fin de ligne ambigu",

@@ -518,6 +518,22 @@ function hyphenDoubts(j: Joined, quote: string, span: Span): string[] {
 }
 
 /**
+ * The first letter may differ in case (see `otherInitial`). In a word of three characters or
+ * fewer, or with a digit, the case may be the meaning (« Mb », « mb »): that is not decided here.
+ */
+function initialDoubts(j: Joined, fragment: string, span: Span): string[] {
+  const first = /[\p{L}\p{N}]+/u;
+  const cited = first.exec(fold(fragment, "drop"))?.[0] ?? "";
+  const read = first.exec(j.text.slice(span.from, span.to))?.[0] ?? "";
+  const differs =
+    cited[0] !== read[0] && cited[0]?.toLowerCase() === read[0]?.toLowerCase();
+  if (!differs || (read.length > 3 && !/\p{N}/u.test(read))) return [];
+  return [
+    `casse de la première lettre : « ${cited} » cité, « ${read} » dans la source`,
+  ];
+}
+
+/**
  * Locate a quotation in a document. Only an exact match, after normalisation, is found;
  * a tolerance adds the closest passage to an answer that stays « not found ».
  */
@@ -551,9 +567,10 @@ export function findQuote(
     );
     // One fragment of the quotation per match: the empty ones have no needle.
     const written = quote.split(ELISION).filter((f) => fold(f, "drop") !== "");
-    const doubts = matches.flatMap((match, i) =>
-      hyphenDoubts(joined, written[i] ?? "", match),
-    );
+    const doubts = matches.flatMap((match, i) => [
+      ...hyphenDoubts(joined, written[i] ?? "", match),
+      ...initialDoubts(joined, written[i] ?? "", match),
+    ]);
     return {
       found: true,
       doubts,

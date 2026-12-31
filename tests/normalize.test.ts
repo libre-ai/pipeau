@@ -569,6 +569,33 @@ describe("findQuote: what the control cannot decide is left to the reader", () =
       ),
     ).toEqual([]);
   });
+  test("the case of the first letter of a short word or of one with a digit (the reviewer's case)", () => {
+    expect(
+      doubts("The rate is reported in Mb per second.", "mb per second."),
+    ).toEqual([
+      "casse de la première lettre : « mb » cité, « Mb » dans la source",
+    ]);
+    expect(
+      doubts("Le banc X86b reste allumé la nuit.", "x86b reste allumé la nuit"),
+    ).toHaveLength(1);
+    expect(
+      doubts("We ship it. The end is near now.", "the end is near now"),
+    ).toHaveLength(1);
+    expect(
+      doubts(
+        "Le service, mb compris, reste ouvert.",
+        "Le service […] Compris, reste ouvert",
+      ),
+    ).toEqual([]);
+    expect(
+      doubts(
+        "Le débit, en Mb par seconde, est mesuré.",
+        "Le débit […] mb par seconde",
+      ),
+    ).toEqual([
+      "casse de la première lettre : « mb » cité, « Mb » dans la source",
+    ]);
+  });
   test("a longer first word keeps the tolerance", () => {
     expect(
       doubts("A mark is weakly discriminating.", "Weakly discriminating."),
