@@ -4,7 +4,7 @@
   "titre": "Pièces fictives, vingt-quatre affirmations",
   "etiquettes": {
     "statut": "provisoire-agent",
-    "note": "Étiquettes posées par un agent à partir de la lecture des pièces ; elles doivent être remplacées par une double annotation humaine (voir docs/evaluation.md) avant toute mesure publiée.",
+    "note": "Étiquettes posées par un agent à partir de la lecture des pièces ; elles doivent être remplacées par une double annotation humaine avant toute mesure publiée.",
     "date": "2026-12-09"
   },
   "pieces": [

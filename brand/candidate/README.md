@@ -3,7 +3,7 @@
 Un oiseau origami à facettes, dessiné pour Pipeau dans la direction artistique de libre-ia.fr
 (papier, nuit, facettes d'une seule teinte, contour à l'encre). Le dessin est **original** : aucun
 tracé du martinet ni des espèces de Libre IA n'a été repris, seules les valeurs de la palette le sont.
-Il s'agit de l'oiseau qui ne vient pas à l'appeau (voir [la vision](../../docs/vision.md)).
+Il s'agit de l'oiseau qui ne vient pas à l'appeau.
 
 Régénérer : `bun scripts/build-brand.ts`.
 

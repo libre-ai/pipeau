@@ -2,13 +2,14 @@
 
 ## Non publié
 
+- Dépôt allégé, sans changement de comportement : sessions enregistrées, scripts de collecte et de mesure, journal d'évaluation, dossier d'annotation et document de vision retirés ; les règles du contrôle sont dans [docs/controle.md](docs/controle.md).
 - Contrôle de citation ([#15](https://github.com/libre-ai/pipeau/issues/15)) : « peu discriminante » désigne une citation répétée ou de moins de trois mots, et non plus de moins de cinq mots ; une coupe qui n’omet que de la mise en page (rien, ou des points de conduite) ne rend plus « à lire ».
-- Contrôle de citation : mots, mots composés et nombres entiers ; la casse est comparée, sauf la première lettre ; un trait d'union de fin de ligne ambigu, ou la casse d'un premier mot court ou avec chiffre, rendent la citation « à lire » avec la raison ; `verify` compte à part les citations vérifiées, avec coupe et peu discriminantes, et rend « À LIRE » (code 3) quand une affirmation ne repose que sur les deux dernières ; `--tolerance` montre le passage le plus proche sans jamais le compter comme trouvé ; seuls la typographie et la mise en page sont effacées ; les appels de note d'un PDF sont reconnus à la composition (champ `appels` du SourceDoc) ([mesure](docs/evaluation.md)).
+- Contrôle de citation : mots, mots composés et nombres entiers ; la casse est comparée, sauf la première lettre ; un trait d'union de fin de ligne ambigu, ou la casse d'un premier mot court ou avec chiffre, rendent la citation « à lire » avec la raison ; `verify` compte à part les citations vérifiées, avec coupe et peu discriminantes, et rend « À LIRE » (code 3) quand une affirmation ne repose que sur les deux dernières ; `--tolerance` montre le passage le plus proche sans jamais le compter comme trouvé ; seuls la typographie et la mise en page sont effacées ; les appels de note d'un PDF sont reconnus à la composition (champ `appels` du SourceDoc) ([règles](docs/controle.md)).
 - Le profil `libre-ia` ne déclare plus de rattachement : la commande `evidence` qu'il appelait n'est plus disponible. `pipeau profile attach` reste pour les profils qui en déclarent.
 
 ## 0.5.0 — 2026-12-09
 
-- Renommé **Pipeau** (dépôt `libre-ai/pipeau`, paquet npm `pipeau`, marketplace `libre-ai`). Positionnement : détecteur de pipeau IA, [vision](docs/vision.md).
+- Renommé **Pipeau** (dépôt `libre-ai/pipeau`, paquet npm `pipeau`, marketplace `libre-ai`). Positionnement : détecteur de pipeau IA.
 - Paquet npm avec binaire Node (`dist/pipeau.mjs`, construit à la publication) ; workflow `release` avec provenance.
 - Oiseau origami candidat dans `brand/candidate/`, non publié tant que les contrôles de marque ne sont pas faits ; garde-fou `check:brand`.
 
