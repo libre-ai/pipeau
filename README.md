@@ -55,7 +55,7 @@ Sans `pipeau` dans le PATH, remplacer `pipeau` par `bun <clone>/bin/pipeau.ts`. 
 
 Ce qu'il fait :
 
-- Il retrouve chaque citation du rapport dans la source, mot pour mot, en n'effaçant que la [typographie et la mise en page](docs/evaluation.md#ce-quune-comparaison-efface), sur des mots, des mots composés et des nombres entiers. Une citation absente : rapport refusé. Une citation coupée par « […] » est acceptée et marquée, avec le texte omis ; une citation courte ou répétée est marquée « peu discriminante ».
+- Il retrouve chaque citation du rapport dans la source, mot pour mot et à la casse près de la première lettre, en n'effaçant que la [typographie et la mise en page](docs/evaluation.md#ce-quune-comparaison-efface), sur des mots, des mots composés et des nombres entiers. Une citation absente : rapport refusé. Seule une citation continue et discriminante compte comme vérifiée : avec une coupe « […] » (texte omis affiché) ou courte ou répétée (occurrences affichées), l'affirmation est « à lire » et le rapport n'est pas accepté tel quel (code 3).
 - Il retrouve chaque passage de preuve qui porte un `source_id` dans la pièce ingérée correspondante (`--evidence`). Un passage absent : rapport refusé.
 - Il refuse un `CONTRADICTED` sans au moins un passage ainsi retrouvé, et toute accusation (`CONTRADICTED` ou drapeau) posée sur un segment que le modèle a lu lui-même (image).
 - Il refuse un rapport qui porte sur une autre version de la source (empreinte SHA-256).

@@ -178,7 +178,7 @@ Les étiquettes du lot A n'ont jamais été relues par un humain. Les vingt-quat
 
 ## Après correction du contrôle de citation (2026-12-30)
 
-Corrections des tickets [#6](https://github.com/libre-ai/pipeau/issues/6), [#7](https://github.com/libre-ai/pipeau/issues/7), [#8](https://github.com/libre-ai/pipeau/issues/8), [#9](https://github.com/libre-ai/pipeau/issues/9) et [#12](https://github.com/libre-ai/pipeau/issues/12), puis reprise après une relecture indépendante de la [pull request 14](https://github.com/libre-ai/pipeau/pull/14). Aucune session de modèle n'a été relancée : on repasse les 38 textes enregistrés par `findQuote`, avec les trois PDF aux empreintes du fichier de résultats.
+Corrections des tickets [#6](https://github.com/libre-ai/pipeau/issues/6), [#7](https://github.com/libre-ai/pipeau/issues/7), [#8](https://github.com/libre-ai/pipeau/issues/8), [#9](https://github.com/libre-ai/pipeau/issues/9) et [#12](https://github.com/libre-ai/pipeau/issues/12), puis deux reprises après une relecture indépendante de la [pull request 14](https://github.com/libre-ai/pipeau/pull/14). Aucune session de modèle n'a été relancée : on repasse les 38 textes enregistrés par `findQuote`, avec les trois PDF aux empreintes du fichier de résultats.
 
 ```sh
 bun scripts/measure-lot.ts <dossier contenant R1.pdf, R2.pdf, R3.pdf>
@@ -192,20 +192,24 @@ bun scripts/measure-lot.ts <dossier contenant R1.pdf, R2.pdf, R3.pdf>
 | Refus justifiés (18 textes étiquetés « infidèles ») | 18 | 18 |
 | Citations infidèles acceptées | 0 | **0** |
 
+Les 16 textes à tort désormais retrouvés le sont tous comme « vérifiés » (ni coupe, ni marque).
+
 Les quatre textes à tort encore refusés :
 
-- **Trois sont un artefact de la mesure.** Le script qui a écrit le fichier de résultats, non versionné, coupait chaque texte à 300 caractères. Les citations rendues par le modèle étaient entières ; retrouvées dans le journal de la session de mesure, les trois sont acceptées par le contrôle corrigé. Le fichier de résultats n'est pas modifié, et ces trois textes restent comptés comme refusés.
+- **Trois ont été enregistrés coupés.** Ils font 300 caractères exactement et s'arrêtent au milieu d'un mot ou d'une liste. Ce qui est connu : le journal de la session de mesure contient la commande qui a écrit le fichier de résultats, avec une coupe à 300 caractères (`texte[:300]`), et affiche ailleurs trois textes entiers qui les prolongent ; le contrôle les retrouve. Ce qui ne l'est pas : ce script n'est pas versionné, ses fichiers d'entrée ont disparu, la commande n'a pas été rejouée, et le journal n'est pas publié. Un tiers ne peut donc pas le vérifier. Le fichier de résultats n'est pas modifié, et les trois textes restent comptés comme refusés.
 - **Un s'arrête au milieu d'un mot composé** (« 300 round- », devant « trip »). La relecture indépendante le juge infidèle ; son étiquette est au propriétaire. Il est refusé comme tout fragment de mot.
 
 ### Ce que le contrôle répond désormais
 
-| Cas | Réponse |
-| --- | --- |
-| Citation continue exacte | trouvée, avec le nombre d'occurrences |
-| Moins de cinq mots, ou plusieurs occurrences | trouvée, marquée « peu discriminante » (avertissement) |
-| Fragments séparés par « […] », dans l'ordre | trouvée « avec coupe », le texte omis est rendu (avertissement) |
-| Proche, avec `--tolerance` | non trouvée, « approchée » : passage le plus proche et écart (erreur) |
-| Fragment de mot, de mot composé ou de nombre | non trouvée |
+| Cas | Réponse | Compté comme |
+| --- | --- | --- |
+| Citation continue exacte, cinq mots ou plus, une seule occurrence | trouvée | **vérifiée** |
+| Fragments séparés par « […] », dans l'ordre | trouvée, le texte omis est affiché | avec coupe, à lire |
+| Moins de cinq mots, ou plusieurs occurrences | trouvée, le nombre d'occurrences est affiché | peu discriminante |
+| Proche, avec `--tolerance` | non trouvée, « approchée » : passage le plus proche et écart | introuvable (erreur) |
+| Fragment de mot, de mot composé ou de nombre | non trouvée | introuvable (erreur) |
+
+Seule la première ligne compte comme citation vérifiée. Une affirmation dont la citation n'est pas vérifiée, ou dont aucun passage de preuve ne l'est alors qu'elle en a, est **à lire**. Un rapport qui en contient une n'est pas « accepté » : son verdict est « À LIRE » (`verify` rend le code 3, ni 0 ni 1), et le rendu le dit sur chaque affirmation concernée. Conséquence : un passage court et exact, par exemple une ligne de tableau citée sans ses en-têtes, ne suffit pas.
 
 **Seuil de la marque.** Part des extraits de *n* mots des trois PDF présents plus d'une fois dans leur document (même script) :
 
@@ -215,29 +219,36 @@ Les quatre textes à tort encore refusés :
 
 Cinq mots est la première longueur sous 10 %. Le choix de 10 % est une convention. La répétition ne mesure pas la force d'une preuve : elle en donne une borne basse.
 
-**Aucune borne sur la taille d'une coupe.** La borne de 300 caractères de la première correction n'était appuyée sur aucune mesure ; elle est retirée, comme la liste des mots de négation. Le lot ne contient aucune citation avec coupe.
+**Aucune borne sur la taille d'une coupe, aucune liste de négations.** Aucune des deux ne garantissait le sens, et le lot ne contient aucune citation avec coupe. Une coupe n'est donc jamais vérifiée.
 
 ### Ce qu'une comparaison efface
 
-Seulement de la mise en page ou de la typographie. Tout le reste doit se retrouver.
+Liste complète. Critère : aucune règle n'efface un caractère de contenu.
 
-| Règle | Exemple de ce qu'elle efface |
+| Règle | Exemple |
 | --- | --- |
-| Accents en forme composée (NFC) | « é » écrit en deux caractères |
+| Accents en forme composée (NFC) | « é » écrit en deux caractères vaut « é » |
 | Ligatures et formes pleine chasse | « ﬁche » vaut « fiche » |
-| Caractères invisibles | trait d'union conditionnel, espace de largeur nulle |
-| Casse | « LE SERVICE » vaut « le service » |
+| Trait d'union conditionnel, espace de largeur nulle, gluon de mots, marque d'ordre des octets | invisibles à la lecture |
 | Espaces et retours à la ligne | deux lignes d'un PDF valent une phrase |
-| Apostrophes (`’ ʼ ′`) | « l’IA » vaut « l'IA » |
-| Guillemets (sauf la marque de pouce après un chiffre) | « le “top 10” » vaut « le top 10 » |
-| Tirets, signe moins, points de suspension | « – » peut être saisi « - », « … » « ... » |
-| Puce seule ou en tête de ligne | « ● Encourage » vaut « Encourage » |
-| Deux glyphes illisibles différents en paire | parenthèses d'une police sans table : « (C2PA) » ou « C2PA » |
+| Première lettre de la citation, et de chaque fragment après une coupe | « le service » vaut « Le service » ; non si la lettre suivante est une capitale (« MW », « US ») |
+| Forme des apostrophes | « l’IA » vaut « l'IA » |
+| Forme des guillemets, espace intérieure des « » | « “top 10” » vaut « "top 10" » ; « top 10 » sans guillemets ne vaut pas |
+| Guillemets qui entourent toute la citation | ceux de qui cite, pas ceux de la source |
+| Forme des tirets et du signe moins, points de suspension | « – » peut être saisi « - », « … » « ... » |
+| Puce en tête de ligne | « ● Encourage » vaut « Encourage » |
+| Deux glyphes illisibles de codes voisins en paire | parenthèses d'une police sans table : « (C2PA) » ou « C2PA » |
 | Appel de note, reconnu à la composition du PDF (petit, surélevé, collé à un mot) | « euros¹⁸ » peut être cité « euros » |
 | Trait d'union de fin de ligne, quand il coupe un mot | « confiden-/tialité » vaut « confidentialité » |
-| « ; » ajouté par la citation à la fin d'un élément de liste | « Speed up; Accelerate » pour deux lignes d'une liste |
+| « ; » ajouté par la citation à la fin d'un élément de liste (ajout toléré, rien n'est effacé) | « Speed up; Accelerate » pour deux lignes d'une liste |
 
-Ne s'effacent plus : exposants et fractions (« m² », « 10⁶ »), chiffres collés à un mot (« Covid19 »), y compris dans un fichier texte où rien ne montre un appel de note.
+Trois règles reposent sur une inférence, et peuvent donc se tromper sur un document donné :
+
+- **trait d'union de fin de ligne** : quand ni le document ni l'orthographe ne tranchent entre césure et mot composé, les deux graphies sont acceptées ; dans le cas d'un mot composé, un caractère de contenu est alors effacé. C'est la seule exception connue au critère ;
+- **appel de note** : un exposant écrit petit et surélevé après un mot d'au moins trois lettres (« mètres² » composé ainsi) serait pris pour un appel ;
+- **glyphes illisibles** : ils sont supposés être des parenthèses parce que leurs codes se suivent.
+
+Ne s'effacent pas : la casse ailleurs qu'en première lettre (« mW » et « MW »), les guillemets (« le “meilleur” outil »), les exposants et fractions (« m² », « 10⁶ »), les chiffres collés à un mot (« Covid19 »), les liants de mots (U+200C, U+200D), une puce au milieu d'une ligne.
 
 ### Témoins
 
@@ -255,9 +266,7 @@ Les 166 refus restants ont été classés un par un par programme : 133 commence
 
 Non mesurées sur le lot :
 
-- une citation « avec coupe » est acceptée quel que soit le texte omis, négation comprise ; elle compte aussi comme passage de preuve d'une contradiction. La protection est la lecture du texte omis ;
-- un passage « peu discriminant » compte comme passage de preuve ;
-- la casse est ignorée : « 5 mW » et « 5 MW » se confondent ;
-- un trait d'union de fin de ligne que ni le document ni l'orthographe ne tranchent accepte les deux graphies ;
+- une première lettre qui distingue deux unités (« Mb » et « mb ») peut différer en tête de citation ;
+- des titres en capitales doivent être cités en capitales ; une citation recomposée en minuscules est refusée ;
 - un document ingéré avant cette version ne porte pas ses appels de note : il faut le réingérer ;
-- le contrôle ne regarde pas ce qui précède ou suit la citation.
+- le contrôle ne regarde pas ce qui précède ou suit la citation : une citation vérifiée peut taire la phrase qui la nie.

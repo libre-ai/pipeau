@@ -2,7 +2,7 @@
 
 ## Non publié
 
-- Contrôle de citation : mots, mots composés et nombres entiers ; une coupe `[…]` est vérifiée fragment par fragment et rend le texte omis ; une citation courte ou répétée est marquée « peu discriminante » ; `--tolerance` montre le passage le plus proche sans jamais le compter comme trouvé ; seuls la typographie et la mise en page sont effacées ; les appels de note d'un PDF sont reconnus à la composition (champ `appels` du SourceDoc) ([mesure](docs/evaluation.md)).
+- Contrôle de citation : mots, mots composés et nombres entiers ; la casse est comparée, sauf la première lettre ; `verify` compte à part les citations vérifiées, avec coupe et peu discriminantes, et rend « À LIRE » (code 3) quand une affirmation ne repose que sur les deux dernières ; `--tolerance` montre le passage le plus proche sans jamais le compter comme trouvé ; seuls la typographie et la mise en page sont effacées ; les appels de note d'un PDF sont reconnus à la composition (champ `appels` du SourceDoc) ([mesure](docs/evaluation.md)).
 - Le profil `libre-ia` ne déclare plus de rattachement : la commande `evidence` qu'il appelait n'est plus disponible. `pipeau profile attach` reste pour les profils qui en déclarent.
 
 ## 0.5.0 — 2026-12-09
