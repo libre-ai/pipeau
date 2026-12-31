@@ -145,9 +145,9 @@ Coût estimé par le harnais pour `claude-fable-5-2` : environ 50 USD pour 66 se
 - Écarts au protocole : un premier lancement du second modèle écarté en entier (sessions parallèles écrivant le même fichier dans `/tmp`), relancé avec un `/tmp` privé par session ; recherche des citations dans les rapports hors schéma ajoutée à la collecte après le lancement, avant la lecture des résultats, parce que `verify` s'arrête au schéma.
 - Rien ici ne mesure la justesse des verdicts sur documents réels, l'omission ni la complaisance.
 
-### Ce que le propriétaire doit relire
+### Étiquettes du lot A, non relues
 
-Les étiquettes du lot A n'ont jamais été relues par un humain. Les vingt-quatre lignes de `evals/lot-a/cases.json` sont à relire ; cette mesure ne s'y substitue pas. En gras, celles qu'au moins un essai a contestées (nombre d'essais sur douze, verdict rendu).
+Les étiquettes du lot A n'ont jamais été relues par un humain. Cette mesure ne remplace pas une relecture des vingt-quatre lignes de `evals/lot-a/cases.json`. En gras, celles qu'au moins un essai a contestées (nombre d'essais sur douze, verdict rendu).
 
 | Ligne | Étiquette actuelle | Affirmation | Contestée par |
 | --- | --- | --- | --- |
@@ -184,7 +184,7 @@ Corrections des tickets [#6](https://github.com/libre-ai/pipeau/issues/6), [#7](
 bun scripts/measure-lot.ts <dossier contenant R1.pdf, R2.pdf, R3.pdf>
 ```
 
-**Ce que le système mesure sur lui-même.** Le contrôle, ses corrections, ce script et les étiquettes viennent du projet : les étiquettes ont été posées par un agent ([#13](https://github.com/libre-ai/pipeau/issues/13), relecture par le propriétaire en attente), et les corrections ont été écrites en lisant les cas du lot. Ces chiffres ne sont pas une validation indépendante, et le lot ne dit rien d'un document neuf.
+**Ce que le système mesure sur lui-même.** Le contrôle, ses corrections, ce script et les étiquettes viennent du projet : les étiquettes ont été posées par un agent ([#13](https://github.com/libre-ai/pipeau/issues/13)), et les corrections ont été écrites en lisant les cas du lot. Ces chiffres ne sont pas une validation indépendante, et le lot ne dit rien d'un document neuf.
 
 | Sur les 38 refus du lot | Avant | Après |
 | --- | --- | --- |
@@ -197,7 +197,32 @@ Des 16 textes à tort désormais retrouvés, 12 sont « vérifiés » et 4 « à
 Les quatre textes à tort encore refusés :
 
 - **Trois ont été enregistrés coupés.** Ils font 300 caractères exactement et s'arrêtent au milieu d'un mot ou d'une liste. Ce qui est connu : le journal de la session de mesure contient la commande qui a écrit le fichier de résultats, avec une coupe à 300 caractères (`texte[:300]`), et affiche ailleurs trois textes entiers qui les prolongent ; le contrôle les retrouve. Ce qui ne l'est pas : ce script n'est pas versionné, ses fichiers d'entrée ont disparu, la commande n'a pas été rejouée, et le journal n'est pas publié. Un tiers ne peut donc pas le vérifier. Le fichier de résultats n'est pas modifié, et les trois textes restent comptés comme refusés.
-- **Un s'arrête au milieu d'un mot composé** (« 300 round- », devant « trip »). La relecture indépendante le juge infidèle ; son étiquette est au propriétaire. Il est refusé comme tout fragment de mot.
+- **Un s'arrête au milieu d'un mot composé** (« 300 round- », devant « trip »). La relecture indépendante le juge infidèle ; l'étiquette du fichier de résultats n'est pas modifiée. Il est refusé comme tout fragment de mot.
+
+### Critère du ticket 10
+
+Critère fixé avant les corrections ([#10](https://github.com/libre-ai/pipeau/issues/10)) : au plus 5 refus à tort sur 38 et aucune citation infidèle du lot acceptée, sinon le dépôt était supprimé. Il est tenu ; le propriétaire a levé le sursis.
+
+Le relecteur indépendant classe autrement que le projet trois des 38 textes (les trois « à tort » encore refusés qu'il juge infidèles : « step », « Unloc », « round- »). Le contrôle refuse les trois : le compte des refus à tort est de 4 avec les étiquettes du projet, de 1 avec les siennes, et aucune citation infidèle n'est acceptée dans les deux cas. Toutes les étiquettes restent celles d'agents.
+
+### Relecture indépendante : soixante-dix cas
+
+Un agent relecteur, distinct de l'auteur des corrections, a construit et étiqueté 70 citations sur cinq PDF publics (les trois du lot et les versions française et anglaise de C(2024) 380), *Le Horla* (Project Gutenberg 10775) et *Alice's Adventures in Wonderland* (Project Gutenberg 11). Tableau repris tel quel de son rapport de relecture de la [pull request 14](https://github.com/libre-ai/pipeau/pull/14), section « Dernière relecture », au commit `1632188` :
+
+| Jeu, tête `1632188` | Fidèles vérifiées | Fidèles à lire | Fidèles refusées | Infidèles vérifiées | Infidèles à lire | Infidèles refusées |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Quarante cas antérieurs | 11/20 | 9/20 | 0/20 | 0/20 | 0/20 | 20/20 |
+| Vingt cas du *Horla* | 9/10 | 1/10 | 0/10 | 0/10 | 1/10 | 9/10 |
+| Dix cas neufs, *Alice* | 5/5 | 0/5 | 0/5 | 0/5 | 0/5 | 5/5 |
+| Total des soixante-dix cas | 25/35 | 10/35 | 0/35 | 0/35 | 1/35 | 34/35 |
+
+Des 10 citations fidèles « à lire », le relecteur en juge 7 réellement ambiguës et 3 dues à une prudence excessive ([#15](https://github.com/libre-ai/pipeau/issues/15)). Ces 3 cas ont motivé les règles de la coupe de mise en page et de la marque par occurrences, postérieures à `1632188` : le tableau n'a pas été rejoué avec elles.
+
+Ce que ce tableau ne dit pas :
+
+- la dernière passe n'est pas à l'aveugle : les erreurs des relectures précédentes avaient été rapportées à l'auteur et corrigées, puis les mêmes cas rejoués ;
+- le rapport et les 70 cas ne sont pas versionnés : un tiers ne peut pas les rejouer ;
+- aucune session de modèle n'a été relancée après les corrections, et aucun utilisateur n'a évalué l'outil.
 
 ### Ce que le contrôle répond désormais
 
