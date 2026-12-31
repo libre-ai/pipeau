@@ -86,7 +86,7 @@ Le pack `general` repère le vocabulaire promotionnel, le pack `ia` ajoute 30 si
 ## Ce qui a été mesuré
 
 Par le projet, sans modèle : les 38 refus d'un [lot](docs/evaluation.md#après-correction-du-contrôle-de-citation-2026-12-30) sur trois PDF publics ; 4 refus à tort sur 20 restent, 0 citation infidèle acceptée sur 18.  
-Puis par un relecteur indépendant (un agent) : [70 citations qu'il a construites](docs/evaluation.md#relecture-indépendante--soixante-dix-cas) ; 0 fidèle refusée, 0 infidèle rendue vérifiée, 11 sur 70 « à lire » (pas à l'aveugle : ses constats antérieurs avaient été corrigés).  
+Puis par un relecteur indépendant (un agent) : [70 citations qu'il a construites](docs/evaluation.md#relecture-indépendante--soixante-dix-cas) ; au commit `1632188`, 0 fidèle refusée, 0 infidèle rendue vérifiée, 11 sur 70 « à lire » (pas à l'aveugle : ses constats antérieurs avaient été corrigés).  
 Non mesuré : aucune session de modèle relancée après les corrections ; étiquettes posées par des agents ; origine non établie de trois textes du lot coupés à 300 caractères.
 
 ## Documentation
