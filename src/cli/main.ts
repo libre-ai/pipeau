@@ -10,7 +10,7 @@ import reportSchema from "../../schemas/report.v2.schema.json";
 import sourcedocSchema from "../../schemas/sourcedoc.v1.schema.json";
 import { isLegacyReport, migrateLegacy } from "../core/migrate.ts";
 import { findQuote } from "../core/normalize.ts";
-import { renderHtml, renderMarkdown } from "../core/render.ts";
+import { countLines, renderHtml, renderMarkdown } from "../core/render.ts";
 import type { Report, SourceDoc } from "../core/types.ts";
 import { verifyAny, verifyReport } from "../core/verify.ts";
 import { type IngestOptions, ingest } from "../ingest/index.ts";
@@ -146,6 +146,8 @@ function packsFor(
   }
   return out;
 }
+
+const STATUT = { accepte: "ACCEPTÉ", a_lire: "À LIRE", rejete: "REJETÉ" };
 
 function toleranceOf(
   value: string | undefined,
@@ -309,14 +311,20 @@ export async function run(argv: string[], io: IO): Promise<number> {
         } else {
           const s = result.stats;
           io.out(
-            `${result.ok ? "ACCEPTÉ" : "REJETÉ"} (${result.schema}) : ${s.citations_ok}/${s.citations_ok + s.citations_missing} citations retrouvées, ${s.passages_ok} passage(s) contrôlé(s), ${s.passages_missing} introuvable(s), ${s.passages_unchecked} non contrôlé(s).\n`,
+            `${STATUT[result.statut]} (${result.schema})\n${countLines(s).join("\n")}\n`,
           );
+          for (const a of result.affirmations.filter(
+            (x) => x.etat === "a_lire",
+          ))
+            io.out(
+              `à lire ${a.where} (${a.id}) : repose sur une citation ou des passages coupés ou peu discriminants, non tenus pour vérifiés.\n`,
+            );
           for (const f of result.findings)
             io.out(
               `${f.severity === "error" ? "erreur" : "avertissement"} [${f.code}] ${f.where} : ${f.message}\n`,
             );
         }
-        return result.ok ? 0 : 1;
+        return { accepte: 0, rejete: 1, a_lire: 3 }[result.statut];
       }
       case "render": {
         const file = rest[0];

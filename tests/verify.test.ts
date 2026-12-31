@@ -25,7 +25,7 @@ const source: SourceDoc = ingestText(
     "",
     "Sur cet échantillon, le système détecte 99 % des événements recherchés.",
     "",
-    "| Alerte | 99 | 999 |",
+    "| Alerte levée par l’outil | 99 | 999 |",
     "",
     "Les 100 000 observations sont synthétiques.",
   ].join("\n"),
@@ -50,7 +50,7 @@ function affirmation(over: Partial<Affirmation> = {}): Affirmation {
       {
         source: "a1.md",
         source_id: source.id,
-        passage: "| Alerte | 99 | 999 |",
+        passage: "| Alerte levée par l’outil | 99 | 999 |",
         nature: "empirique",
         origine: "relevé",
         limite: "échantillon unique",
@@ -134,7 +134,7 @@ describe("verifyReport", () => {
         {
           source: "x",
           source_id: source.id,
-          passage: "| Alerte | 12 | 34 |",
+          passage: "| Alerte levée par l’outil | 12 | 34 |",
           nature: "empirique",
           origine: "o",
           limite: "l",
@@ -530,7 +530,7 @@ describe("legacy migration", () => {
         preuves: [
           {
             source: "a1.md",
-            passage: "| Alerte | 99 | 999 |",
+            passage: "| Alerte levée par l’outil | 99 | 999 |",
             nature: "empirique" as const,
             origine: "o",
             limite: "l",
@@ -750,5 +750,125 @@ describe("a cut quotation is never shown as continuous", () => {
     expect(
       renderMarkdown(report, { verification, masquer: ["only"] }),
     ).not.toContain("only");
+  });
+});
+
+describe("a cut or weak quotation never counts as verified", () => {
+  // The reviewer's case, on a sentence of the same shape: the cut removes a negation.
+  const doc = ingestText(
+    "Je ne redoutais rien jusqu’ici, et la maison restait ouverte le soir comme le matin.",
+    "h.txt",
+    "text",
+    FIXED_NOW,
+  );
+  const long = "la maison restait ouverte le soir comme le matin";
+  const reportOf = (citation: string, passage: string, soutien = "SUPPORTED") =>
+    ({
+      schema: "pipeau.report.v2",
+      date: "2026-12-30",
+      objet: "o",
+      decision: "d",
+      langue: "fr",
+      source: { sha256: doc.sha256, origine: "h.txt", kind: "text" },
+      pack: "general",
+      couverture: { lu: "x", non_lu: [], images_non_lues: 0, mode: "complet" },
+      affirmations: [
+        {
+          id: "a1",
+          citation,
+          segment_id: "s0001",
+          type: "capacite",
+          decision_en_jeu: "d",
+          soutien,
+          drapeaux: [],
+          motif: "m",
+          preuves: [
+            {
+              source: "s",
+              source_id: doc.id,
+              passage,
+              nature: "documentaire",
+              origine: "o",
+              limite: "l",
+            },
+          ],
+          alternative: "a",
+          prochaine_action: "p",
+          reexaminer_si: "r",
+        },
+      ],
+    }) as never;
+
+  test("verified, cut and weak are counted apart", () => {
+    const cut = verifyReport(reportOf("Je […] jusqu’ici", long), doc);
+    expect(cut.stats.citations_ok).toBe(0);
+    expect(cut.stats.citations_coupe).toBe(1);
+    expect(cut.stats.passages_ok).toBe(1);
+    expect(cut.ok).toBe(true);
+    expect(cut.statut).toBe("a_lire");
+    expect(cut.affirmations).toEqual([
+      { id: "a1", where: "/affirmations/0", etat: "a_lire" },
+    ]);
+    const weak = verifyReport(reportOf("la maison", long), doc);
+    expect(weak.stats.citations_faibles).toBe(1);
+    expect(weak.statut).toBe("a_lire");
+  });
+  test("a continuous, discriminating quotation is accepted", () => {
+    const r = verifyReport(reportOf(long, long), doc);
+    expect(r.statut).toBe("accepte");
+    expect(r.stats.citations_ok).toBe(1);
+    expect(r.affirmations?.[0]?.etat).toBe("verifiee");
+  });
+  test("so are passages: a claim whose every passage is cut or weak is to be read", () => {
+    const r = verifyReport(
+      reportOf(long, "Je […] jusqu’ici", "CONTRADICTED"),
+      doc,
+    );
+    expect(r.stats.passages_ok).toBe(0);
+    expect(r.stats.passages_coupe).toBe(1);
+    expect(r.ok).toBe(true);
+    expect(r.statut).toBe("a_lire");
+  });
+  test("a refused quotation refuses, whatever else there is", () => {
+    const r = verifyReport(reportOf("Je redoutais tout ce soir", long), doc);
+    expect(r.statut).toBe("rejete");
+    expect(r.affirmations?.[0]?.etat).toBe("refusee");
+  });
+  test("the reader is told in plain words", () => {
+    const report = reportOf("Je […] jusqu’ici", long);
+    const verification = verifyReport(report, doc);
+    const md = renderMarkdown(report, { verification });
+    expect(md).toContain("rapport à lire");
+    expect(md).toContain("0 vérifiée(s), 1 avec coupe");
+    expect(md).toContain("le contrôle ne la tient pas pour vérifiée");
+    expect(md).toContain("ne redoutais rien");
+    expect(renderHtml(report, { verification })).toContain(
+      "le contrôle ne la tient pas pour vérifiée",
+    );
+  });
+  test("claims are judged the same way", () => {
+    const r = verifyClaims(
+      {
+        schema: "pipeau.claims.v1",
+        source_sha256: doc.sha256,
+        couverture: {
+          lu: "x",
+          non_lu: [],
+          images_non_lues: 0,
+          mode: "complet",
+        },
+        claims: [
+          {
+            id: "c1",
+            citation: "Je […] jusqu’ici",
+            segment_id: "s0001",
+            type: "capacite",
+            decision_en_jeu: "d",
+          },
+        ],
+      },
+      doc,
+    );
+    expect(r.statut).toBe("a_lire");
   });
 });

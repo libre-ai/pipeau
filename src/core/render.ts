@@ -87,13 +87,50 @@ function soutienLabel(a: Affirmation): string {
   return fr.soutien[a.soutien];
 }
 
+/** The three counts of what was retrieved, kept apart, then what was not. */
+export function countLines(s: VerifyResult["stats"]): string[] {
+  const line = (
+    name: string,
+    ok: number,
+    cut: number,
+    weak: number,
+    missing: number,
+  ) =>
+    `${name} : ${ok} vérifiée(s), ${cut} avec coupe (texte omis affiché, à lire), ${weak} peu discriminante(s) (occurrences affichées), ${missing} introuvable(s)`;
+  return [
+    line(
+      "Citations",
+      s.citations_ok,
+      s.citations_coupe,
+      s.citations_faibles,
+      s.citations_missing,
+    ),
+    `${line(
+      "Passages de preuve",
+      s.passages_ok,
+      s.passages_coupe,
+      s.passages_faibles,
+      s.passages_missing,
+    )}, ${s.passages_unchecked} non contrôlé(s)`,
+  ];
+}
+
 function controlLine(v: VerifyResult | undefined): string | undefined {
   if (!v) return undefined;
-  const s = v.stats;
   const warnings = v.findings.filter((f) => f.severity === "warning").length;
-  const status = v.ok ? "rapport accepté" : "rapport rejeté";
-  return `${status} : ${s.citations_ok}/${s.citations_ok + s.citations_missing} citations retrouvées dans la source, ${s.passages_ok} passage(s) de preuve contrôlé(s), ${s.passages_unchecked} non contrôlé(s), ${warnings} avertissement(s).`;
+  const unread = v.affirmations.filter((a) => a.etat === "a_lire").length;
+  const status = {
+    accepte: "rapport accepté",
+    a_lire: `rapport à lire, ${unread} affirmation(s) non vérifiée(s)`,
+    rejete: "rapport rejeté",
+  }[v.statut];
+  return `${status}. ${countLines(v.stats).join(". ")}. ${warnings} avertissement(s).`;
 }
+
+/** Whether the control holds the affirmation at `where` for unverified, though not refused. */
+const toRead = (v: VerifyResult | undefined, where: string): boolean =>
+  v?.affirmations.some((a) => a.where === where && a.etat === "a_lire") ??
+  false;
 
 /** Markdown report in French: what is said, what is established, what stays open, the deciding question. */
 export function renderMarkdown(
@@ -130,7 +167,7 @@ export function renderMarkdown(
   for (const [i, a] of report.affirmations.entries()) {
     const flags = a.drapeaux.map((d) => fr.drapeaux[d]).join(", ") || "—";
     out.push(
-      `| ${i + 1} | ${isCut(a.citation) ? `(${fr.mentions.coupe}) ` : ""}${mask(a.citation).replace(/\|/g, "\\|").slice(0, 110)} | ${soutienLabel(a)} | ${flags} |`,
+      `| ${i + 1} | ${toRead(options.verification, `/affirmations/${i}`) ? `(${fr.mentions.a_lire}) ` : ""}${isCut(a.citation) ? `(${fr.mentions.coupe}) ` : ""}${mask(a.citation).replace(/\|/g, "\\|").slice(0, 110)} | ${soutienLabel(a)} | ${flags} |`,
     );
   }
   for (const [i, a] of report.affirmations.entries()) {
@@ -145,6 +182,8 @@ export function renderMarkdown(
       mask,
     );
     if (omitted) out.push(omitted, "");
+    if (toRead(options.verification, `/affirmations/${i}`))
+      out.push(`> **${fr.mentions.non_verifiee}**`, "");
     if (a.drapeaux.length > 0) {
       out.push(
         `**Points d'attention** : ${a.drapeaux.map((d) => fr.drapeaux[d]).join(", ")}.`,
@@ -216,7 +255,7 @@ export function renderHtml(
   const rows = report.affirmations
     .map(
       (a, i) =>
-        `<tr><td>${i + 1}</td><td>${isCut(a.citation) ? `(${fr.mentions.coupe}) ` : ""}${mask(a.citation).slice(0, 160)}</td><td class="${a.soutien}">${esc(soutienLabel(a))}</td><td>${esc(a.drapeaux.map((d) => fr.drapeaux[d]).join(", ") || "—")}</td></tr>`,
+        `<tr><td>${i + 1}</td><td>${toRead(options.verification, `/affirmations/${i}`) ? `(${fr.mentions.a_lire}) ` : ""}${isCut(a.citation) ? `(${fr.mentions.coupe}) ` : ""}${mask(a.citation).slice(0, 160)}</td><td class="${a.soutien}">${esc(soutienLabel(a))}</td><td>${esc(a.drapeaux.map((d) => fr.drapeaux[d]).join(", ") || "—")}</td></tr>`,
     )
     .join("");
   const cards = report.affirmations
@@ -233,7 +272,7 @@ export function renderHtml(
         })
         .join("");
       return `<section class="card"><h2>${i + 1}. ${esc(fr.types[a.type])} · <span class="${a.soutien}">${esc(soutienLabel(a))}</span></h2>
-<p><strong>${fr.titres.dit}</strong> <span class="meta">(${esc(whereOf(a, options.source))}${isCut(a.citation) ? `, ${fr.mentions.coupe}` : ""}${weakMark(options.verification, `/affirmations/${i}`)})</span></p><blockquote>${mask(a.citation)}</blockquote>${cutNote(omittedAt(options.verification, `/affirmations/${i}`), mask)}
+<p><strong>${fr.titres.dit}</strong> <span class="meta">(${esc(whereOf(a, options.source))}${isCut(a.citation) ? `, ${fr.mentions.coupe}` : ""}${weakMark(options.verification, `/affirmations/${i}`)})</span></p><blockquote>${mask(a.citation)}</blockquote>${toRead(options.verification, `/affirmations/${i}`) ? `<p><strong>${esc(fr.mentions.non_verifiee)}</strong></p>` : ""}${cutNote(omittedAt(options.verification, `/affirmations/${i}`), mask)}
 ${a.drapeaux.length > 0 ? `<p>${a.drapeaux.map((d) => `<span class="tag">${esc(fr.drapeaux[d])}</span>`).join("")}</p>` : ""}
 <p><strong>${fr.titres.etabli}.</strong> ${mask(a.motif)}</p>${proofs ? `<ul>${proofs}</ul>` : ""}
 <p><strong>${fr.titres.ouvert}.</strong> ${mask(a.alternative)}</p>

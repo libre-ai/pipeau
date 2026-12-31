@@ -208,12 +208,25 @@ export interface VerifyResult {
   ok: boolean;
   schema: string;
   findings: Finding[];
+  /**
+   * `a_lire`: nothing is refused, but some affirmation rests on a cut or weakly
+   * discriminating quotation, so the report is not accepted as it stands.
+   */
+  statut: "accepte" | "a_lire" | "rejete";
+  affirmations: { id: string; where: string; etat: EtatAffirmation }[];
   stats: {
     items: number;
+    /** Verified: continuous and discriminating quotations only. */
     citations_ok: number;
+    citations_coupe: number;
+    citations_faibles: number;
     citations_missing: number;
     passages_ok: number;
+    passages_coupe: number;
+    passages_faibles: number;
     passages_missing: number;
     passages_unchecked: number;
   };
 }
+
+export type EtatAffirmation = "verifiee" | "a_lire" | "refusee";

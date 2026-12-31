@@ -32,7 +32,7 @@
         {
           "source": "Relevé A1",
           "source_id": "src-d0d9e2e8818a",
-          "passage": "| Alerte | 99 | 999 |",
+          "passage": "| Décision du détecteur | Événement présent | Événement absent |\n| --- | ---: | ---: |\n| Alerte | 99 | 999 |",
           "nature": "empirique",
           "origine": "Relevé synthétique fourni avec le cas",
           "limite": "Un seul échantillon fictif."

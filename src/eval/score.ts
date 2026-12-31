@@ -33,6 +33,7 @@ export interface Score {
   pieces: number;
   rapports_trouves: number;
   rapports_acceptes: number;
+  rapports_a_lire: number;
   affirmations: number;
   soutien_identique: number;
   accord: number;
@@ -62,6 +63,7 @@ export function scoreLotA(dir: string, lot: LotA = loadLot<LotA>("a")): Score {
     pieces: lot.pieces.length,
     rapports_trouves: 0,
     rapports_acceptes: 0,
+    rapports_a_lire: 0,
     affirmations: 0,
     soutien_identique: 0,
     accord: 0,
@@ -84,7 +86,8 @@ export function scoreLotA(dir: string, lot: LotA = loadLot<LotA>("a")): Score {
       const verdict = verifyReport(report, d.source, {
         evidence: new Map([[d.evidence.id, d.evidence]]),
       });
-      if (verdict.ok) s.rapports_acceptes += 1;
+      if (verdict.statut === "accepte") s.rapports_acceptes += 1;
+      if (verdict.statut === "a_lire") s.rapports_a_lire += 1;
       s.citations_introuvables += verdict.stats.citations_missing;
     }
     for (const g of piece.affirmations) {
