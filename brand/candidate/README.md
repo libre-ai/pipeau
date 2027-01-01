@@ -15,8 +15,8 @@ ce dessin. En conséquence :
 
 - le dessin vit dans le code source comme candidat explicite, sous `LicenseRef-Libre-AI-Brand-1.0`
   (tous droits réservés) ;
-- il n'est **pas** dans le paquet npm, **pas** dans le README, **pas** utilisé comme icône du plugin ;
-- `bun run check:brand` fait échouer le contrôle de qualité si l'un de ces trois points change.
+- il n'est **pas** dans le README, **pas** utilisé comme icône du plugin (aucun paquet npm n'est publié) ;
+- `bun run check:brand` fait échouer le contrôle de qualité si l'un de ces deux points change.
 
 Pour le publier : faire les deux contrôles, archiver la revue, puis retirer ce garde-fou dans le
 même changement.

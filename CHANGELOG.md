@@ -2,6 +2,8 @@
 
 ## Non publié
 
+- Publication npm retirée (workflow `release`, bundle Node `dist/pipeau.mjs`) : Pipeau se lance depuis un clone ou un plugin, avec Bun. `LICENSE` porte le texte d'Apache-2.0.
+- Une page HTML imbriquée sur plus de 512 niveaux est refusée : l'extraction de lisibilité y prenait un temps cubique.
 - Dépôt allégé, sans changement de comportement : sessions enregistrées, scripts de collecte et de mesure, journal d'évaluation, dossier d'annotation et document de vision retirés ; les règles du contrôle sont dans [docs/controle.md](docs/controle.md).
 - Contrôle de citation ([#15](https://github.com/libre-ai/pipeau/issues/15)) : « peu discriminante » désigne une citation répétée ou de moins de trois mots, et non plus de moins de cinq mots ; une coupe qui n’omet que de la mise en page (rien, ou des points de conduite) ne rend plus « à lire ».
 - Contrôle de citation : mots, mots composés et nombres entiers ; la casse est comparée, sauf la première lettre ; un trait d'union de fin de ligne ambigu, ou la casse d'un premier mot court ou avec chiffre, rendent la citation « à lire » avec la raison ; `verify` compte à part les citations vérifiées, avec coupe et peu discriminantes, et rend « À LIRE » (code 3) quand une affirmation ne repose que sur les deux dernières ; `--tolerance` montre le passage le plus proche sans jamais le compter comme trouvé ; seuls la typographie et la mise en page sont effacées ; les appels de note d'un PDF sont reconnus à la composition (champ `appels` du SourceDoc) ([règles](docs/controle.md)).

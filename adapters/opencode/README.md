@@ -1,7 +1,7 @@
 # Pipeau pour OpenCode
 
 1. Installer la commande `pipeau` (voir le README du dépôt).
-2. Copier `.opencode/` à la racine du dépôt audité (ou dans `~/.config/opencode/`).
+2. Copier `.opencode/` à la racine du dépôt audité.
 3. Optionnel : fusionner `opencode.json.snippet` dans `opencode.json` pour exposer le serveur MCP.
 4. Lancer `/audit <chemin|url>`.
 

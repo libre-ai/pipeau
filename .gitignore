@@ -1,7 +1,3 @@
 node_modules/
 coverage/
-*.tgz
 .pipeau/
-bin/pipeau-bin*
-dist/
-dist-pack/

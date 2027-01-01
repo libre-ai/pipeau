@@ -4,12 +4,8 @@
     "includes": [
       "**",
       "!!LICENSES",
-      "!dist",
-
       "!coverage",
-      "!fixtures",
       "!adapters",
-      "!docs/archive",
       "!examples/*.html",
       "!**/*.json"
     ]

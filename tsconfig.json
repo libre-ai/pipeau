@@ -22,5 +22,5 @@
     "scripts/**/*.ts",
     "bin/**/*.ts"
   ],
-  "exclude": ["**/node_modules/**", "dist/**", "fixtures/**"]
+  "exclude": ["**/node_modules/**"]
 }

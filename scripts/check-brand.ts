@@ -2,19 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // Fails closed while the mascot is an unpublished candidate (brand/candidate/README.md):
-// it must not reach the npm package, the README or the plugin manifest.
+// it must not reach the README or the plugin manifest. No npm package is published
+// (package.json is private).
 
-import { ROOT, read } from "./lib.ts";
+import { read } from "./lib.ts";
 
 const problems: string[] = [];
-const pkg = JSON.parse(read("package.json")) as {
-  files?: string[];
-  icon?: string;
-};
-for (const entry of pkg.files ?? []) {
-  if (entry.startsWith("brand") || entry === ".")
-    problems.push(`package.json files : ${entry}`);
-}
 for (const file of [
   "README.md",
   ".claude-plugin/plugin.json",
@@ -29,4 +22,4 @@ if (problems.length > 0) {
   );
   process.exit(1);
 }
-console.log(`oiseau candidat non publié (${ROOT})`);
+console.log("oiseau candidat non publié");
