@@ -2,7 +2,7 @@
 
 > **Détecteur de pipeau IA.** On ne cherche pas *qui* a écrit : on cherche *ce qui est affirmé* et *ce qui l’étaye*.
 
-Petit outil fait pour le plaisir. Il passe au crible les affirmations d'une présentation, d'une page web, d'un document, d'un PDF, d'un diaporama ou d'une vidéo (par son transcript) et rend, pour chaque affirmation décisive, **ce qui est dit**, **ce que les pièces établissent** et **la question qui tranche**. Votre agent lit et juge, sans clé d'API ; la commande `pipeau` contrôle les citations. Exemples : [le cas du détecteur](examples/detection.md), [les trois sollicitations](examples/trois-sollicitations.md).
+Petite expérimentation faite pour le plaisir, sans autre ambition. Elle passe au crible les affirmations d'une présentation, d'une page web, d'un document, d'un PDF, d'un diaporama ou d'une vidéo (par son transcript) et rend, pour chaque affirmation décisive, **ce qui est dit**, **ce que les pièces établissent** et **la question qui tranche**. Votre agent lit et juge, sans clé d'API ; la commande `pipeau` contrôle les citations. Exemples : [le cas du détecteur](examples/detection.md), [les trois sollicitations](examples/trois-sollicitations.md).
 
 ## La limite
 

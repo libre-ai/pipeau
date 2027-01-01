@@ -7,7 +7,7 @@
     {
       "name": "pipeau",
       "source": "./",
-      "description": "Passer au crible les promesses d'une présentation, d'une page, d'un document ou d'une vidéo (transcript).",
+      "description": "Petite expérimentation pour le plaisir : passer au crible les promesses d'une présentation, d'une page, d'un document ou d'une vidéo (transcript).",
       "version": "0.5.0",
       "category": "productivity"
     }

@@ -6,9 +6,5 @@ if %errorlevel%==0 (
   bun "%~dp0pipeau.ts" %*
   exit /b %errorlevel%
 )
-if exist "%~dp0..\dist\pipeau.mjs" (
-  node "%~dp0..\dist\pipeau.mjs" %*
-  exit /b %errorlevel%
-)
-echo pipeau : Bun (ou Node avec dist/pipeau.mjs) est requis. 1>&2
+echo pipeau : Bun est requis. 1>&2
 exit /b 2
