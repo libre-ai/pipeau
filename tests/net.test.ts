@@ -151,6 +151,17 @@ describe("html ingestion", () => {
       ).avertissements.join(" "),
     ).toContain("JavaScript");
   });
+  test("a page nested deeper than a browser allows is refused", () => {
+    // <html> and <body> count: 510 <div> reach the limit of 512, one more crosses it.
+    const nested = (divs: number) =>
+      `<html><body>${"<div>".repeat(divs)}<p>Le fond de la page.</p>${"</div>".repeat(divs)}</body></html>`;
+    const kept = ingestHtml(nested(509), "u", FIXED_NOW);
+    expect(kept.segments.some((s) => s.text === "Le fond de la page.")).toBe(
+      true,
+    );
+    expect(() => ingestHtml(nested(511), "u", FIXED_NOW)).toThrow("512");
+    expect(() => ingestHtml(nested(100_000), "u", FIXED_NOW)).toThrow("512");
+  });
   test("a page Readability rejects falls back to its plain text", () => {
     const d = ingestHtml(
       "<html><body><p>Un tout petit texte.</p><script>var x=1</script></body></html>",

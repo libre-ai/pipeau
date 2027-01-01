@@ -35,6 +35,22 @@ function isHidden(el: El): boolean {
   return false;
 }
 
+// Browsers cap nesting at 512 elements; Readability takes cubic time on deeper
+// trees (3 000 nested <div>: 44 s), and the author of the page is hostile.
+const MAX_DEPTH = 512;
+
+function refuseDeepNesting(elements: Iterable<unknown>): void {
+  const depths = new Map<unknown, number>();
+  for (const el of elements) {
+    const depth = (depths.get((el as El).parentElement) ?? 0) + 1;
+    if (depth > MAX_DEPTH)
+      throw new Error(
+        `HTML imbriqué sur plus de ${MAX_DEPTH} niveaux : page refusée.`,
+      );
+    depths.set(el, depth);
+  }
+}
+
 function rowText(tr: El): string {
   const cells = [...tr.querySelectorAll("th,td")].map((c) =>
     (c.textContent ?? "").replace(/\s+/g, " ").trim(),
@@ -94,6 +110,7 @@ export function ingestHtml(
 
   // Pass 1: what a reader would not see. Kept apart so that it can be flagged, never obeyed.
   const full = parseHTML(html);
+  refuseDeepNesting(full.document.querySelectorAll("*"));
   const hidden = new Set<string>();
   for (const raw of full.document.querySelectorAll("*")) {
     const el = raw as unknown as El;
