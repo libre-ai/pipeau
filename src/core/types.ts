@@ -44,13 +44,7 @@ export interface Segment {
 }
 
 export type SourceKind =
-  | "url"
-  | "pdf"
-  | "pptx"
-  | "docx"
-  | "transcript"
-  | "markdown"
-  | "text";
+  "url" | "pdf" | "pptx" | "docx" | "transcript" | "markdown" | "text";
 
 export interface SourceDoc {
   schema: "pipeau.sourcedoc.v1";
